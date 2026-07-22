@@ -14,15 +14,17 @@
 This repository collects small but complete examples for learning scientific computing and machine learning with Python, for the UCSD ECE Summer Internship Prep Program.
 
 ## Directory overview
-- **`0_Foundations/`** – introductory pandas examples for data analysis and visualization.
-- **`1_Supervised_ML/`** – basic supervised machine learning tutorials using scikit-learn.
-- **`2_Unsupervised_ML/`** – clustering and dimensionality reduction examples with scikit-learn.
-- **`3_Deep_Learning/`** – PyTorch based training scripts from simple MLPs to transfer learning.
-- **`4_NLP/`** – natural language processing tutorials using Hugging Face Transformers, covering text classification, tokenization, and more.
-- **`5_OpenCV/`** – webcam and image processing demos using OpenCV.
-- **`6_Time_Series/`** – simple time series analysis examples using pandas and statsmodels.
-- **`7_Reinforcement_Learning/`** – short Stable Baselines3 examples using Gym.
-- **`8_Applications/`** – fun demos using Mediapipe, YOLO, Segment Anything and more.
+- **`0_Introduction/`** – a story to explain how ML and computer vision can be used to solve basic real-world problems.
+- **`1_Foundations/`** – introductory pandas examples for data analysis and visualization.
+- **`2_Supervised_ML/`** – basic supervised machine learning tutorials using scikit-learn.
+- **`3_Unsupervised_ML/`** – clustering and dimensionality reduction examples with scikit-learn.
+- **`4_Deep_Learning/`** – PyTorch based training scripts from simple MLPs to transfer learning.
+- **`5_NLP/`** – natural language processing tutorials using Hugging Face Transformers, covering text classification, tokenization, and more.
+- **`6_OpenCV/`** – webcam and image processing demos using OpenCV.
+- **`7_Time_Series/`** – simple time series analysis examples using pandas and statsmodels.
+- **`8_Reinforcement_Learning/`** – short Stable Baselines3 examples using Gym.
+- **`9_Applications/`** – fun demos using Mediapipe, YOLO, Segment Anything and more.
+- **`Projects/`** – prompts for small projects to practice your skills.
 
 ## Some of my cool projects to check out
 
