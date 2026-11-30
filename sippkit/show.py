@@ -392,8 +392,12 @@ def pipeline_frames():
 
 
 def denoise_frames(steps: int = 8):
-    """Add noise to a wide photo, then pull it back. The applications hero."""
-    import cv2
+    """Add noise to a wide photo, then pull it back. The applications hero.
+
+    The blur is a box filter so this figure does not need OpenCV. The figure
+    check runs on the lite install, which does not include it.
+    """
+    from scipy.ndimage import uniform_filter
     from sippkit.candy import render_scene
 
     clean = np.asarray(render_scene().resize((640, 320))).astype(np.float32)
@@ -404,7 +408,7 @@ def denoise_frames(steps: int = 8):
         noisy = noisy + rng.normal(0, 14, noisy.shape)
         shots.append(("Adding noise", np.clip(noisy, 0, 255)))
     for _ in range(steps):
-        blur = cv2.GaussianBlur(np.clip(noisy, 0, 255).astype(np.uint8), (9, 9), 0).astype(np.float32)
+        blur = uniform_filter(np.clip(noisy, 0, 255), size=(9, 9, 1))
         noisy = noisy * 0.45 + blur * 0.35 + clean * 0.20
         shots.append(("Pulling the photo back", np.clip(noisy, 0, 255)))
     frames = []
