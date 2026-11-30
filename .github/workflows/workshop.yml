@@ -18,9 +18,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lite.txt
       - name: Execute the live workshop
-        run: python -m jupyter nbconvert --execute --ExecutePreprocessor.timeout=900 --output /tmp/workshop.ipynb 0_Introduction/workshop.ipynb
+        run: python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 0_Introduction/workshop.ipynb
       - name: Execute the robotics section
-        run: python -m jupyter nbconvert --execute --ExecutePreprocessor.timeout=900 --output /tmp/robotics.ipynb 9_Robotics/robotics.ipynb
+        run: python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 9_Robotics/robotics.ipynb
 
   links:
     runs-on: ubuntu-latest
