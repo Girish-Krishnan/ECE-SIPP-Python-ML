@@ -1,41 +1,24 @@
-# Supervised Machine Learning Tutorials
+# 2 · Supervised learning
 
-There are two main ways to run the code in this directory:
+<img src="assets/hero.gif" alt="A classification boundary growing" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/2_Supervised_ML/supervised_ml_tutorials.ipynb)
 
-Click on the badge below to open the Jupyter Notebook in your browser, in Google Colab:
+| | |
+| --- | --- |
+| Difficulty | warm-up, from-scratch math is stretch |
+| Time | about 90 minutes |
+| Notebook | [supervised_ml_tutorials.ipynb](supervised_ml_tutorials.ipynb) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/1_Supervised_ML/supervised_ml_tutorials.ipynb)
+**You will be able to**
 
-This option does not require you to install anything locally. The notebook contains step-by-step explanations and runnable code cells.
+- See training as moving a line until the misses shrink.
+- Watch k change a neighbor vote from jumpy to blurry.
+- Draw the cut a logistic regression makes through two iris species.
 
-## Option 2: Python Scripts
+Scripts: `00_linear_regression.py`, `02_knn_digits.py`, `03_perceptron.py`, `04_logistic_regression.py`. There is no `01`. The boundary picture lives in the notebook.
 
-You can also run the examples as standalone Python scripts. Firstly, ensure you have scikit-learn and Matplotlib installed:
+## Try this
 
-```bash
-pip install scikit-learn matplotlib
-```
-
-### 0. Linear regression from scratch and scikit-learn
-`python 00_linear_regression.py`
-
-Computes the closed-form solution for a synthetic dataset and compares it with `LinearRegression`.
-
-### 1. k-NN classification on digits
-`python 02_knn_digits.py`
-
-Implements a simple k-NN classifier before showing `KNeighborsClassifier`.
-
-### 2. Perceptron with gradient descent
-`python 03_perceptron.py`
-
-Trains a perceptron from scratch on a synthetic dataset and compares with scikit-learn.
-
-### 3. Logistic regression on Iris
-`python 04_logistic_regression.py`
-
-Uses gradient descent to fit a logistic regression model and then uses scikit-learn's implementation.
-
-Feel free to modify these examples or use them as starting points for experimenting with scikit-learn!
+- `warm-up` — Set k to 1 and to 50 on the moons. Which border memorized the noise?
+- `stretch` — Add the third iris species. A single straight cut is no longer the whole story.

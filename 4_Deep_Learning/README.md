@@ -1,57 +1,28 @@
-# PyTorch Deep Learning Tutorials
+# 4 · Deep learning
 
-There are two main ways to run the examples in this directory:
+<img src="assets/hero.gif" alt="A small network lighting up layer by layer" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/4_Deep_Learning/deep_learning_tutorials.ipynb)
 
-Click on the badge below to open the notebook in Google Colab:
+| | |
+| --- | --- |
+| Difficulty | core is warm-up, autoencoder is stretch |
+| Time | about 90 minutes on the CPU subsets |
+| Notebook | [deep_learning_tutorials.ipynb](deep_learning_tutorials.ipynb) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/3_Deep_Learning/deep_learning_tutorials.ipynb)
+**You will be able to**
 
-The notebook mirrors the scripts: datasets are split into training, validation and test sets and the training progress is visualized with loss curves.
+- Train a small MLP and a small CNN on a few thousand digits.
+- See a convolution as a flashlight for edges.
+- Build CIFAR with a 3-channel transform defined *before* the dataset.
 
-## Option 2: Python Scripts
+The old notebook built CIFAR-10 with the MNIST transform, then defined the real transform too late. That is fixed.
 
-You can also execute the scripts individually with `python`. Make sure PyTorch and torchvision are installed:
+`03_transfer_learning.py` freezes ResNet-18 and trains the last layer on 200 synthetic color photos at 96px. `SIPP_CIFAR=1` switches to real CIFAR-10. `SIPP_FULL=1` is the longer run. `04_object_detection.py` draws blobs by default. `SIPP_DETECT=1` runs Faster R-CNN and plots the original photo, not the normalized tensor.
 
-```bash
-pip install torch torchvision
-```
+Feature maps: `assets/feature_maps.png`.
 
-### 0. PyTorch tensor basics
-`python 00_tensor_basics.py`
+## Try this
 
-Demonstrates creating tensors, running operations, basic autograd and a tiny
-gradient-descent example.
-
-### 1. Train a simple MLP
-`python 01_train_mlp.py`
-
-Downloads the MNIST dataset, splits it into training/validation/test sets and trains a multilayer perceptron for a few epochs. A plot of the learning curve is saved and a few sample predictions are visualized. The weights are written to `mlp_mnist.pt`.
-
-### 2. Train a basic CNN
-`python 02_train_cnn.py`
-
-Builds a small convolutional neural network trained on the same MNIST splits. Training/validation curves are plotted and sample predictions are shown. The final weights are written to `cnn_mnist.pt`.
-
-### 3. Finetune a pretrained ResNet
-`python 03_transfer_learning.py`
-
-Uses a ResNet18 pretrained on ImageNet and finetunes it on CIFAR10 using proper train/val/test splits. Loss curves and example predictions are produced and the finetuned weights are written to `resnet18_cifar10.pt`.
-
-### 4. Run object detection
-`python 04_object_detection.py`
-
-Loads a pretrained Faster R-CNN model and performs object detection on your own image (save as `sample.jpg`). Detected boxes with high confidence are displayed using Matplotlib.
-
-### 5. Autoencoder for MNIST
-`python 05_autoencoder.py`
-
-Trains a simple autoencoder on MNIST with validation and test evaluation. Loss curves and sample reconstructions are displayed. The trained weights are saved as `autoencoder_mnist.pt`.
-
-### 6. Inference with a saved CNN
-`python 06_inference_example.py`
-
-Loads the CNN from script 02 and runs inference on a sample from the test set.
-
-These short scripts provide a starting point for experimenting with deep learning in computer vision. Feel free to modify the code or plug in your own datasets to learn more!
+- `warm-up` — Shrink the MLP hidden layer from 64 to 8.
+- `stretch` — Set the autoencoder hallway to 2 numbers and look at the reconstructions.

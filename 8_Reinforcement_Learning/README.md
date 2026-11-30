@@ -1,45 +1,28 @@
-# Reinforcement Learning Tutorials
+# 8 · Learning by trying
 
-There are two main ways to run the code in this directory:
+<img src="assets/hero.gif" alt="Random pushes beside a controller that holds the pole" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/8_Reinforcement_Learning/reinforcement_learning_tutorials.ipynb)
 
-Click on the badge below to open the Jupyter Notebook in your browser, in Google Colab:
+| | |
+| --- | --- |
+| Difficulty | warm-up. Humanoid is an honest skip. |
+| Time | about 45 minutes |
+| Notebook | [reinforcement_learning_tutorials.ipynb](reinforcement_learning_tutorials.ipynb) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/7_Reinforcement_Learning/reinforcement_learning_tutorials.ipynb)
+**You will be able to**
 
-This option does not require you to install anything locally. The notebook contains step-by-step explanations and runnable code cells.
-It now also records short demo videos after training each agent.
+- State the loop: act, score, keep what lasted longer.
+- Watch a random policy drop the pole and a linear controller hold it.
+- Reach the mountain-car flag by pumping the valley, and know a short DQN may not.
 
-## Option 2: Python Scripts
+`00_train_cartpole.py` scores the hand-tuned controller. `SIPP_PPO=1` adds a 4000-step PPO run if stable-baselines3 is installed.
 
-Install the required packages with pip:
+`01_train_mountaincar.py` uses a pump controller that reaches the flag. `SIPP_DQN=1` tries 3000 DQN steps and says so if the flag is missed.
 
-```bash
-pip install stable-baselines3 gymnasium
-```
+`02_humanoid_ppo.py` exits immediately. Humanoid-v5 (v4 still exists) plus 10,000 steps does not walk. `SIPP_FULL=1` opts into that run anyway.
 
-For the Humanoid example you will also need the `mujoco` physics engine:
+## Try this
 
-```bash
-pip install mujoco
-```
-
-### 0. Train PPO on CartPole
-`python 00_train_cartpole.py`
-
-Trains a PPO agent on the CartPole-v1 environment and saves `ppo_cartpole.zip`.
-After training, the script runs one episode with the trained policy and
-records a short video to the `videos/` directory.
-
-### 1. Train DQN on MountainCar
-`python 01_train_mountaincar.py`
-
-Trains a DQN agent on the MountainCar-v0 environment and saves `dqn_mountaincar.zip`.
-A short inference run is also recorded to `videos/`.
-
-### 2. Humanoid example with PPO
-`python 02_humanoid_ppo.py`
-
-Runs PPO on the Humanoid-v4 environment for a short training run (requires Mujoco).
-A demonstration video is written to `videos/`.
+- `warm-up` — Set the tilt gain to 0. Count the steps until the pole falls.
+- `stretch` — Compare the pump controller with `SIPP_DQN=1`.

@@ -1,8 +1,10 @@
 import torch
 from torch import nn
 from torchvision import datasets, transforms
-from torch.utils.data import DataLoader, random_split
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from torch.utils.data import DataLoader, Subset
 
 class SimpleCNN(nn.Module):
     def __init__(self):
@@ -36,10 +38,9 @@ def main():
     ])
 
     full_train = datasets.MNIST(root='data', train=True, download=True, transform=transform)
-    train_size = int(0.8 * len(full_train))
-    val_size = len(full_train) - train_size
-    train_ds, val_ds = random_split(full_train, [train_size, val_size])
-    test_ds = datasets.MNIST(root='data', train=False, download=True, transform=transform)
+    train_ds = Subset(full_train, range(1500))
+    val_ds = Subset(full_train, range(1500, 1800))
+    test_ds = Subset(datasets.MNIST(root='data', train=False, download=True, transform=transform), range(300))
 
     train_loader = DataLoader(train_ds, batch_size=64, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=64)
@@ -49,7 +50,7 @@ def main():
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
 
-    epochs = 3
+    epochs = 1
     train_losses, val_losses = [], []
     for epoch in range(epochs):
         model.train()
@@ -101,7 +102,7 @@ def main():
         preds = model(images.to(device)).argmax(dim=1).cpu()
     fig, axes = plt.subplots(1, 6, figsize=(12, 2))
     for i, ax in enumerate(axes):
-        ax.imshow(images[i].squeeze(), cmap="gray")
+        ax.imshow(images[i].squeeze() * 0.5 + 0.5, cmap="gray")
         ax.set_title(f"{preds[i].item()} / {labels[i].item()}")
         ax.axis("off")
     plt.tight_layout()
