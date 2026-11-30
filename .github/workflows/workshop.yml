@@ -1,0 +1,49 @@
+name: workshop
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core-notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the CPU teaching stack
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lite.txt
+      - name: Execute the live workshop
+        run: python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 0_Introduction/workshop.ipynb
+      - name: Execute the robotics section
+        run: python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 9_Robotics/robotics.ipynb
+
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Colab badges and relative links
+        run: python3 tools/check_links.py
+
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the CPU teaching stack
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lite.txt
+      - name: Titles and labels stay inside the frame
+        run: python3 tools/check_figure_text.py

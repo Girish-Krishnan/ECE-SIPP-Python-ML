@@ -80,6 +80,15 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
+# Downloaded datasets and training artifacts (MNIST, CIFAR, checkpoints)
+data/
+**/data/
+videos/
+*.pth
+*.pt
+*.gguf
+*.task
+
 # IPython
 profile_default/
 ipython_config.py

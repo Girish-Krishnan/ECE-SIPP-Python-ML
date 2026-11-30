@@ -1,43 +1,24 @@
-# Foundations: pandas data analysis
+# 1 · Foundations
 
-There are two main ways to run the code in this directory:
+<img src="assets/hero.png" alt="A row of handwritten digits" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/1_Foundations/foundations.ipynb)
 
-Click on the badge below to open the notebook in Google Colab:
+| | |
+| --- | --- |
+| Difficulty | first afternoon |
+| Time | about 45 minutes |
+| Notebook | [foundations.ipynb](foundations.ipynb) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Foundations/foundations.ipynb)
+**You will be able to**
 
-The notebook contains step-by-step explanations for beginners. No local installation is required when using Colab.
+- Put rows in a table and ask the table a question.
+- Look at iris flowers and digit photos before trusting a summary.
+- Treat a missing number as a decision, not as a zero.
 
-## Option 2: Python Scripts
+The scripts `00`–`03` match the notebook. The notebook draws the pair plot the old script had and the notebook used to skip.
 
-Each script corresponds to a section in the notebook. Install the required libraries if needed:
+## Try this
 
-```bash
-pip install pandas matplotlib seaborn scikit-learn
-```
-
-### 0. pandas basics
-`python 00_pandas_basics.py`
-
-Creating DataFrames and computing basic statistics.
-
-### 1. Exploratory data analysis (Iris dataset)
-`python 01_eda_plotting.py`
-
-Load the Iris dataset and create simple visualizations. The script now also
-generates a pair plot and correlation heatmap for all four features.
-
-### 2. Digits dataset EDA
-`python 02_digits_eda.py`
-
-Inspect the digits dataset, plot the distribution of target classes, and display
-example images from the built-in digits dataset.
-
-### 3. Handling missing data
-`python 03_missing_data.py`
-
-Examples of filling and dropping missing values.
-
-Feel free to modify these examples or use them as a starting point for your own experiments!
+- `warm-up` — `students.query("score > 80")`. How many rows?
+- `stretch` — Load a CSV from a lab class and make one labeled scatter.

@@ -1,45 +1,26 @@
-# OpenCV Webcam Tutorials
+# 6 · Computer vision
 
-This folder contains a series of small Python scripts that demonstrate fun things you can do with a webcam. Each file builds on the previous one, so run them in order to get a feel for OpenCV's capabilities. Make sure you have `opencv-python` installed in your environment.
+<img src="assets/hero.gif" alt="A photo becoming gray, blurred, edged, and cartooned" width="520"/>
 
-### 0. Show your webcam
-`python 00_show_webcam.py`
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/6_OpenCV/vision.ipynb)
 
-Opens the webcam and simply streams the video feed. Press **q** to quit.
+| | |
+| --- | --- |
+| Difficulty | an afternoon of filters |
+| Time | about 45 minutes |
+| Notebook | [vision.ipynb](vision.ipynb) |
 
-### 1. Grayscale filter
-`python 01_gray_filter.py`
+**You will be able to**
 
-Converts every frame to grayscale so you can see how easy it is to manipulate the image data.
+- Run gray, blur, edges, and a cartoon on one still photo.
+- Use every script in this folder without a webcam.
+- Say what a Haar cascade is, and that newer face detectors look different.
 
-### 2. Edge detection
-`python 02_edge_detection.py`
+Pass `--camera` to the scripts only when a webcam exists. The default reads `assets/sample.png`, which the script draws if it is missing, and writes `assets/out_*.png`.
 
-Applies a Canny edge detector on the grayscale frames to highlight edges in real time.
+`03_face_detection.py` can report zero faces. That is a result. Haar was built for a certain kind of portrait, not for a drawing of a candy.
 
-### 3. Face detection
-`python 03_face_detection.py`
+## Try this
 
-Draws rectangles around detected faces using a built-in Haar cascade. Try it with multiple people in the frame!
-
-### 4. Cartoon effect
-`python 04_cartoonize.py`
-
-Transforms the webcam feed into a cartoon-style image using bilateral filtering and adaptive thresholding.
-
-### 5. Background subtraction
-`python 05_background_subtraction.py`
-
-Segments moving objects from the background, a common first step in many vision applications.
-
-### 6. Record video to file
-`python 06_video_writer.py`
-
-Captures frames from the webcam and saves them to `output.avi` while displaying the stream.
-
-### 7. Draw shapes and text
-`python 07_draw_shapes.py`
-
-Creates a blank canvas and draws rectangles, circles, lines and text to demonstrate OpenCV's drawing functions.
-
-Each script can be stopped by focusing the video window and pressing **q**. Feel free to tweak the parameters in the code and experiment further. Have fun exploring OpenCV!
+- `warm-up` — Change the Canny thresholds and see which edges survive.
+- `stretch` — Point `03_face_detection.py --image` at a portrait you are allowed to use.

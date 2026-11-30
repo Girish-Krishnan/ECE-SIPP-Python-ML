@@ -1,3 +1,4 @@
+import os
 import torch
 from torch import nn
 from torchvision import datasets, transforms
@@ -41,7 +42,19 @@ def main():
     image = image.to(device)
 
     model = SimpleCNN().to(device)
-    model.load_state_dict(torch.load('cnn_mnist.pt', map_location=device))
+    checkpoint = 'cnn_mnist.pt'
+    if os.path.exists(checkpoint):
+        model.load_state_dict(torch.load(checkpoint, map_location=device))
+        print('Loaded', checkpoint)
+    else:
+        # One small step so the script runs without a checkpoint you do not have.
+        opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+        loss_fn = nn.CrossEntropyLoss()
+        opt.zero_grad()
+        loss = loss_fn(model(image), label.to(device))
+        loss.backward()
+        opt.step()
+        print('No cnn_mnist.pt. Took one training step so inference still runs.')
     model.eval()
     with torch.no_grad():
         out = model(image)

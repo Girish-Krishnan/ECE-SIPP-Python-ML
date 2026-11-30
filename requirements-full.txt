@@ -1,0 +1,33 @@
+# Optional. Several of these are large, fussy about Python version, or both.
+# The notebooks and scripts run without them and say so when a feature is skipped.
+# Uncomment what you actually want. Do not pip-install this whole file on a whim.
+
+-r requirements.txt
+
+# Sentiment models and tokenizers.
+# transformers==4.46.3
+
+# A longer RL trainer. The notebooks use a small guess-and-check learner instead.
+# stable-baselines3==2.4.0
+
+# Still-image detection. First download is a small nano weight.
+# ultralytics==8.3.40
+
+# Pose, only with the Tasks API (mp.solutions was removed in 0.10.31).
+# mediapipe==0.10.21
+
+# OCR. Also install the tesseract program (apt install tesseract-ocr).
+# pytesseract==0.3.13
+
+# Speech. Off unless SIPP_WHISPER=1. Prefer the tiny model.
+# openai-whisper==20240930
+
+# Full Stable Diffusion. Script flag: --full. Needs a GPU to be pleasant.
+# Model id: stable-diffusion-v1-5/stable-diffusion-v1-5
+# diffusers==0.32.2
+
+# Local LLM. Needs a GGUF you download yourself. Often painful to build.
+# llama-cpp-python==0.3.4
+
+# Segment Anything ViT-B, only with --sam and a checkpoint you download.
+# segment-anything @ git+https://github.com/facebookresearch/segment-anything.git

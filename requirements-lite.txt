@@ -1,0 +1,22 @@
+# Enough for the live hour (Section 0) and the robotics section, on CPU.
+# PyTorch's CPU wheels live on the PyTorch index. Install this file with:
+#   pip install -r requirements-lite.txt
+# Colab already has most of these. The notebook setup cells fill any gaps.
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.5.5
+pandas==2.3.3
+matplotlib==3.11.2
+seaborn==0.13.2
+pillow==11.3.0
+scikit-learn==1.9.1
+scipy==1.18.1
+imageio==2.38.2
+ipywidgets==8.1.9
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==6.31.0
+gymnasium==1.4.0
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu

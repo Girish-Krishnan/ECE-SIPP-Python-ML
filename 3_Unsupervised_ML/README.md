@@ -1,21 +1,24 @@
-# Unsupervised Machine Learning Tutorials
+# 3 · Unsupervised learning
 
-This folder contains short examples of clustering and dimensionality reduction using scikit-learn.
+<img src="assets/hero.gif" alt="k-means centers walking toward three groups" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/3_Unsupervised_ML/unsupervised_ml_tutorials.ipynb)
 
-Click on the badge below to open the Jupyter Notebook in your browser, in Google Colab:
+| | |
+| --- | --- |
+| Difficulty | core. Eigenvectors are optional. |
+| Time | about 60 minutes |
+| Notebook | [unsupervised_ml_tutorials.ipynb](unsupervised_ml_tutorials.ipynb) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/2_Unsupervised_ML/unsupervised_ml_tutorials.ipynb)
+**You will be able to**
 
-This option does not require you to install anything locally. The notebook contains step-by-step explanations and runnable code cells.
+- Watch centers walk to the middle of their groups.
+- Use an elbow plot when someone asks for k.
+- Say what PCA does in one sentence, then look at the digits.
 
-### 0. k-means clustering
-`python 00_kmeans_clustering.py`
+One sentence for PCA: it finds the directions the cloud is longest in, and keeps those. The eigen-decomposition is in a folded cell.
 
-Performs k-means clustering with three clusters on the Iris features and prints the cluster counts and centers.
+## Try this
 
-### 1. Principal component analysis
-`python 01_pca_digits.py`
-
-Reduces the dimensionality of the digits dataset to two components using PCA and prints the explained variance ratio.
+- `warm-up` — Refit with k=2 and k=4. Which picture would you show a teammate?
+- `stretch` — Plot `explained_variance_ratio_` for 10 components of the digits.
