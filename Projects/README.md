@@ -1,6 +1,6 @@
 # Projects
 
-<img src="../0_Introduction/assets/hero.gif" alt="The candy belt" width="520"/>
+<img src="assets/hero.gif" alt="Three project cards: a camera, a robot, a sensor log" width="520"/>
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/Projects/dataset_projects.ipynb)
 

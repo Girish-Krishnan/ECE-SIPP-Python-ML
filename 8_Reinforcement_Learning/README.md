@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up. Humanoid is an honest skip. |
+| Difficulty | core. The humanoid is an honest skip. |
 | Time | about 45 minutes |
 | Notebook | [reinforcement_learning_tutorials.ipynb](reinforcement_learning_tutorials.ipynb) |
 

@@ -6,13 +6,13 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up |
+| Difficulty | core |
 | Time | about 60 minutes |
 | Notebook | [nlp_tutorials.ipynb](nlp_tutorials.ipynb) |
 
 **You will be able to**
 
-- Tokenize a sentence (NLTK needs both `punkt` and `punkt_tab` now).
+- Tokenize a sentence. The notebook fetches the tokenizer data it needs.
 - Turn sentences into word counts and classify a sentence you write.
 - Know the difference between a feelings ruler and a downloaded sentiment model.
 

@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up |
+| Difficulty | first afternoon |
 | Time | about 45 minutes |
 | Notebook | [foundations.ipynb](foundations.ipynb) |
 

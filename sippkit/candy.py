@@ -157,6 +157,52 @@ def render_candy(
     return image
 
 
+def annotated_detection(path: Path | None = None) -> Image.Image:
+    """Many candies, each with one box and a label that does not sit on its neighbor.
+
+    Replaces the older closer photo, whose detection labels were stacked on top
+    of each other.
+    """
+    from PIL import ImageDraw, ImageFont
+
+    rng = np.random.default_rng(4)
+    image = _belt(rng, 1).resize((960, 440), Image.Resampling.BILINEAR)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    spots = [
+        ("reeses", 40, 150),
+        ("snickers", 210, 200),
+        ("skittles", 390, 120),
+        ("reeses", 560, 210),
+        ("snickers", 760, 150),
+    ]
+    draw = ImageDraw.Draw(image)
+    fills = {
+        "snickers": (107, 62, 38),
+        "reeses": (224, 123, 42),
+        "skittles": (60, 170, 85),
+    }
+    for kind, x, y in spots:
+        sprite = _sprite(kind).resize((120, 120), Image.Resampling.BILINEAR)
+        image.paste(sprite, (x, y), sprite)
+        box = (x + 6, y + 10, x + 114, y + 112)
+        color = fills[kind]
+        draw.rectangle(box, outline=color, width=3)
+        text = kind
+        left, top, right, bottom = draw.textbbox((0, 0), text, font=font)
+        text_w, text_h = right - left, bottom - top
+        label_x, label_y = x + 6, max(8, y - text_h - 14)
+        draw.rounded_rectangle(
+            (label_x, label_y, label_x + text_w + 16, label_y + text_h + 10),
+            radius=4,
+            fill=color,
+        )
+        draw.text((label_x + 8, label_y + 2), text, fill="white", font=font)
+    if path is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path)
+    return image
+
+
 def render_scene(rng: np.random.Generator | None = None) -> Image.Image:
     """Several candies on one belt. The 'level 3' teaser, not a training set."""
     rng = rng or np.random.default_rng(3)

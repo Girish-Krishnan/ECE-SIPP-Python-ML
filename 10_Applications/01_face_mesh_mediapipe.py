@@ -1,6 +1,6 @@
 """Face mesh: Tasks API if the model file is present, otherwise a drawn face outline.
 
-mp.solutions was removed in mediapipe 0.10.31.
+Draws an outline unless a face-landmark model file is next to the script.
 """
 import sys
 from pathlib import Path
@@ -19,7 +19,7 @@ def main():
     if model.exists():
         print("Found", model.name, "- wire the Tasks FaceLandmarker here the same way as the pose script.")
     else:
-        print("No face_landmarker.task. Drew an outline instead of calling the removed mp.solutions API.")
+        print("No face_landmarker.task next to this script. Drew an outline instead.")
     dest = home / "assets" / "out_face_mesh.png"
     cv2.imwrite(str(dest), frame)
     print("saved", dest)

@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up |
+| Difficulty | core |
 | Time | about 60 minutes |
 | Notebook | [time_series_tutorials.ipynb](time_series_tutorials.ipynb) |
 

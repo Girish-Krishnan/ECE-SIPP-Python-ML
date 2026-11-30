@@ -39,10 +39,24 @@ The original photographs are [on Kaggle](https://www.kaggle.com/datasets/girishk
 
 ## Pictures worth lingering on
 
-- `assets/scatter_level1.png`, `assets/scatter_level2.png` — the ruler's view, before and after the world moves.
-- `assets/gradient_descent.gif` — a line snapping onto points while a dot walks downhill.
-- `assets/softmax.png` — confident-and-right, unsure, confident-and-wrong.
-- `assets/decision_regions.gif` — a boundary growing as the model sees more photos.
+The ruler's view, before and after the world moves.
+
+<p>
+<img src="assets/scatter_level1.png" alt="Level 1: three tight clouds of candy color, with thresholds that separate them" width="420"/>
+<img src="assets/scatter_level2.png" alt="Level 2: the same thresholds, and the clouds have fallen apart" width="420"/>
+</p>
+
+A line snapping onto points, while a dot walks downhill on the error bowl.
+
+<img src="assets/gradient_descent.gif" alt="A line fitting points, and a dot walking down an error bowl" width="520"/>
+
+Three kinds of confidence: right, unsure, and confidently wrong.
+
+<img src="assets/softmax.png" alt="Three softmax bar charts: confident and right, unsure, confident and wrong" width="520"/>
+
+A boundary growing around all three candies as the model sees more photos. Shapes differ as well as colors.
+
+<img src="assets/decision_regions.gif" alt="Three candy classes, squares circles and triangles, and a growing decision region" width="520"/>
 
 Sliders in the notebook use `ipywidgets` and always draw a static figure first, so GitHub, Colab, and Jupyter all show the idea.
 

@@ -1,7 +1,7 @@
 """Freeze ResNet-18 and train the last layer on small color photos.
 
 The transform is defined before any image is loaded, and it has three channels
-(the old notebook accidentally reused the one-channel MNIST transform).
+(three channels, defined before the dataset is built).
 
 Default photos are synthetic 32x32 RGB, so this runs with no CIFAR download.
 Set SIPP_CIFAR=1 to use real CIFAR-10. Set SIPP_FULL=1 together with that for

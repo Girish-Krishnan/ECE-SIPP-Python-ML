@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up if Section 0 made sense, stretch if you rewrite the arm |
+| Difficulty | core if Section 0 made sense. Rewriting the arm is a stretch. |
 | Time | about 75 minutes |
 | Notebook | [robotics.ipynb](robotics.ipynb) |
 

@@ -15,21 +15,25 @@ import matplotlib.pyplot as plt
 
 from sippkit.anim import save_gif
 from sippkit.candy import ensure_dataset
+from sippkit.candy import annotated_detection
 from sippkit.show import (
     arm_frames,
     belt_frames,
     candy_scatter_figure,
     cartpole_compare_frames,
     decision_region_frames,
+    denoise_frames,
     feature_map_figure,
     forecast_frames,
     gradient_descent_frames,
+    kernel_frames,
     kmeans_frames,
     learning_curve_figure,
     loss_surface_figure,
     network_frames,
     pca_frames,
     pipeline_frames,
+    projects_frames,
     sentiment_figure,
     softmax_figure,
 )
@@ -46,31 +50,34 @@ def save_fig(fig, path: Path):
     print(f"  {path.relative_to(ROOT)}  {path.stat().st_size/1024:.0f} KB")
 
 
-def save_frames(frames, path: Path, fps=10):
-    save_gif(frames, path, fps=fps)
+def save_frames(frames, path: Path):
+    save_gif(frames, path)
     print(f"  {path.relative_to(ROOT)}  {path.stat().st_size/1024:.0f} KB  ({len(frames)} frames)")
 
 
 def main():
     ensure_dataset()
     jobs = [
-        (ROOT / "0_Introduction/assets/hero.gif", lambda: belt_frames(), 8),
-        (ROOT / "0_Introduction/assets/gradient_descent.gif", lambda: gradient_descent_frames(), 8),
-        (ROOT / "0_Introduction/assets/decision_regions.gif", lambda: decision_region_frames(), 6),
-        (ROOT / "2_Supervised_ML/assets/hero.gif", lambda: decision_region_frames(n=10), 6),
-        (ROOT / "2_Supervised_ML/assets/gradient_descent.gif", lambda: gradient_descent_frames(n=14), 8),
-        (ROOT / "3_Unsupervised_ML/assets/hero.gif", lambda: kmeans_frames(), 6),
-        (ROOT / "3_Unsupervised_ML/assets/pca.gif", lambda: pca_frames(), 7),
-        (ROOT / "4_Deep_Learning/assets/hero.gif", lambda: network_frames(), 4),
-        (ROOT / "6_OpenCV/assets/hero.gif", lambda: pipeline_frames(), 2),
-        (ROOT / "7_Time_Series/assets/hero.gif", lambda: forecast_frames(), 6),
-        (ROOT / "8_Reinforcement_Learning/assets/hero.gif", lambda: cartpole_compare_frames(n=36), 10),
-        (ROOT / "9_Robotics/assets/hero.gif", lambda: arm_frames(), 10),
-        (ROOT / "9_Robotics/assets/cartpole.gif", lambda: cartpole_compare_frames(n=36), 10),
+        (ROOT / "0_Introduction/assets/hero.gif", belt_frames),
+        (ROOT / "0_Introduction/assets/gradient_descent.gif", gradient_descent_frames),
+        (ROOT / "0_Introduction/assets/decision_regions.gif", decision_region_frames),
+        (ROOT / "0_Introduction/assets/cnn.gif", kernel_frames),
+        (ROOT / "2_Supervised_ML/assets/hero.gif", lambda: decision_region_frames(n=10)),
+        (ROOT / "2_Supervised_ML/assets/gradient_descent.gif", lambda: gradient_descent_frames(n=14)),
+        (ROOT / "3_Unsupervised_ML/assets/hero.gif", kmeans_frames),
+        (ROOT / "3_Unsupervised_ML/assets/pca.gif", lambda: pca_frames(n=12)),
+        (ROOT / "4_Deep_Learning/assets/hero.gif", network_frames),
+        (ROOT / "6_OpenCV/assets/hero.gif", pipeline_frames),
+        (ROOT / "7_Time_Series/assets/hero.gif", forecast_frames),
+        (ROOT / "8_Reinforcement_Learning/assets/hero.gif", lambda: cartpole_compare_frames(n=28)),
+        (ROOT / "9_Robotics/assets/hero.gif", arm_frames),
+        (ROOT / "9_Robotics/assets/cartpole.gif", lambda: cartpole_compare_frames(n=28)),
+        (ROOT / "10_Applications/assets/hero.gif", denoise_frames),
+        (ROOT / "Projects/assets/hero.gif", projects_frames),
     ]
     print("animations")
-    for path, builder, fps in jobs:
-        save_frames(builder(), path, fps=fps)
+    for path, builder in jobs:
+        save_frames(builder(), path)
 
     print("stills")
     save_fig(candy_scatter_figure(1), ROOT / "0_Introduction/assets/scatter_level1.png")
@@ -78,10 +85,13 @@ def main():
     save_fig(softmax_figure(), ROOT / "0_Introduction/assets/softmax.png")
     save_fig(loss_surface_figure(), ROOT / "0_Introduction/assets/loss_surface.png")
     save_fig(feature_map_figure(), ROOT / "4_Deep_Learning/assets/feature_maps.png")
+    save_fig(feature_map_figure(), ROOT / "0_Introduction/assets/feature_maps.png")
+    annotated_detection(ROOT / "0_Introduction/assets/level3.png")
+    print("  0_Introduction/assets/level3.png")
     save_fig(sentiment_figure(), ROOT / "5_NLP/assets/hero.png")
-    gains, scores = hillclimb_cartpole(generations=8, population=16)
+    gains, scores = hillclimb_cartpole(generations=14, population=6, seed=7)
     save_fig(
-        learning_curve_figure(scores, "generation", "how long the pole stays up", "Guess-and-check learns to balance"),
+        learning_curve_figure(scores, "generation", "steps balanced, from a lean", "Guess-and-check learns to balance"),
         ROOT / "9_Robotics/assets/learning_curve.png",
     )
     # Foundations hero is a still mosaic built here so the folder is never empty.

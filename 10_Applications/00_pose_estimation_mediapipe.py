@@ -1,6 +1,6 @@
 """Pose on a still image.
 
-MediaPipe 0.10.31 removed mp.solutions. This script uses the Tasks API when a
+This script uses MediaPipe's Tasks API when a
 .task model is already on disk, and otherwise draws a standing stick figure so
 you can see the output of a pose model without a webcam or a download.
 """
@@ -56,7 +56,7 @@ def main():
         else:
             frame = draw_stick(frame)
             print("No pose_landmarker_lite.task next to this script.")
-            print("The Tasks API replaced mp.solutions in mediapipe 0.10.31.")
+            print("Install mediapipe and a pose model file to draw a real skeleton.")
             print("Download the lite model from the MediaPipe model gallery to run it for real.")
     except Exception as exc:
         frame = draw_stick(cv2.imread(str(home / "assets" / "sample.png")))

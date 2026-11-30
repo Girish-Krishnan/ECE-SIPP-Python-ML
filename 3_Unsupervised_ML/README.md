@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up, eigenvectors are stretch |
+| Difficulty | core. Eigenvectors are optional. |
 | Time | about 60 minutes |
 | Notebook | [unsupervised_ml_tutorials.ipynb](unsupervised_ml_tutorials.ipynb) |
 

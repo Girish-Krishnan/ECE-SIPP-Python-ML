@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up, from-scratch math is stretch |
+| Difficulty | core. The from-scratch math is optional. |
 | Time | about 90 minutes |
 | Notebook | [supervised_ml_tutorials.ipynb](supervised_ml_tutorials.ipynb) |
 
@@ -16,7 +16,7 @@
 - Watch k change a neighbor vote from jumpy to blurry.
 - Draw the cut a logistic regression makes through two iris species.
 
-Scripts: `00_linear_regression.py`, `02_knn_digits.py`, `03_perceptron.py`, `04_logistic_regression.py`. There is no `01`. The boundary picture lives in the notebook.
+Scripts: `00_linear_regression.py`, `02_knn_digits.py`, `03_perceptron.py`, `04_logistic_regression.py`. The boundary picture lives in the notebook.
 
 ## Try this
 

@@ -50,8 +50,8 @@ def gradient_descent_frames(n: int = 18, seed: int = 0):
         loss = float(np.mean(residual ** 2))
         axes[0].scatter(x, y, s=18, color=ACCENT, zorder=3)
         xx = np.linspace(-2.2, 2.2, 50)
-        axes[0].plot(xx, w * xx + b, color=BAD, lw=2.4)
-        axes[0].plot(xx, 2 * xx + 1, color=GOOD, lw=1.4, ls="--", label="true trend")
+        axes[0].plot(xx, w * xx + b, color=ACCENT, lw=2.4)
+        axes[0].plot(xx, 2 * xx + 1, color=INK, lw=1.4, ls="--", label="true trend")
         axes[0].set_title(f"Step {step}:  y = {w:.2f} x + {b:.2f}")
         axes[0].set_xlabel("x")
         axes[0].set_ylabel("y")
@@ -151,8 +151,15 @@ def candy_scatter_figure(level: int = 1, red_max: float = 100, green_min: float 
         mask = labels == name
         ax.scatter(xs[mask], ys[mask], s=28, color=CLASS_COLORS[name], label=name, zorder=3)
     if source == "center":
-        ax.axvline(red_max, color=BAD, ls="--", lw=1.4, label=f"red < {red_max:.0f} → snickers")
-        ax.plot([red_max, max(xs.max() + 8, red_max + 20)], [green_min, green_min], color=GOOD, ls="--", lw=1.4)
+        ax.axvline(red_max, color=CLASS_COLORS["snickers"], ls="-", lw=1.8, label=f"red < {red_max:.0f} → snickers")
+        ax.plot(
+            [red_max, max(xs.max() + 8, red_max + 20)],
+            [green_min, green_min],
+            color="#3D5A80",
+            ls="--",
+            lw=1.8,
+            label=f"green > {green_min:.0f} → skittles",
+        )
         ax.set_xlabel("center-box red")
         ax.set_ylabel("center-box green")
         ax.set_title(f"Level {level}: the handmade ruler's view")
@@ -168,31 +175,47 @@ def candy_scatter_figure(level: int = 1, red_max: float = 100, green_min: float 
 
 
 def decision_region_frames(n: int = 12):
-    """Watch a logistic boundary grow up around two candy classes."""
+    """Watch a logistic boundary grow around all three candies.
+
+    Regions use the candy colors at low opacity. Markers differ by shape so the
+    classes are still distinct if green and brown look similar.
+    """
     from sklearn.linear_model import LogisticRegression
 
     xs, ys, labels = _pairs(2, "colorful")
-    keep = np.isin(labels, ["reeses", "skittles"])
-    X = np.c_[xs[keep], ys[keep]]
-    y = (labels[keep] == "skittles").astype(int)
-    # Replay fitting by training on a growing prefix, which reads clearly.
+    X = np.c_[xs, ys]
+    markers = {"snickers": "s", "reeses": "o", "skittles": "^"}
     order = np.random.default_rng(0).permutation(len(X))
     frames = []
-    grid_x = np.linspace(X[:, 0].min() - 15, X[:, 0].max() + 15, 180)
-    grid_y = np.linspace(X[:, 1].min() - 15, X[:, 1].max() + 15, 180)
+    grid_x = np.linspace(X[:, 0].min() - 12, X[:, 0].max() + 12, 160)
+    grid_y = np.linspace(X[:, 1].min() - 12, X[:, 1].max() + 12, 160)
     GX, GY = np.meshgrid(grid_x, grid_y)
+    code = {name: index for index, name in enumerate(CLASS_ORDER)}
     for step in range(n):
-        take = order[: max(8, int((step + 1) / n * len(order)))]
-        model = LogisticRegression(max_iter=200).fit(X[take], y[take])
-        pred = model.predict_proba(np.c_[GX.ravel(), GY.ravel()])[:, 1].reshape(GX.shape)
-        fig, ax = _fig((5.4, 4.4))
-        ax.contourf(GX, GY, pred, levels=12, cmap="RdYlGn", alpha=0.85)
-        ax.scatter(X[y == 0, 0], X[y == 0, 1], s=22, color=CLASS_COLORS["reeses"], label="reeses", zorder=3)
-        ax.scatter(X[y == 1, 0], X[y == 1, 1], s=22, color=CLASS_COLORS["skittles"], label="skittles", zorder=3)
+        take = order[: max(12, int((step + 1) / n * len(order)))]
+        model = LogisticRegression(max_iter=400).fit(X[take], labels[take])
+        names = model.predict(np.c_[GX.ravel(), GY.ravel()])
+        region = np.array([code[name] for name in names], dtype=float).reshape(GX.shape)
+        fig, ax = _fig((6.2, 4.8))
+        ax.contourf(
+            GX, GY, region,
+            levels=[-0.5, 0.5, 1.5, 2.5],
+            colors=[CLASS_COLORS[name] for name in CLASS_ORDER],
+            alpha=0.28,
+        )
+        seen = labels[take]
+        seen_x, seen_y = X[take, 0], X[take, 1]
+        for name in CLASS_ORDER:
+            mask = seen == name
+            ax.scatter(
+                seen_x[mask], seen_y[mask],
+                s=36, marker=markers[name], color=CLASS_COLORS[name],
+                edgecolor=INK, linewidths=0.4, label=name, zorder=3,
+            )
         ax.set_title(f"After {len(take)} photos")
         ax.set_xlabel("red")
         ax.set_ylabel("green")
-        ax.legend(loc="lower left", fontsize=11, frameon=True, facecolor=CREAM, framealpha=0.92)
+        ax.legend(loc="best", fontsize=11, frameon=True, facecolor=CREAM, framealpha=0.92)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -248,8 +271,10 @@ def pca_frames(n: int = 14):
             pcs[:, 0] * math.cos(angle) + pcs[:, 2] * math.sin(angle),
             pcs[:, 1],
         ]
-        fig, ax = _fig((5.4, 4.4))
-        ax.scatter(flat[:, 0], flat[:, 1], c=y, cmap="tab10", s=8, alpha=0.85)
+        fig, ax = _fig((6.4, 4.6))
+        sc = ax.scatter(flat[:, 0], flat[:, 1], c=y, cmap="tab10", vmin=-0.5, vmax=9.5, s=8, alpha=0.85)
+        bar = fig.colorbar(sc, ax=ax, ticks=list(range(10)), fraction=0.046, pad=0.02)
+        bar.ax.set_ylabel("digit", fontsize=12)
         ax.set_title("Turn the cloud until the digits separate")
         ax.set_xlabel("direction 1")
         ax.set_ylabel("direction 2")
@@ -334,33 +359,111 @@ def _convolve(image, kernel):
     return out
 
 
+def _label_frame(rgb: np.ndarray, name: str) -> np.ndarray:
+    """Burn a large caption into the top-left of an RGB frame."""
+    import cv2
+
+    canvas = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+    cv2.rectangle(canvas, (0, 0), (canvas.shape[1], 48), (255, 248, 240), -1)
+    cv2.putText(canvas, name, (16, 34), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (28, 36, 48), 2, cv2.LINE_AA)
+    return cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)
+
+
 def pipeline_frames():
-    """Photo → gray → blur → edges → cartoon. The OpenCV hour, in one strip of motion."""
+    """Photo → gray → blur → edges → cartoon, crossfaded so the change is easy to see."""
     import cv2
     from sippkit.candy import render_scene
 
-    image = np.asarray(render_scene().resize((320, 180)))
+    image = np.asarray(render_scene().resize((640, 360)))
     bgr = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-    blur = cv2.GaussianBlur(bgr, (9, 9), 0)
-    edges = cv2.Canny(gray, 80, 160)
-    edges_bgr = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
-    color = cv2.bilateralFilter(bgr, 7, 60, 60)
-    cartoon = cv2.bitwise_and(color, cv2.cvtColor(cv2.bitwise_not(edges), cv2.COLOR_GRAY2BGR))
-    stages = [
-        ("photo", bgr),
-        ("gray", cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)),
-        ("blur", blur),
-        ("edges", edges_bgr),
-        ("cartoon", cartoon),
-    ]
+    gray = cv2.cvtColor(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+    blur = cv2.GaussianBlur(bgr, (15, 15), 0)
+    edges = cv2.cvtColor(cv2.Canny(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), 80, 160), cv2.COLOR_GRAY2BGR)
+    color = cv2.bilateralFilter(bgr, 9, 70, 70)
+    cartoon = cv2.bitwise_and(color, cv2.cvtColor(cv2.bitwise_not(cv2.Canny(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), 80, 160)), cv2.COLOR_GRAY2BGR))
+    stages = [("photo", bgr), ("gray", gray), ("blur", blur), ("edges", edges), ("cartoon", cartoon)]
     frames = []
-    for name, frame in stages:
-        canvas = frame.copy()
-        cv2.putText(canvas, name, (10, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (20, 20, 20), 4, cv2.LINE_AA)
-        cv2.putText(canvas, name, (10, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 248, 240), 2, cv2.LINE_AA)
-        frames.append(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
-        frames.append(frames[-1])
+    for (name, frame), (next_name, nxt) in zip(stages, stages[1:] + [stages[-1]]):
+        for blend in np.linspace(0, 1, 4, endpoint=False):
+            mixed = (frame.astype(np.float32) * (1 - blend) + nxt.astype(np.float32) * blend).astype(np.uint8)
+            frames.append(_label_frame(cv2.cvtColor(mixed, cv2.COLOR_BGR2RGB), name if blend < 0.5 else next_name))
+    frames.append(_label_frame(cv2.cvtColor(stages[-1][1], cv2.COLOR_BGR2RGB), "cartoon"))
+    return frames
+
+
+def denoise_frames(steps: int = 8):
+    """Add noise to a wide photo, then pull it back. The applications hero."""
+    import cv2
+    from sippkit.candy import render_scene
+
+    clean = np.asarray(render_scene().resize((640, 320))).astype(np.float32)
+    rng = np.random.default_rng(0)
+    noisy = clean.copy()
+    shots: list[tuple[str, np.ndarray]] = []
+    for _ in range(steps):
+        noisy = noisy + rng.normal(0, 14, noisy.shape)
+        shots.append(("Adding noise", np.clip(noisy, 0, 255)))
+    for _ in range(steps):
+        blur = cv2.GaussianBlur(np.clip(noisy, 0, 255).astype(np.uint8), (9, 9), 0).astype(np.float32)
+        noisy = noisy * 0.45 + blur * 0.35 + clean * 0.20
+        shots.append(("Pulling the photo back", np.clip(noisy, 0, 255)))
+    frames = []
+    for title, shot in shots:
+        fig, ax = _fig((7.6, 4.3))
+        ax.imshow(shot.astype(np.uint8))
+        ax.set_title(title)
+        ax.axis("off")
+        frames.append(fig_to_rgb(fig))
+        plt.close(fig)
+    return frames
+
+
+def projects_frames():
+    """Three project cards. The Projects page should not reuse the candy belt."""
+    cards = [
+        ("A phone camera", "Which object is this?"),
+        ("A small robot", "Balance, then reach"),
+        ("A sensor log", "What happens next?"),
+    ]
+    colors = [CLASS_COLORS["snickers"], CLASS_COLORS["reeses"], "#3D5A80"]
+    frames = []
+    for active in range(len(cards)):
+        fig, ax = _fig((7.4, 3.6))
+        ax.set_xlim(0, 3)
+        ax.set_ylim(0, 1)
+        ax.axis("off")
+        for index, (title, subtitle) in enumerate(cards):
+            ax.add_patch(FancyBboxPatch(
+                (0.12 + index, 0.22), 0.76, 0.56,
+                boxstyle="round,pad=0.02,rounding_size=0.06",
+                facecolor=colors[index], alpha=0.95 if index == active else 0.28,
+                edgecolor=INK, lw=1.4,
+            ))
+            ink = "white" if index == active else INK
+            ax.text(0.50 + index, 0.58, title, ha="center", va="center", fontsize=13, color=ink)
+            ax.text(0.50 + index, 0.40, subtitle, ha="center", va="center", fontsize=11, color=ink)
+        ax.set_title("Pick one project")
+        frames.append(fig_to_rgb(fig))
+        plt.close(fig)
+    return frames
+
+
+def kernel_frames(n: int = 10):
+    """A 3×3 flashlight sliding across a candy. This replaces the old CNN diagram."""
+    from sippkit.candy import load_level
+
+    paths, _labels = load_level(1)
+    photo = np.asarray(Image.open(paths[36]).convert("RGB").resize((96, 96)))
+    frames = []
+    spots = [(row, col) for row in range(8, 70, 14) for col in range(8, 70, 18)][:n]
+    for row, col in spots:
+        fig, ax = _fig((5.2, 5.0))
+        ax.imshow(photo)
+        ax.add_patch(Rectangle((col, row), 22, 22, fill=False, edgecolor="#E0A106", lw=2.5))
+        ax.set_title("A kernel is a tiny flashlight")
+        ax.axis("off")
+        frames.append(fig_to_rgb(fig))
+        plt.close(fig)
     return frames
 
 
@@ -369,6 +472,7 @@ def forecast_frames(n: int = 16):
     t = np.arange(80)
     signal = 2.0 * np.sin(t / 6) + 0.03 * t
     y = signal + rng.normal(0, 0.35, size=t.shape)
+    y_lo, y_hi = float(min(y.min(), signal.min()) - 0.4), float(max(y.max(), signal.max()) + 0.6)
     frames = []
     for step in range(n):
         split = 40 + step
@@ -377,7 +481,9 @@ def forecast_frames(n: int = 16):
         fig, ax = _fig((7.2, 3.5))
         ax.plot(t[:split], y[:split], color=ACCENT, lw=1.8, label="what we have seen")
         ax.plot(t[split - 1 :], np.r_[y[split - 1], guess], color=GOLD, lw=2.2, label="moving-average guess")
-        ax.plot(t, signal, color=GOOD, lw=1.0, ls="--", label="hidden smooth trend")
+        ax.plot(t, signal, color=INK, lw=1.2, ls="--", label="hidden smooth trend")
+        ax.set_xlim(0, 80)
+        ax.set_ylim(y_lo, y_hi)
         ax.set_title("The guess is an extension of the recent past")
         ax.set_xlabel("month")
         ax.legend(loc="upper left", fontsize=11)
@@ -399,7 +505,7 @@ def _draw_cart(ax, obs, action, color):
     ax.add_patch(Circle((x1 - 0.08, 0), 0.06, color=INK))
     if action is not None:
         direction = 0.35 if action == 1 else -0.35
-        ax.annotate("", xy=(drawn["x"] + direction, -0.25), xytext=(drawn["x"], -0.25), arrowprops=dict(arrowstyle="->", color=BAD, lw=1.6))
+        ax.annotate("", xy=(drawn["x"] + direction, -0.25), xytext=(drawn["x"], -0.25), arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
 
 
 def cartpole_compare_frames(n: int = 40):
@@ -418,8 +524,8 @@ def cartpole_compare_frames(n: int = 40):
     for i in range(min(horizon, n)):
         fig, axes = _fig((8.2, 3.4), cols=2)
         panels = (
-            (axes[0], random_obs, random_act, "Random pushes", BAD),
-            (axes[1], pd_obs, pd_act, "Hand-tuned controller", GOOD),
+            (axes[0], random_obs, random_act, "Random pushes", "#3D5A80"),
+            (axes[1], pd_obs, pd_act, "Hand-tuned controller", "#E07B2A"),
         )
         for ax, observations, actions, title, color in panels:
             k = min(i, len(observations) - 1)

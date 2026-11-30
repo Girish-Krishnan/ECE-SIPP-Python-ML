@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | core is warm-up, autoencoder is stretch |
+| Difficulty | core. The compressor is a stretch. |
 | Time | about 90 minutes on the CPU subsets |
 | Notebook | [deep_learning_tutorials.ipynb](deep_learning_tutorials.ipynb) |
 
@@ -14,11 +14,9 @@
 
 - Train a small MLP and a small CNN on a few thousand digits.
 - See a convolution as a flashlight for edges.
-- Build CIFAR with a 3-channel transform defined *before* the dataset.
+- Build the color photos with a 3-channel transform defined before the dataset.
 
-The old notebook built CIFAR-10 with the MNIST transform, then defined the real transform too late. That is fixed.
-
-`03_transfer_learning.py` freezes ResNet-18 and trains the last layer on 200 synthetic color photos at 96px. `SIPP_CIFAR=1` switches to real CIFAR-10. `SIPP_FULL=1` is the longer run. `04_object_detection.py` draws blobs by default. `SIPP_DETECT=1` runs Faster R-CNN and plots the original photo, not the normalized tensor.
+`03_transfer_learning.py` freezes ResNet-18 and trains the last layer on 200 synthetic color photos at 96px. `SIPP_CIFAR=1` switches to real CIFAR-10. `SIPP_FULL=1` is the longer run. `04_object_detection.py` draws blobs by default. `SIPP_DETECT=1` runs Faster R-CNN on the photo itself.
 
 Feature maps: `assets/feature_maps.png`.
 

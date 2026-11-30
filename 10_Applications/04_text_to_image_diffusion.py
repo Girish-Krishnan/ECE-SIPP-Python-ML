@@ -1,6 +1,6 @@
 """Denoising, drawn small, plus an opt-in full Stable Diffusion path.
 
-The old model id runwayml/stable-diffusion-v1-5 was removed from Hugging Face.
+Loads stable-diffusion-v1-5/stable-diffusion-v1-5 only with --full.
 Full generation uses stable-diffusion-v1-5/stable-diffusion-v1-5 and only runs
 with --full, because it is a multi-gigabyte download and slow on CPU.
 """

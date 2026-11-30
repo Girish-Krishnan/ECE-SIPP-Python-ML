@@ -28,7 +28,7 @@ def nlp():
 | Time | about 60 minutes |
 | Needs | scikit-learn, nltk. Transformers and spaCy are optional. |
 
-> **What can go wrong.** The first time NLTK runs it needs the `punkt_tab` data. A sentiment model is a download, not a one-liner that is instant offline.
+> **What can go wrong.** The first time NLTK runs, it downloads its tokenizer. A sentiment model is a separate download.
 """),
         ("code", setup("5_NLP") + """
 import nltk
@@ -221,7 +221,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sippkit.anim import save_gif
 from sippkit.show import forecast_frames
-save_gif(forecast_frames(), "assets/hero.gif", fps=6)
+save_gif(forecast_frames(), "assets/hero.gif")
 display(Image(filename="assets/hero.gif"))
 co2 = sm.datasets.co2.load_pandas().data["co2"].resample("ME").mean().ffill()
 print(co2.tail())
@@ -316,7 +316,7 @@ import gymnasium as gym
 from sippkit.anim import save_gif
 from sippkit.physics import cartpole_pd, hillclimb_cartpole, rollout_cartpole
 from sippkit.show import cartpole_compare_frames, learning_curve_figure
-save_gif(cartpole_compare_frames(n=30), "assets/hero.gif", fps=10)
+save_gif(cartpole_compare_frames(n=30), "assets/hero.gif")
 display(Image(filename="assets/hero.gif"))
 """),
         ("md", """
@@ -335,7 +335,7 @@ rng = np.random.default_rng(0)
 report("always push left", lambda obs: 0)
 report("random pushes", lambda obs: int(rng.integers(0, 2)))
 report("hand-tuned", cartpole_pd)
-gains, scores = hillclimb_cartpole(generations=8, population=16, seed=0)
+gains, scores = hillclimb_cartpole(generations=14, population=6, seed=7)
 report("after guess-and-check", lambda obs, g=gains: cartpole_pd(obs, g))
 display(learning_curve_figure(
     scores, "generation", "steps balanced (average of 3 starts)",
@@ -400,11 +400,11 @@ Section 0 built the eyes. This section moves something.
 
 | | |
 | --- | --- |
-| Difficulty | warm-up if you liked the candy story, stretch if you extend the arm |
+| Difficulty | core if Section 0 made sense. Rewriting the arm is a stretch. |
 | Time | about 75 minutes |
 | Needs | numpy, matplotlib, gymnasium. No GPU. No game window. |
 
-Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. We draw the frames ourselves. The arm is two links and a bit of trig: law of cosines, then a PD loop on the joints.
+Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. We draw the frames ourselves. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
 
 > **Speaker note, if you teach this live.** "Level 2 of the candy lab was a lighting change. This is a mass change. Same lesson: a rule fit to one world breaks when the world moves."
 """),
@@ -417,8 +417,8 @@ from sippkit.physics import (
     pendulum_hold_only, rollout_cartpole, rollout_pendulum,
 )
 from sippkit.show import arm_frames, cartpole_compare_frames, learning_curve_figure
-save_gif(arm_frames(n=24), "assets/hero.gif", fps=10)
-save_gif(cartpole_compare_frames(n=28), "assets/cartpole.gif", fps=10)
+save_gif(arm_frames(n=24), "assets/hero.gif")
+save_gif(cartpole_compare_frames(n=28), "assets/cartpole.gif")
 display(Markdown("**The arm, heading for the green bin**"))
 display(Image(filename="assets/hero.gif"))
 display(Markdown("**Random pushes versus a tuned controller**"))
@@ -474,7 +474,7 @@ ax.legend(); fig.tight_layout(); plt.show()
 Start from zeros, which cannot balance anything. Propose a handful of gain vectors. Keep one only if the pole stays up longer. This is the smallest version of reinforcement learning: search in the space of controllers.
 """),
         ("code", """
-gains, scores = hillclimb_cartpole(generations=8, population=14, seed=2)
+gains, scores = hillclimb_cartpole(generations=14, population=6, seed=7)
 display(learning_curve_figure(
     scores, "generation", "steps balanced",
     "Keep a guess only when the pole lasts longer",

@@ -118,30 +118,22 @@ cv2.imwrite("assets/out_grabcut.png", cut)
         ("md", """
 ## Diffusion, the toy version
 
-Real Stable Diffusion is a huge model. The id `runwayml/stable-diffusion-v1-5` was removed from Hugging Face; the script now points at `stable-diffusion-v1-5/stable-diffusion-v1-5` and only loads it with `--full`.
+Real Stable Diffusion is a huge model. The script loads `stable-diffusion-v1-5/stable-diffusion-v1-5` only if you pass `--full`, and that wants a GPU.
 
-What you can see on a CPU in a second: add noise to a photo, then pull it back with a blur. That is not the trained model. It is the sentence "denoising, repeatedly" drawn so you can remember it.
+What you can see on a CPU: add noise to a photo, then pull it back with a blur. That is not the trained model. It is the sentence "denoising, repeatedly."
+
+![Adding noise, then pulling the photo back](assets/hero.gif)
 """),
         ("code", """
-rng = np.random.default_rng(0)
-clean = np.asarray(scene.resize((160, 90))).astype(np.float32)
-frames = []
-noisy = clean.copy()
-for step in range(8):
-    noisy = noisy + rng.normal(0, 18, noisy.shape)
-    frames.append(np.clip(noisy, 0, 255).astype(np.uint8))
-for step in range(8):
-    blur = cv2.GaussianBlur(np.clip(noisy, 0, 255).astype(np.uint8), (5, 5), 0).astype(np.float32)
-    noisy = noisy * 0.45 + blur * 0.40 + clean * 0.15
-    frames.append(np.clip(noisy, 0, 255).astype(np.uint8))
-save_gif(frames, "assets/hero.gif", fps=6)
-display(Image(filename="assets/hero.gif"))
-print("Left half of the gif adds noise. Right half pulls the photo back. A real diffusion model learned the second half.")
+from sippkit.anim import save_gif
+from sippkit.show import denoise_frames
+save_gif(denoise_frames(), "assets/hero.gif")
+print("Saved assets/hero.gif. The first half adds noise. The second half pulls the photo back.")
 """),
         ("md", """
 ## A pose, even with no webcam
 
-MediaPipe's old `mp.solutions` API was removed in 0.10.31. The scripts use the Tasks API when the model file is present, and otherwise draw the stick figure a pose model would return, so you can see the output shape without a camera.
+The pose scripts draw the stick figure a pose model returns, so you can see the output without a camera. If a pose-model file is sitting next to the script, they use that instead.
 
 ## Try this
 

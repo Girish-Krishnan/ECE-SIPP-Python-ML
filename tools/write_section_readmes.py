@@ -37,7 +37,7 @@ PAGES = {
         "Watch k change a neighbor vote from jumpy to blurry.",
         "Draw the cut a logistic regression makes through two iris species.",
     ],
-    body="Scripts: `00_linear_regression.py`, `02_knn_digits.py`, `03_perceptron.py`, `04_logistic_regression.py`. There is no `01`. The boundary picture lives in the notebook.",
+    body="Scripts: `00_linear_regression.py`, `02_knn_digits.py`, `03_perceptron.py`, `04_logistic_regression.py`. The boundary picture lives in the notebook.",
     tries=[
         "`warm-up` — Set k to 1 and to 50 on the moons. Which border memorized the noise?",
         "`stretch` — Add the third iris species. A single straight cut is no longer the whole story.",
@@ -73,7 +73,7 @@ PAGES = {
         "See a convolution as a flashlight for edges.",
         "Build CIFAR with a 3-channel transform defined *before* the dataset.",
     ],
-    body="""The old notebook built CIFAR-10 with the MNIST transform, then defined the real transform too late. That is fixed.
+    body="""The color photos use a 3-channel transform, defined before the dataset is built.
 
 `03_transfer_learning.py` freezes ResNet-18 and trains the last layer on 200 CIFAR photos at 96px. `SIPP_FULL=1` is the longer run. `04_object_detection.py` draws blobs by default. `SIPP_DETECT=1` runs Faster R-CNN and plots the original photo, not the normalized tensor.
 
@@ -92,7 +92,7 @@ Feature maps: `assets/feature_maps.png`.
     difficulty="warm-up",
     time="about 60 minutes",
     goals=[
-        "Tokenize a sentence (NLTK needs both `punkt` and `punkt_tab` now).",
+        "Tokenize a sentence. The notebook fetches the tokenizer data it needs.",
         "Turn sentences into word counts and classify a sentence you write.",
         "Know the difference between a feelings ruler and a downloaded sentiment model.",
     ],
@@ -189,10 +189,10 @@ Also in `assets/`: `cartpole.gif`, `learning_curve.png`.
 ),
 "10_Applications/README.md": dict(
     title="10 · Applications",
-    hero="assets/sample.png",
-    alt="A drawn belt of candies",
+    hero="assets/hero.gif",
+    alt="A photo gaining noise, then being pulled back",
     notebook="applications.ipynb",
-    difficulty="notebook is warm-up. YOLO, SAM, diffusion, and a local LLM are stretch.",
+    difficulty="the notebook is an afternoon. YOLO, SAM, diffusion, and a local LLM are optional.",
     time="about 40 minutes, or an afternoon",
     goals=[
         "Read a sign, plot a waveform, and cut out a foreground on CPU.",
@@ -201,11 +201,11 @@ Also in `assets/`: `cartpole.gif`, `learning_curve.png`.
     ],
     body="""| Script | Default | Opt in |
 | --- | --- | --- |
-| `00_pose_estimation_mediapipe.py` | Stick figure. Tasks API if `pose_landmarker_lite.task` is present. | The old `mp.solutions` API is gone as of 0.10.31. |
-| `01_face_mesh_mediapipe.py` | A drawn outline. | Same Tasks note. |
+| `00_pose_estimation_mediapipe.py` | Stick figure. | Uses a pose-model file when one is next to the script. |
+| `01_face_mesh_mediapipe.py` | A drawn outline. | Same idea: a model file, or the drawing. |
 | `02_yolov8_webcam.py` | Bright blobs, or YOLO11 nano if ultralytics is installed. | `--camera`, `--weights yolov8n.pt` |
 | `03_segment_anything.py` | GrabCut. | `--sam` plus a ViT-B checkpoint you download. Not ViT-H. |
-| `04_text_to_image_diffusion.py` | Noise, then a blur. | `--full` loads `stable-diffusion-v1-5/stable-diffusion-v1-5`. The old `runwayml/stable-diffusion-v1-5` id 404s. |
+| `04_text_to_image_diffusion.py` | Noise, then a blur. | `--full` loads `stable-diffusion-v1-5/stable-diffusion-v1-5`. |
 | `05_ocr_tesseract.py` | Writes `assets/ocr_sample.png` and reads it if Tesseract is installed. | |
 | `06_llama_cpp_demo.py` | Prints a prompt and exits. | `--model something.gguf` |
 | `07_whisper_transcription.py` | Saves a waveform. | `SIPP_WHISPER=1` loads the tiny model. |

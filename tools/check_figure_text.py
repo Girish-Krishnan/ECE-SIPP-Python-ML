@@ -21,14 +21,17 @@ from sippkit.layout import FigureTextError, assert_text_fits
 from sippkit.show import (
     candy_scatter_figure,
     decision_region_frames,
+    denoise_frames,
     feature_map_figure,
     forecast_frames,
     gradient_descent_frames,
+    kernel_frames,
     kmeans_frames,
     learning_curve_figure,
     loss_surface_figure,
     network_frames,
     pca_frames,
+    projects_frames,
     sentiment_figure,
     softmax_figure,
 )
@@ -60,6 +63,9 @@ def main() -> int:
         _frames("forecast", lambda: forecast_frames(n=3))
         _frames("cart-pole", lambda: cartpole_compare_frames(n=4))
         _frames("arm", lambda: arm_frames(n=4))
+        _frames("denoise", lambda: denoise_frames(steps=2))
+        _frames("kernel", lambda: kernel_frames(n=2))
+        _frames("projects", projects_frames)
         _still("loss surface", loss_surface_figure())
         _still("softmax", softmax_figure())
         _still("scatter level 1", candy_scatter_figure(1))

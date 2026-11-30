@@ -27,15 +27,28 @@ def fig_to_rgb(fig) -> np.ndarray:
 def save_gif(
     frames: list[np.ndarray],
     path: str | Path,
-    fps: int = 12,
-    max_width: int = 640,
+    fps: int | None = None,
+    max_width: int = 720,
+    seconds: float = 5.0,
+    hold: float = 1.5,
 ) -> Path:
-    """Write an optimized looping GIF. Frames are RGB uint8 arrays."""
+    """Write a looping GIF that plays for about five seconds, then rests on the last frame.
+
+    Pass ``fps`` only when you need a specific speed. The default paces the
+    frames you handed in so a short loop does not snap back immediately.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    frames = [np.ascontiguousarray(frame) for frame in frames]
+    if not frames:
+        raise ValueError("save_gif needs at least one frame")
+    if fps is None:
+        fps = max(2, int(round(len(frames) / seconds)))
+    hold_frames = max(1, int(round(hold * fps)))
+    frames = frames + [frames[-1]] * hold_frames
     images: list[Image.Image] = []
     for frame in frames:
-        image = Image.fromarray(np.ascontiguousarray(frame), mode="RGB")
+        image = Image.fromarray(frame, mode="RGB")
         if image.width > max_width:
             height = max(1, int(image.height * max_width / image.width))
             image = image.resize((max_width, height), Image.Resampling.LANCZOS)

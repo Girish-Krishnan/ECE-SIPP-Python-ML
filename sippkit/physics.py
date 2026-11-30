@@ -59,31 +59,44 @@ def random_cartpole(obs, rng=None) -> int:
     return int(rng.integers(0, 2))
 
 
-def hillclimb_cartpole(generations: int = 10, population: int = 20, seed: int = 0):
+def hillclimb_cartpole(generations: int = 10, population: int = 16, seed: int = 0):
     """Guess-and-check for the four gains. Keep a guess only if the pole lasts longer.
 
-    This is the whole idea of learning by trying, before anyone says "policy gradient."
+    The pole starts leaned over, and each guess is only a small nudge of the
+    last one, so the score climbs across generations instead of jumping to the
+    ceiling on the first lucky draw.
     Returns ``(best_gains, scores_by_generation)``.
     """
+    gym = _require_gym()
     rng = np.random.default_rng(seed)
 
     def score(candidate) -> float:
-        totals = [
-            rollout_cartpole(lambda obs, g=candidate: cartpole_pd(obs, g), seed=s, max_steps=250)[2]
-            for s in (0, 1, 2)
-        ]
+        """How many steps the pole stays up, from a real lean. 120 is the cap."""
+        horizon = 120
+        totals = []
+        for seed_i, angle in ((0, 0.10), (1, 0.18)):
+            env = gym.make("CartPole-v1")
+            env.reset(seed=seed_i)
+            env.unwrapped.state = np.array([0.0, 0.0, angle, 0.0])
+            obs = np.array(env.unwrapped.state, dtype=np.float32)
+            total = 0.0
+            for _ in range(horizon):
+                obs, reward, terminated, truncated, _ = env.step(int(cartpole_pd(obs, candidate)))
+                total += float(reward)
+                if terminated or truncated:
+                    break
+            env.close()
+            totals.append(total)
         return float(np.mean(totals))
 
     gains = np.zeros(4)
     best = score(gains)
     history = [best]
-    for generation in range(generations):
-        spread = 6.0 * (0.82 ** generation) + 0.35
+    # Bounded nudges. A single draw cannot invent a finished controller.
+    spread = np.array([0.05, 0.05, 0.04, 0.04])
+    for _generation in range(generations):
         for _ in range(population):
-            if rng.random() < 0.3:
-                trial = rng.normal(0, 5.0, size=4)
-            else:
-                trial = gains + rng.normal(0, spread, size=4)
+            trial = gains + rng.uniform(-1, 1, size=4) * spread
             trial_score = score(trial)
             if trial_score > best:
                 gains, best = trial, trial_score

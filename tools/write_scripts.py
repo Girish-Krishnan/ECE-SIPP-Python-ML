@@ -227,7 +227,7 @@ APPS = {
 "00_pose_estimation_mediapipe.py": '''
 """Pose on a still image.
 
-MediaPipe 0.10.31 removed mp.solutions. This script uses the Tasks API when a
+This script uses MediaPipe's Tasks API when a
 .task model is already on disk, and otherwise draws a standing stick figure so
 you can see the output of a pose model without a webcam or a download.
 """
@@ -283,7 +283,7 @@ def main():
         else:
             frame = draw_stick(frame)
             print("No pose_landmarker_lite.task next to this script.")
-            print("The Tasks API replaced mp.solutions in mediapipe 0.10.31.")
+            print("Install mediapipe and a pose model file to draw a real skeleton.")
             print("Download the lite model from the MediaPipe model gallery to run it for real.")
     except Exception as exc:
         frame = draw_stick(cv2.imread(str(home / "assets" / "sample.png")))
@@ -299,7 +299,7 @@ if __name__ == "__main__":
 "01_face_mesh_mediapipe.py": '''
 """Face mesh: Tasks API if the model file is present, otherwise a drawn face outline.
 
-mp.solutions was removed in mediapipe 0.10.31.
+Draws an outline unless a face-landmark model file is next to the script.
 """
 import sys
 from pathlib import Path
@@ -318,7 +318,7 @@ def main():
     if model.exists():
         print("Found", model.name, "- wire the Tasks FaceLandmarker here the same way as the pose script.")
     else:
-        print("No face_landmarker.task. Drew an outline instead of calling the removed mp.solutions API.")
+        print("No face_landmarker.task next to this script. Drew an outline instead.")
     dest = home / "assets" / "out_face_mesh.png"
     cv2.imwrite(str(dest), frame)
     print("saved", dest)
@@ -452,7 +452,7 @@ if __name__ == "__main__":
 "04_text_to_image_diffusion.py": '''
 """Denoising, drawn small, plus an opt-in full Stable Diffusion path.
 
-The old model id runwayml/stable-diffusion-v1-5 was removed from Hugging Face.
+Loads stable-diffusion-v1-5/stable-diffusion-v1-5 only with --full.
 Full generation uses stable-diffusion-v1-5/stable-diffusion-v1-5 and only runs
 with --full, because it is a multi-gigabyte download and slow on CPU.
 """

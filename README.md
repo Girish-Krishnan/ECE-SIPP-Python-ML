@@ -26,7 +26,8 @@ flowchart TD
   sup --> deep["4 · Deep learning<br/>layers and filters"]
   deep --> vision["6 · Computer vision<br/>filters you can see"]
   deep --> lang["5 · Language<br/>words as numbers"]
-  found --> time["7 · Signals in time"]
+  unsup --> deep
+  found --> time["7 · Signals over time"]
   sup --> rl["8 · Learning by trying"]
   rl --> arm["9 · Robotics<br/>the arm that moves the candy"]
   vision --> apps["10 · Applications<br/>this afternoon vs needs a GPU"]
@@ -38,14 +39,14 @@ flowchart TD
 
 | | Section | What it feels like | Time | Start |
 | --- | --- | --- | --- | --- |
-| 0 | [The candy robot](0_Introduction/README.md) | Live. A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
+| 0 | [The candy robot](0_Introduction/README.md) | Live, together. A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
 | 1 | [Foundations](1_Foundations/README.md) | Tables, flowers, tiny digit photos, missing numbers. | 45 min | [notebook](1_Foundations/foundations.ipynb) |
 | 2 | [Supervised](2_Supervised_ML/README.md) | Fit a line. Watch a border move. | 90 min | [notebook](2_Supervised_ML/supervised_ml_tutorials.ipynb) |
 | 3 | [Unsupervised](3_Unsupervised_ML/README.md) | Groups with no answer key. Squash a cloud. | 60 min | [notebook](3_Unsupervised_ML/unsupervised_ml_tutorials.ipynb) |
 | 4 | [Deep learning](4_Deep_Learning/README.md) | Layers, filters, a compressor for digits. | 90 min | [notebook](4_Deep_Learning/deep_learning_tutorials.ipynb) |
 | 5 | [Language](5_NLP/README.md) | Counts of words, a feelings ruler. | 60 min | [notebook](5_NLP/nlp_tutorials.ipynb) |
 | 6 | [Computer vision](6_OpenCV/README.md) | Gray, edges, cartoon. No webcam required. | 45 min | [notebook](6_OpenCV/vision.ipynb) |
-| 7 | [Signals in time](7_Time_Series/README.md) | CO₂, seasons, a forecast that did not peek. | 60 min | [notebook](7_Time_Series/time_series_tutorials.ipynb) |
+| 7 | [Signals over time](7_Time_Series/README.md) | CO₂, seasons, a forecast that did not peek. | 60 min | [notebook](7_Time_Series/time_series_tutorials.ipynb) |
 | 8 | [Learning by trying](8_Reinforcement_Learning/README.md) | A pole, a valley, an honest humanoid note. | 45 min | [notebook](8_Reinforcement_Learning/reinforcement_learning_tutorials.ipynb) |
 | 9 | [Robotics](9_Robotics/README.md) | PD control, a heavier pole, a two-link arm. | 75 min | [notebook](9_Robotics/robotics.ipynb) |
 | 10 | [Applications](10_Applications/README.md) | OCR, a waveform, GrabCut, a toy denoiser. | 40 min | [notebook](10_Applications/applications.ipynb) |
@@ -53,21 +54,27 @@ flowchart TD
 
 ## Setup
 
-**Colab, which is the path to use during the live hour.** Open the badge in [Section 0](0_Introduction/README.md) and run the first cell. It clones this repo so the pictures and the synthetic candy set resolve. CPU runtime is enough.
+**Colab, which is the path to use during the live hour.** Open this notebook, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve.
 
-**Your laptop, lite.** Section 0 and the robotics section:
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)
+
+**Your laptop, lite.** Section 0 and the robotics section. Python 3.11 or 3.12.
 
 ```bash
+git clone https://github.com/Girish-Krishnan/ECE-SIPP-Python-ML.git
+cd ECE-SIPP-Python-ML
 pip install -r requirements-lite.txt
 ```
 
-That file pins the versions this workshop was last run with, including a CPU build of PyTorch. Python 3.11 or 3.12.
+That file pins the versions this workshop was last run with, including a CPU build of PyTorch.
 
 **Your laptop, the rest of the sections:**
 
 ```bash
 pip install -r requirements.txt
 ```
+
+Exercises tagged `warm-up` change one number. Exercises tagged `stretch` ask for a new idea. Those two words are the difficulty labels on the try-this lists.
 
 **Optional and heavy** (YOLO, Whisper, a local LLM, real diffusion): read `requirements-full.txt` and uncomment one line at a time. The scripts run without those packages and tell you what they skipped.
 

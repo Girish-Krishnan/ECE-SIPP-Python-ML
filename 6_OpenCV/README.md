@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Difficulty | warm-up |
+| Difficulty | an afternoon of filters |
 | Time | about 45 minutes |
 | Notebook | [vision.ipynb](vision.ipynb) |
 

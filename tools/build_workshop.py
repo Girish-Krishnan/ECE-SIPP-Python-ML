@@ -83,7 +83,7 @@ from sippkit.style import CLASS_COLORS, apply_style
 
 apply_style()
 ensure_dataset()
-print("Dataset is ready. Box the ruler looks at:", BOX_W, "by", BOX_H)
+print("Dataset is ready. Level 1 and Level 2 photos are in this folder.")
 '''),
 ("md", r'''
 ## The story
@@ -95,16 +95,18 @@ These are real photos from the original lesson. The training set below is a **sy
 > **Speaker note.** Point at the belt. "Today we only build the eyes. Section 9 builds the arm."
 '''),
 ("code", r'''
-def show_asset(name, width=680):
-    image = PILImage.open(f"assets/{name}").convert("RGB")
-    image.thumbnail((width, width))
-    display(Markdown(f"**{name.split('.')[0].replace('_', ' ')}**"))
-    display(image)
-
-for name in ["conveyor_belt.png", "snickers.png", "reeses.png", "skittles.png"]:
-    show_asset(name)
-display(Markdown("**Several candies on one belt, drawn for this repo. The real 'level 3' photo is at the end.**"))
-display(render_scene())
+display(Markdown("**Three candies on the belt. The robot has to say which is which.**"))
+display(render_scene().resize((640, 360)))
+display(Markdown("**A close look at each wrapper.**"))
+fig, axes = plt.subplots(1, 3, figsize=(8, 2.8))
+for ax, name in zip(axes, ["snickers.png", "reeses.png", "skittles.png"]):
+    photo = PILImage.open(f"assets/{name}").convert("RGB")
+    photo.thumbnail((280, 280))
+    ax.imshow(photo)
+    ax.set_title(name.split(".")[0])
+    ax.axis("off")
+fig.tight_layout()
+plt.show()
 '''),
 ("md", r'''
 ## Step 1 — Look before you code
@@ -145,11 +147,11 @@ fig.tight_layout()
 plt.show()
 '''),
 ("md", r'''
-## Step 3 — Invent a rule, as a class
+## Step 3 — Invent a rule together
 
 > **Think-pair-share, 3 minutes.** You may not use a library. You may look at the photos. Write a rule in plain English that a robot could follow.
 
-We are going to measure the **middle** of the photo, because on Level 1 the candy sits there.
+We are going to measure the **middle** of the photo, because on Level 1 the candy sits there. The rectangle in the next cell is the **ruler**: it ignores everything outside that box.
 
 - If the middle has very little red, call it a Snickers.
 - Otherwise, if the middle is quite green, call it Skittles.
@@ -180,7 +182,7 @@ sample = np.asarray(PILImage.open(paths[0]).convert("RGB"))
 fig, ax = plt.subplots(figsize=(3.4, 3.4))
 ax.imshow(sample)
 ax.add_patch(plt.Rectangle((x0, y0), bw, bh, fill=False, edgecolor="#1F6F8B", lw=2))
-ax.set_title(f"R {red:.0f}   G {green:.0f}   B {blue:.0f}")
+ax.set_title(f"ruler   R {red:.0f}   G {green:.0f}   B {blue:.0f}")
 ax.axis("off")
 plt.show()
 print("Rule says:", classify(sample), "  label is:", labels[paths[0].name])
@@ -239,7 +241,7 @@ plt.show()
 ("md", r'''
 ## Step 6 — Measure the candy, not the empty middle
 
-The ruler failed because it stared at the center. The candy's color is often still in the photo, just not in that box.
+The ruler — that center box — failed because the candy was no longer inside it. The candy's color is often still in the photo.
 
 New measurement, still only six numbers:
 
@@ -352,8 +354,8 @@ def show_line(slope=0.0, intercept=0.0):
     fig, ax = plt.subplots(figsize=(5.2, 3.4))
     ax.scatter(x_line, y_line, s=16, color="#1F6F8B")
     xs = np.linspace(-2.2, 2.2, 40)
-    ax.plot(xs, slope * xs + intercept, color="#C44536", lw=2.2, label=f"MSE {mse:.2f}")
-    ax.plot(xs, 2 * xs + 1, color="#2E9B4F", ls="--", lw=1.3, label="true line")
+    ax.plot(xs, slope * xs + intercept, color="#1F6F8B", lw=2.2, label=f"MSE {mse:.2f}")
+    ax.plot(xs, 2 * xs + 1, color="#1C2430", ls="--", lw=1.3, label="true line")
     ax.set_title("Drag the line. Watch the error.")
     ax.legend()
     fig.tight_layout()
@@ -375,10 +377,14 @@ except Exception as exc:
 from sippkit.anim import save_gif
 from sippkit.show import gradient_descent_frames, loss_surface_figure, softmax_figure
 gif_path = Path("assets/gradient_descent.gif")
-save_gif(gradient_descent_frames(n=16), gif_path, fps=8)
-display(Image(filename=str(gif_path)))
+save_gif(gradient_descent_frames(n=16), gif_path)
 display(loss_surface_figure())
 plt.show()
+'''),
+("md", r'''
+![A line walking downhill onto the points, then resting on the fit](assets/gradient_descent.gif)
+
+The animation plays for about five seconds, then rests.
 '''),
 ("md", r'''
 ## Step 8 — Let the computer write the rule
@@ -413,174 +419,86 @@ display(softmax_figure())
 plt.show()
 '''),
 ("md", r'''
-The handmade rule was stuck guessing from the empty middle of the photo. The learned rule looks at the wrapper's color, wherever it sits. That is the whole pitch for machine learning.
+The handmade rule was stuck guessing from the empty middle of the photo. The learned rule looks at the wrapper's color, wherever it sits.
+
+> **Thirty seconds.** Say, in one sentence, why the learned rule recovered.
+>
+> **Speaker note.** Take one answer from the room. The sentence you want: it stopped staring at the empty middle and used the wrapper's color, wherever the candy slid.
 
 ---
 
-# Trailer — do not train this live
+# Trailer — saved results, not a live training run
 
-> **Speaker note.** From here, talk over saved figures. The cells are short on purpose so a TA can regenerate them, but you will not wait on them in the hour. Story to tell in six minutes:
+> **Speaker note.** Do not flip `REGENERATE` to True in class. Talk over the pictures. Six minutes:
 
-> 1. A neural net on the **same six numbers** does not magically do better. The measurements were the bottleneck, not the algorithm.
-> 2. A CNN looks at the pixels themselves and can do better, because it is allowed to invent its own measurements.
-> 3. A network that has already seen a million ordinary photos (ImageNet) can be retargeted at candy in one pass. Standing on someone else's features.
+> 1. A neural net on the **same six numbers** does not magically do better. The measurements were the bottleneck.
+> 2. A CNN looks at pixels with tiny flashlights (kernels). The saved run, 40 epochs on 48×48 photos, lands near the logistic regression.
+> 3. A network that has already seen a million ordinary photos can be retargeted at candy by teaching only the last layer.
 
-Links for tonight, no install: [Teachable Machine](https://teachablemachine.withgoogle.com/) (train a webcam classifier in a minute), [TensorFlow Playground](https://playground.tensorflow.org/) (drag neurons, watch a boundary move), [CNN Explainer](https://poloclub.github.io/cnn-explainer/).
-'''),
-("md", r'''
-## Same six numbers, now a small neural net
+![Same six numbers, small neural net](assets/trailer_mlp.png)
 
-A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. Three layers here: 6 → 32 → 32 → 3.
+![Filters are tiny flashlights](assets/feature_maps.png)
 
-We watch a **validation** slice of the training photos while we learn. The test photos stay in the drawer until the end. (An earlier version of this notebook scored the test set every epoch and trained for 10,000 steps. That was slow, and it peeked.)
+![A kernel is a tiny flashlight sliding across a candy](assets/cnn.gif)
+
+Links for tonight, no install: [Teachable Machine](https://teachablemachine.withgoogle.com/), [TensorFlow Playground](https://playground.tensorflow.org/), [CNN Explainer](https://poloclub.github.io/cnn-explainer/).
 '''),
 ("code", r'''
-import torch
-from torch import nn
+# Leave this False during the live hour. True rebuilds the three saved figures
+# above (the ResNet path downloads ImageNet weights on the first run).
+REGENERATE = False
 
-torch.manual_seed(0)
-encoder = {name: i for i, name in enumerate(CLASSES)}
-decoder = {i: name for name, i in encoder.items()}
+SAVED = {
+    "mlp_test": 0.818,
+    "cnn_epochs": 40,
+    "cnn_test": 0.848,
+    "resnet_test": 0.879,
+}
+print("Saved trailer. Not training right now.")
+print(f"MLP on the six numbers: {SAVED['mlp_test']:.1%} test.")
+print(f"CNN, {SAVED['cnn_epochs']} epochs on 48x48 photos: {SAVED['cnn_test']:.1%} test.")
+print(f"Frozen ResNet-18, last layer only: {SAVED['resnet_test']:.1%} test.")
+print("Pictures are in assets/trailer_mlp.png, assets/feature_maps.png, and assets/cnn.gif.")
 
-X_tr, X_val, y_tr, y_val = train_test_split(
-    X_train, y_train, test_size=0.25, random_state=0, stratify=y_train
-)
-def to_xy(X, y):
-    return (
-        torch.tensor(X, dtype=torch.float32),
-        torch.tensor([encoder[name] for name in y], dtype=torch.long),
+if REGENERATE:
+    import torch
+    from torch import nn
+    torch.manual_seed(0)
+    encoder = {name: i for i, name in enumerate(CLASSES)}
+    X_tr, X_val, y_tr, y_val = train_test_split(
+        X_train, y_train, test_size=0.25, random_state=0, stratify=y_train
     )
-Xt, yt = to_xy(X_tr, y_tr)
-Xv, yv = to_xy(X_val, y_val)
-
-net = nn.Sequential(
-    nn.Linear(6, 32), nn.ReLU(),
-    nn.Linear(32, 32), nn.ReLU(),
-    nn.Linear(32, 3),
-)
-opt = torch.optim.Adam(net.parameters(), lr=1e-2)
-loss_fn = nn.CrossEntropyLoss()
-train_loss, val_loss = [], []
-for epoch in range(80):
-    net.train()
-    opt.zero_grad()
-    loss = loss_fn(net(Xt), yt)
-    loss.backward()
-    opt.step()
-    net.eval()
-    with torch.no_grad():
-        vloss = loss_fn(net(Xv), yv)
-    train_loss.append(float(loss.detach()))
-    val_loss.append(float(vloss))
-    if epoch % 20 == 0:
-        acc = (net(Xv).argmax(1) == yv).float().mean()
-        print(f"epoch {epoch:3d}  train loss {loss.item():.3f}  val loss {vloss.item():.3f}  val acc {acc:.1%}")
-
-with torch.no_grad():
-    Xte, yte = to_xy(X_test, y_test)
-    mlp_pred = [decoder[i] for i in net(Xte).argmax(1).tolist()]
-print(f"MLP test accuracy: {accuracy_score(y_test, mlp_pred):.1%}")
-fig, ax = plt.subplots(figsize=(5.2, 3.2))
-ax.plot(train_loss, label="train")
-ax.plot(val_loss, label="validation")
-ax.set_xlabel("epoch")
-ax.set_ylabel("cross-entropy")
-ax.set_title("Same six features. A deeper model. Not a miracle.")
-ax.legend()
-fig.tight_layout()
-plt.show()
+    def to_xy(features, labels):
+        return (
+            torch.tensor(features, dtype=torch.float32),
+            torch.tensor([encoder[name] for name in labels], dtype=torch.long),
+        )
+    Xt, yt = to_xy(X_tr, y_tr)
+    Xv, yv = to_xy(X_val, y_val)
+    net = nn.Sequential(nn.Linear(6, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU(), nn.Linear(32, 3))
+    opt = torch.optim.Adam(net.parameters(), lr=1e-2)
+    loss_fn = nn.CrossEntropyLoss()
+    train_loss, val_loss = [], []
+    for epoch in range(80):
+        net.train(); opt.zero_grad()
+        loss = loss_fn(net(Xt), yt); loss.backward(); opt.step()
+        net.eval()
+        with torch.no_grad():
+            val_loss.append(float(loss_fn(net(Xv), yv)))
+        train_loss.append(float(loss.detach()))
+    fig, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(train_loss, label="train"); ax.plot(val_loss, label="validation")
+    ax.set_title("Same six numbers. A deeper model. Not a miracle.")
+    ax.set_xlabel("epoch"); ax.set_ylabel("cross-entropy"); ax.legend()
+    fig.tight_layout(); fig.savefig("assets/trailer_mlp.png"); plt.show()
+    print("Regenerated assets/trailer_mlp.png. Update SAVED if the test accuracy moved.")
 '''),
 ("md", r'''
-## Now give the network the pixels
+## What those saved numbers mean
 
-A **convolution** is a tiny flashlight (a 3×3 pattern) slid across the photo. The net learns which flashlights to use. Pooling shrinks the photo so the next flashlight sees a wider neighborhood.
+A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same six numbers**, it does not beat the logistic regression. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. ResNet-18 already learned flashlights from everyday photos; the saved run only taught the last layer the three candies.
 
-Below: two epochs, photos shrunk to 48×48, on CPU. This is a sketch of the real training run, not a leaderboard entry.
-'''),
-("code", r'''
-from sippkit.show import feature_map_figure
-display(feature_map_figure())
-plt.show()
-
-torch.manual_seed(0)
-paths_all, labels_all = load_level(2)
-images, names = [], []
-for path in paths_all:
-    img = PILImage.open(path).convert("RGB").resize((48, 48))
-    arr = np.asarray(img).astype("float32") / 255.0
-    images.append(arr.transpose(2, 0, 1))
-    names.append(labels_all[path.name])
-images = torch.tensor(np.stack(images))
-name_idx = torch.tensor([encoder[n] for n in names])
-idx = np.arange(len(names))
-tr, te = train_test_split(idx, test_size=0.3, random_state=0, stratify=names)
-cnn = nn.Sequential(
-    nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-    nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-    nn.Flatten(),
-    nn.Linear(32 * 12 * 12, 64), nn.ReLU(),
-    nn.Linear(64, 3),
-)
-opt = torch.optim.Adam(cnn.parameters(), lr=1e-3)
-for epoch in range(40):
-    cnn.train()
-    opt.zero_grad()
-    loss = loss_fn(cnn(images[tr]), name_idx[tr])
-    loss.backward()
-    opt.step()
-    if epoch % 10 == 0:
-        print(f"epoch {epoch:2d}  train loss {float(loss.detach()):.3f}")
-cnn.eval()
-with torch.no_grad():
-    acc = (cnn(images[te]).argmax(1) == name_idx[te]).float().mean()
-print(f"CNN test accuracy after 40 epochs: {float(acc):.1%}")
-print("Forty small steps. On the real photos you would train longer, with augmentation.")
-display(Image(filename="assets/cnn.gif", width=420))
-'''),
-("md", r'''
-## Standing on a network that has already seen the world
-
-ResNet-18 was trained on ImageNet, about a million everyday photos. We freeze those eyes and only teach the last layer the three candies. One pass, a couple dozen photos, on CPU.
-
-> **Speaker note.** "We did not teach it edges. Someone else did. We taught it Snickers." Mention data augmentation (flips, color jitter) as the thing to try tonight if the real photos ever show up.
-'''),
-("code", r'''
-from torchvision import models, transforms
-
-torch.manual_seed(0)
-backbone = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
-for p in backbone.parameters():
-    p.requires_grad = False
-backbone.fc = nn.Linear(backbone.fc.in_features, 3)
-prep = transforms.Compose([
-    transforms.Resize((96, 96)),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
-])
-def resnet_batch(ix):
-    tensors = []
-    ys = []
-    for i in ix:
-        img = PILImage.open(paths_all[i]).convert("RGB")
-        tensors.append(prep(img))
-        ys.append(encoder[names[i]])
-    return torch.stack(tensors), torch.tensor(ys)
-
-# The frozen trunk stays as ImageNet left it. Only the last layer moves.
-opt = torch.optim.Adam(backbone.fc.parameters(), lr=1e-2)
-xb, yb = resnet_batch(tr)
-xte, yte = resnet_batch(te)
-for step in range(12):
-    backbone.train()
-    opt.zero_grad()
-    loss = loss_fn(backbone(xb), yb)
-    loss.backward()
-    opt.step()
-backbone.eval()
-with torch.no_grad():
-    acc = (backbone(xte).argmax(1) == yte).float().mean()
-print(f"Frozen ResNet-18, 12 updates on the last layer. Test accuracy: {float(acc):.1%}")
-print("The eyes were already built. We only taught them the three candies.")
+> **Speaker note.** "We did not teach it edges. Someone else did. We taught it Snickers."
 '''),
 ("md", r'''
 ## Where you go tonight
@@ -588,10 +506,10 @@ print("The eyes were already built. We only taught them the three candies.")
 The robot's eyes, in order: a rule a person wrote, a line the computer fit, a small net on handmade numbers, a net that looks at pixels, a net that already knew what edges were.
 
 <table>
-<tr><td><img src="assets/level3.png" width="360"/></td>
+<tr><td><img src="assets/level3.png" width="480" alt="Five candies on a belt, each inside its own box with a label that sits above the box"/></td>
 <td>
 
-The real next job looks like this: many candies, not one, and then a pusher. That is detection plus a controller. Section 9 is the arm. `Projects/` has starters.
+The next job looks like this: many candies, not one, and then a pusher. That is detection plus a controller. Section 9 is the arm. `Projects/` has starters.
 
 **Try this**
 

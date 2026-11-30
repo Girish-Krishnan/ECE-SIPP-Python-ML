@@ -189,7 +189,7 @@ The candy hour already fit a logistic regression. This folder slows that idea do
         ("code", setup("2_Supervised_ML") + """
 from sippkit.anim import save_gif
 from sippkit.show import gradient_descent_frames
-save_gif(gradient_descent_frames(n=14), "assets/gradient_descent.gif", fps=8)
+save_gif(gradient_descent_frames(n=14), "assets/gradient_descent.gif")
 display(Image(filename="assets/gradient_descent.gif"))
 """),
         ("md", """
@@ -332,8 +332,8 @@ Nobody hands you the species. You only have the measurements.
         ("code", setup("3_Unsupervised_ML") + """
 from sippkit.anim import save_gif
 from sippkit.show import kmeans_frames, pca_frames
-save_gif(kmeans_frames(), "assets/hero.gif", fps=6)
-save_gif(pca_frames(n=12), "assets/pca.gif", fps=7)
+save_gif(kmeans_frames(), "assets/hero.gif")
+save_gif(pca_frames(n=12), "assets/pca.gif")
 display(Markdown("**Groups finding their centers**"))
 display(Image(filename="assets/hero.gif"))
 display(Markdown("**Turning a cloud until the digits separate**"))
@@ -432,7 +432,7 @@ import torch
 from torch import nn
 from sippkit.anim import save_gif
 from sippkit.show import feature_map_figure, network_frames
-save_gif(network_frames(), "assets/hero.gif", fps=4)
+save_gif(network_frames(), "assets/hero.gif")
 display(Image(filename="assets/hero.gif"))
 display(feature_map_figure())
 plt.show()
@@ -495,7 +495,7 @@ fig.tight_layout(); plt.show()
         ("md", """
 ## A small CNN, then a *correct* CIFAR sketch
 
-The bug this folder used to ship: CIFAR-10 was built with the MNIST transform (one channel, and the resize was defined *after* the dataset). Order matters. The transform below is defined first, and it has three channels.
+Order matters. The color transform is defined first, and it has three channels.
 
 We do **not** fine-tune a full ImageNet ResNet in the default path. That is slow on a laptop and easy to get wrong. The script `03_transfer_learning.py` freezes a ResNet and trains the last layer on a small CIFAR subset. Set `SIPP_FULL=1` there for the long run.
 """),
