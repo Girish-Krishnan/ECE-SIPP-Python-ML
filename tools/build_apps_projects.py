@@ -127,7 +127,7 @@ What you can see on a CPU: add noise to a photo, then pull it back with a blur. 
         ("code", """
 from sippkit.anim import save_gif
 from sippkit.show import denoise_frames
-save_gif(denoise_frames(), "assets/hero.gif")
+save_gif(denoise_frames(steps=6), "assets/hero.gif", colors=24, max_width=640)
 print("Saved assets/hero.gif. The first half adds noise. The second half pulls the photo back.")
 """),
         ("md", """

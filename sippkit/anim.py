@@ -31,6 +31,7 @@ def save_gif(
     max_width: int = 720,
     seconds: float = 5.0,
     hold: float = 1.5,
+    colors: int = 48,
 ) -> Path:
     """Write a looping GIF that plays for about five seconds, then rests on the last frame.
 
@@ -54,7 +55,7 @@ def save_gif(
             image = image.resize((max_width, height), Image.Resampling.LANCZOS)
         images.append(image)
     # One shared palette keeps flat teaching colors from flickering.
-    palette = images[0].quantize(colors=64, method=Image.Quantize.MEDIANCUT)
+    palette = images[0].quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
     quantized = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
     quantized[0].save(
         path,

@@ -493,7 +493,7 @@ fig.suptitle("Guess / truth. Green title means the net agreed.")
 fig.tight_layout(); plt.show()
 """),
         ("md", """
-## A small CNN, then a *correct* CIFAR sketch
+## A small CNN, then a CIFAR sketch
 
 Order matters. The color transform is defined first, and it has three channels.
 

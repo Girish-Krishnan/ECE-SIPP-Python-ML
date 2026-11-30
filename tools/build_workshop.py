@@ -444,8 +444,12 @@ The handmade rule was stuck guessing from the empty middle of the photo. The lea
 Links for tonight, no install: [Teachable Machine](https://teachablemachine.withgoogle.com/), [TensorFlow Playground](https://playground.tensorflow.org/), [CNN Explainer](https://poloclub.github.io/cnn-explainer/).
 '''),
 ("code", r'''
-# Leave this False during the live hour. True rebuilds the three saved figures
-# above (the ResNet path downloads ImageNet weights on the first run).
+# Leave this False during the live hour.
+# True retrains all three and reprints their test accuracies:
+#   MLP on the six numbers, and writes assets/trailer_mlp.png
+#   a small CNN, 40 epochs on 48x48 photos
+#   frozen ResNet-18, last layer only (downloads ImageNet weights the first time)
+# It also redraws assets/feature_maps.png and assets/cnn.gif.
 REGENERATE = False
 
 SAVED = {
@@ -463,16 +467,28 @@ print("Pictures are in assets/trailer_mlp.png, assets/feature_maps.png, and asse
 if REGENERATE:
     import torch
     from torch import nn
+    from torchvision import models, transforms
+    from sippkit.anim import save_gif
+    from sippkit.show import feature_map_figure, kernel_frames
+
+    feature_map_figure().savefig("assets/feature_maps.png", bbox_inches="tight", pad_inches=0.25)
+    plt.close()
+    save_gif(kernel_frames(), "assets/cnn.gif")
+    print("Rewrote assets/feature_maps.png and assets/cnn.gif.")
+
     torch.manual_seed(0)
     encoder = {name: i for i, name in enumerate(CLASSES)}
-    X_tr, X_val, y_tr, y_val = train_test_split(
-        X_train, y_train, test_size=0.25, random_state=0, stratify=y_train
-    )
+    decoder = {i: name for name, i in encoder.items()}
+
     def to_xy(features, labels):
         return (
             torch.tensor(features, dtype=torch.float32),
             torch.tensor([encoder[name] for name in labels], dtype=torch.long),
         )
+
+    X_tr, X_val, y_tr, y_val = train_test_split(
+        X_train, y_train, test_size=0.25, random_state=0, stratify=y_train
+    )
     Xt, yt = to_xy(X_tr, y_tr)
     Xv, yv = to_xy(X_val, y_val)
     net = nn.Sequential(nn.Linear(6, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU(), nn.Linear(32, 3))
@@ -486,12 +502,69 @@ if REGENERATE:
         with torch.no_grad():
             val_loss.append(float(loss_fn(net(Xv), yv)))
         train_loss.append(float(loss.detach()))
+    with torch.no_grad():
+        Xte, yte = to_xy(X_test, y_test)
+        mlp_pred = [decoder[i] for i in net(Xte).argmax(1).tolist()]
     fig, ax = plt.subplots(figsize=(5.4, 3.3))
     ax.plot(train_loss, label="train"); ax.plot(val_loss, label="validation")
     ax.set_title("Same six numbers. A deeper model. Not a miracle.")
     ax.set_xlabel("epoch"); ax.set_ylabel("cross-entropy"); ax.legend()
-    fig.tight_layout(); fig.savefig("assets/trailer_mlp.png"); plt.show()
-    print("Regenerated assets/trailer_mlp.png. Update SAVED if the test accuracy moved.")
+    fig.tight_layout(); fig.savefig("assets/trailer_mlp.png"); plt.close(fig)
+    print(f"MLP test accuracy: {accuracy_score(y_test, mlp_pred):.1%}")
+
+    paths_all, labels_all = load_level(2)
+    images, names = [], []
+    for path in paths_all:
+        img = PILImage.open(path).convert("RGB").resize((48, 48))
+        arr = np.asarray(img).astype("float32") / 255.0
+        images.append(arr.transpose(2, 0, 1))
+        names.append(labels_all[path.name])
+    images = torch.tensor(np.stack(images))
+    name_idx = torch.tensor([encoder[n] for n in names])
+    tr, te = train_test_split(np.arange(len(names)), test_size=0.3, random_state=0, stratify=names)
+    cnn = nn.Sequential(
+        nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Flatten(),
+        nn.Linear(32 * 12 * 12, 64), nn.ReLU(),
+        nn.Linear(64, 3),
+    )
+    opt = torch.optim.Adam(cnn.parameters(), lr=1e-3)
+    for epoch in range(40):
+        cnn.train(); opt.zero_grad()
+        loss = loss_fn(cnn(images[tr]), name_idx[tr]); loss.backward(); opt.step()
+    cnn.eval()
+    with torch.no_grad():
+        cnn_acc = (cnn(images[te]).argmax(1) == name_idx[te]).float().mean()
+    print(f"CNN test accuracy after 40 epochs: {float(cnn_acc):.1%}")
+
+    torch.manual_seed(0)
+    backbone = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+    for p in backbone.parameters():
+        p.requires_grad = False
+    backbone.fc = nn.Linear(backbone.fc.in_features, 3)
+    prep = transforms.Compose([
+        transforms.Resize((96, 96)),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+    ])
+    def resnet_batch(ix):
+        tensors, ys = [], []
+        for i in ix:
+            tensors.append(prep(PILImage.open(paths_all[i]).convert("RGB")))
+            ys.append(encoder[names[i]])
+        return torch.stack(tensors), torch.tensor(ys)
+    opt = torch.optim.Adam(backbone.fc.parameters(), lr=1e-2)
+    xb, yb = resnet_batch(tr)
+    xte, yte = resnet_batch(te)
+    for _step in range(12):
+        backbone.train(); opt.zero_grad()
+        loss = loss_fn(backbone(xb), yb); loss.backward(); opt.step()
+    backbone.eval()
+    with torch.no_grad():
+        resnet_acc = (backbone(xte).argmax(1) == yte).float().mean()
+    print(f"Frozen ResNet-18, 12 updates on the last layer. Test accuracy: {float(resnet_acc):.1%}")
+    print("Update SAVED above if any of those three accuracies moved.")
 '''),
 ("md", r'''
 ## What those saved numbers mean
@@ -509,7 +582,7 @@ The robot's eyes, in order: a rule a person wrote, a line the computer fit, a sm
 <tr><td><img src="assets/level3.png" width="480" alt="Five candies on a belt, each inside its own box with a label that sits above the box"/></td>
 <td>
 
-The next job looks like this: many candies, not one, and then a pusher. That is detection plus a controller. Section 9 is the arm. `Projects/` has starters.
+The next job looks like this: many candies, not one, and then a pusher. Real belt photos are messier: overlap, glare, half-hidden wrappers. That is detection plus a controller. Section 9 is the arm. `Projects/` has starters.
 
 **Try this**
 

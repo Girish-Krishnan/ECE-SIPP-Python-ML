@@ -340,7 +340,7 @@ def feature_map_figure(image: np.ndarray | None = None):
     axes[0].set_title("photo")
     for ax, (name, kernel) in zip(axes[1:], kernels.items()):
         response = _convolve(gray, kernel)
-        ax.imshow(response, cmap="magma")
+        ax.imshow(response, cmap="gray")
         ax.set_title(name)
     for ax in axes:
         ax.axis("off")
@@ -449,7 +449,12 @@ def projects_frames():
         ax.set_title("Pick one project")
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
-    return frames
+    # Three cards is too short at the slowest pace save_gif will use.
+    # Repeat each card so the loop lasts at least five seconds.
+    lingered = []
+    for frame in frames:
+        lingered.extend([frame, frame, frame])
+    return lingered
 
 
 def kernel_frames(n: int = 10):
@@ -631,10 +636,20 @@ def sentiment_figure():
         for word in sentence.lower().replace(",", "").split():
             total += lexicon.get(word, 0.0)
         scores.append(total)
-    fig, ax = _fig((6.8, 3.4))
+    fig, ax = _fig((6.8, 3.6))
     colors = [GOOD if s > 0.4 else BAD if s < -0.4 else GOLD for s in scores]
     ax.barh(sentences[::-1], scores[::-1], color=colors[::-1])
     ax.axvline(0, color=INK, lw=1)
+    span = max(abs(s) for s in scores) + 1.4
+    ax.set_xlim(-span, span)
+    for sentence, score in zip(sentences, scores):
+        label = "0" if abs(score) < 1e-6 else f"{score:.1f}"
+        if score > 0:
+            ax.text(score + 0.12, sentence, label, va="center", ha="left", fontsize=12, color=INK)
+        elif score < 0:
+            ax.text(score - 0.12, sentence, label, va="center", ha="right", fontsize=12, color=INK)
+        else:
+            ax.text(0.18, sentence, label, va="center", ha="left", fontsize=12, color=INK)
     ax.set_xlabel("sum of word scores")
     ax.set_title("Add up the words you know")
     return fig

@@ -27,7 +27,7 @@
 | `06_llama_cpp_demo.py` | Prints a prompt and exits. | `--model something.gguf` |
 | `07_whisper_transcription.py` | Saves a waveform. | `SIPP_WHISPER=1` loads the tiny model. |
 
-The hero gif of denoising is written when you run the notebook (`assets/hero.gif`).
+The denoising animation at the top of this page is `assets/hero.gif`.
 
 ## Try this
 
