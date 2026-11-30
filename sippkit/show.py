@@ -22,7 +22,9 @@ apply_style()
 
 def _fig(shape=(7.4, 3.6), cols: int = 1):
     apply_style()
-    return plt.subplots(1, cols, figsize=shape, dpi=100)
+    fig, ax = plt.subplots(1, cols, figsize=shape, dpi=110, layout="constrained")
+    fig.set_constrained_layout_pads(w_pad=0.02, h_pad=0.04, wspace=0.06, hspace=0.08)
+    return fig, ax
 
 
 def gradient_descent_frames(n: int = 18, seed: int = 0):
@@ -61,8 +63,7 @@ def gradient_descent_frames(n: int = 18, seed: int = 0):
         axes[1].set_xlabel("slope w")
         axes[1].set_ylabel("intercept b")
         axes[1].set_title(f"Error bowl    MSE = {loss:.2f}")
-        fig.suptitle("Gradient descent: take a small step downhill, then do it again", color=INK)
-        fig.tight_layout()
+        fig.suptitle("Gradient descent: a small step downhill, then again", color=INK)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
         dw = float(np.mean(2 * residual * x))
@@ -88,7 +89,6 @@ def loss_surface_figure():
     ax.set_ylabel("mean squared error")
     ax.set_title("The error bowl, from the side")
     ax.legend()
-    fig.tight_layout()
     return fig
 
 
@@ -102,8 +102,8 @@ def softmax_figure(logits=((1.0, 4.5, 0.4), (1.2, 1.4, 1.1), (5.0, 0.2, 0.4))):
         "Confident and wrong",
     ]
     truth = 1  # reeses
-    fig, axes = plt.subplots(2, 3, figsize=(10.6, 5.4), dpi=100)
     apply_style()
+    fig, axes = plt.subplots(2, 3, figsize=(11.2, 6.0), dpi=110, layout="constrained")
     for col, (scores, title) in enumerate(zip(logits, titles)):
         scores = np.asarray(scores, dtype=float)
         shifted = scores - scores.max()
@@ -120,8 +120,7 @@ def softmax_figure(logits=((1.0, 4.5, 0.4), (1.2, 1.4, 1.1), (5.0, 0.2, 0.4))):
             0.5, 0.90, f"P(reeses) {probs[truth]:.0%}",
             transform=axes[1, col].transAxes, ha="center", fontsize=9, color=INK,
         )
-    fig.suptitle("Softmax shares 100% across the three candies. Loss hates confident mistakes.", color=INK)
-    fig.tight_layout()
+    fig.suptitle("Softmax turns scores into percentages.\nA confident mistake is a large loss.", color=INK)
     return fig
 
 
@@ -147,7 +146,7 @@ def _pairs(level: int, source: str):
 def candy_scatter_figure(level: int = 1, red_max: float = 100, green_min: float = 80, source: str = "center"):
     """Red versus green. Draw the handmade thresholds on the center-box view."""
     xs, ys, labels = _pairs(level, source)
-    fig, ax = _fig((5.8, 4.6))
+    fig, ax = _fig((7.4, 4.8))
     for name in CLASS_ORDER:
         mask = labels == name
         ax.scatter(xs[mask], ys[mask], s=28, color=CLASS_COLORS[name], label=name, zorder=3)
@@ -164,8 +163,7 @@ def candy_scatter_figure(level: int = 1, red_max: float = 100, green_min: float 
     pad = 12
     ax.set_xlim(xs.min() - pad, xs.max() + pad)
     ax.set_ylim(ys.min() - pad, ys.max() + pad)
-    ax.legend(loc="best", fontsize=8)
-    fig.tight_layout()
+    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=11, borderaxespad=0.2)
     return fig
 
 
@@ -191,11 +189,10 @@ def decision_region_frames(n: int = 12):
         ax.contourf(GX, GY, pred, levels=12, cmap="RdYlGn", alpha=0.85)
         ax.scatter(X[y == 0, 0], X[y == 0, 1], s=22, color=CLASS_COLORS["reeses"], label="reeses", zorder=3)
         ax.scatter(X[y == 1, 0], X[y == 1, 1], s=22, color=CLASS_COLORS["skittles"], label="skittles", zorder=3)
-        ax.set_title(f"Logistic regression, after seeing {len(take)} photos")
+        ax.set_title(f"After {len(take)} photos")
         ax.set_xlabel("red")
         ax.set_ylabel("green")
-        ax.legend(loc="upper right", fontsize=8)
-        fig.tight_layout()
+        ax.legend(loc="lower left", fontsize=11, frameon=True, facecolor=CREAM, framealpha=0.92)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -214,15 +211,18 @@ def kmeans_frames(n: int = 10):
     for step in range(n):
         dist = ((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
         owner = dist.argmin(axis=1)
-        fig, ax = _fig((5.2, 4.3))
+        fig, ax = _fig((5.6, 4.4))
+        fig.get_layout_engine().set(rect=(0.08, 0.10, 0.84, 0.78))
+        for spine in ax.spines.values():
+            spine.set_linewidth(1.6)
         for k in range(3):
             pts = X[owner == k]
             ax.scatter(pts[:, 0], pts[:, 1], s=18, color=colors[k])
             ax.scatter([centers[k, 0]], [centers[k, 1]], marker="X", s=120, color=colors[k], edgecolor=INK, linewidths=0.6)
-        ax.set_title(f"k-means, step {step}: move each center to its group's middle")
+        ax.set_title(f"k-means, step {step}\ncenters walk to the middle")
+        ax.margins(0.15)
         ax.set_xticks([])
         ax.set_yticks([])
-        fig.tight_layout()
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
         for k in range(3):
@@ -250,10 +250,9 @@ def pca_frames(n: int = 14):
         ]
         fig, ax = _fig((5.4, 4.4))
         ax.scatter(flat[:, 0], flat[:, 1], c=y, cmap="tab10", s=8, alpha=0.85)
-        ax.set_title("PCA: turn the cloud until the digits separate")
+        ax.set_title("Turn the cloud until the digits separate")
         ax.set_xlabel("direction 1")
         ax.set_ylabel("direction 2")
-        fig.tight_layout()
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -264,7 +263,7 @@ def network_frames():
     layers = [6, 4, 4, 3]
     frames = []
     for lit in range(len(layers)):
-        fig, ax = _fig((6.4, 3.6))
+        fig, ax = _fig((7.6, 4.2))
         ax.set_xlim(-0.2, len(layers) - 0.8)
         ax.set_ylim(-1, max(layers) )
         ax.axis("off")
@@ -289,8 +288,7 @@ def network_frames():
                 on = i <= lit
                 ax.add_patch(Circle((x, y), 0.16, facecolor=GOLD if on else CREAM, edgecolor=INK, lw=1.2, zorder=2))
             ax.text(i, -0.85, labels[i], ha="center", va="top", fontsize=9, color=INK)
-        ax.set_title("A neural net is just layers of weighted sums, lit up one after another")
-        fig.tight_layout()
+        ax.set_title("One layer lights up, then the next")
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     # Hold on the full network for a beat.
@@ -311,8 +309,8 @@ def feature_map_figure(image: np.ndarray | None = None):
         "vertical edge": np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]),
         "horizontal edge": np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]]),
     }
-    fig, axes = plt.subplots(1, 4, figsize=(9.2, 3.1), dpi=100)
     apply_style()
+    fig, axes = plt.subplots(1, 4, figsize=(10.4, 3.6), dpi=110, layout="constrained")
     axes[0].imshow(image)
     axes[0].set_title("photo")
     for ax, (name, kernel) in zip(axes[1:], kernels.items()):
@@ -321,8 +319,7 @@ def feature_map_figure(image: np.ndarray | None = None):
         ax.set_title(name)
     for ax in axes:
         ax.axis("off")
-    fig.suptitle("A conv layer is a pile of tiny flashlights looking for edges and blobs", color=INK)
-    fig.tight_layout()
+    fig.suptitle("Filters are tiny flashlights for edges and blobs", color=INK)
     return fig
 
 
@@ -360,8 +357,8 @@ def pipeline_frames():
     frames = []
     for name, frame in stages:
         canvas = frame.copy()
-        cv2.putText(canvas, name, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (30, 30, 30), 3, cv2.LINE_AA)
-        cv2.putText(canvas, name, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 248, 240), 1, cv2.LINE_AA)
+        cv2.putText(canvas, name, (10, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (20, 20, 20), 4, cv2.LINE_AA)
+        cv2.putText(canvas, name, (10, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 248, 240), 2, cv2.LINE_AA)
         frames.append(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
         frames.append(frames[-1])
     return frames
@@ -381,10 +378,9 @@ def forecast_frames(n: int = 16):
         ax.plot(t[:split], y[:split], color=ACCENT, lw=1.8, label="what we have seen")
         ax.plot(t[split - 1 :], np.r_[y[split - 1], guess], color=GOLD, lw=2.2, label="moving-average guess")
         ax.plot(t, signal, color=GOOD, lw=1.0, ls="--", label="hidden smooth trend")
-        ax.set_title("Forecasting: the future is a careful extension of the recent past")
+        ax.set_title("The guess is an extension of the recent past")
         ax.set_xlabel("month")
-        ax.legend(loc="upper left", fontsize=8)
-        fig.tight_layout()
+        ax.legend(loc="upper left", fontsize=11)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -435,8 +431,7 @@ def cartpole_compare_frames(n: int = 40):
             ax.axis("off")
             ax.set_title(title)
             ax.axhline(0, color="#D9D0C4", lw=4)
-        fig.suptitle("Same pole. The difference is the rule that chooses the push.", color=INK)
-        fig.tight_layout()
+        fig.suptitle("Same pole. Different rule.", color=INK)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -452,14 +447,14 @@ def arm_frames(n: int = 28):
     shoulder_y = 0.48
     for q in history:
         elbow, tip = arm_fk(q[0], q[1])
-        fig, ax = _fig((5.2, 4.2))
+        fig, ax = _fig((6.2, 4.6))
         ax.set_xlim(-0.35, 2.15)
         ax.set_ylim(-0.15, 1.85)
         ax.set_aspect("equal")
         ax.axis("off")
         for x, name in ((-0.15, "snickers"), (0.6, "reeses"), (1.35, "skittles")):
             ax.add_patch(Rectangle((x, 0.0), 0.52, 0.26, facecolor=CLASS_COLORS[name], alpha=0.35, edgecolor=INK))
-            ax.text(x + 0.26, 0.13, name, ha="center", va="center", fontsize=8, color=INK)
+            ax.text(x + 0.26, 0.13, name, ha="center", va="center", fontsize=12, color=INK)
         ys = shoulder_y
         ax.plot(
             [0.1, 0.1 + elbow[0], 0.1 + tip[0]],
@@ -470,8 +465,7 @@ def arm_frames(n: int = 28):
         ax.add_patch(Circle((0.1 + elbow[0], ys + elbow[1]), 0.05, color=INK))
         ax.add_patch(Circle((0.1 + tip[0], ys + tip[1]), 0.09, color=CLASS_COLORS["skittles"], ec=INK))
         ax.scatter([0.1 + target[0]], [ys + target[1]], marker="x", s=70, color=BAD, zorder=4)
-        ax.set_title("Trig picks the pose. The controller eases the arm there.")
-        fig.tight_layout()
+        fig.suptitle("The controller eases the arm to the bin", fontsize=14)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -491,19 +485,21 @@ def belt_frames(n: int = 18):
         for y in range(128, 175, 12):
             draw_belt[y : y + 3, :] = (176, 170, 162)
         image = Image.fromarray(draw_belt)
-        from PIL import ImageDraw
+        from PIL import ImageDraw, ImageFont
 
         pen = ImageDraw.Draw(image)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
         bins = [("snickers", 40), ("reeses", 190), ("skittles", 340)]
         for name, x in bins:
-            pen.rounded_rectangle((x, 150, x + 90, 210), radius=8, fill=CLASS_COLORS[name], outline=INK)
-            pen.text((x + 12, 176), name, fill="white")
+            pen.rounded_rectangle((x, 158, x + 100, 214), radius=8, fill=CLASS_COLORS[name], outline=INK)
+            text_box = pen.textbbox((0, 0), name, font=font)
+            text_w = text_box[2] - text_box[0]
+            pen.text((x + (100 - text_w) / 2, 176), name, fill="white", font=font)
         progress = step / (n - 1)
-        slots = [("snickers", 30), ("reeses", 170), ("skittles", 310)]
+        slots = [("snickers", 28), ("reeses", 168), ("skittles", 318)]
         for name, x0 in slots:
-            x = int(x0 + progress * 40)
-            y = 118
-            image.paste(sprites[name], (x, y), sprites[name])
+            x = int(x0 + progress * 36)
+            image.paste(sprites[name], (x, 96), sprites[name])
         frames.append(np.asarray(image))
     return frames
 
@@ -530,8 +526,7 @@ def sentiment_figure():
     ax.barh(sentences[::-1], scores[::-1], color=colors[::-1])
     ax.axvline(0, color=INK, lw=1)
     ax.set_xlabel("sum of word scores")
-    ax.set_title("A feelings ruler: add up the words you know")
-    fig.tight_layout()
+    ax.set_title("Add up the words you know")
     return fig
 
 
@@ -541,5 +536,4 @@ def learning_curve_figure(scores, xlabel, ylabel, title):
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
-    fig.tight_layout()
     return fig

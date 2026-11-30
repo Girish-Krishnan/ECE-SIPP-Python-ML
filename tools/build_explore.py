@@ -124,7 +124,7 @@ digits = load_digits()
 fig, axes = plt.subplots(2, 8, figsize=(8, 2.6))
 for ax, image, label in zip(axes.ravel(), digits.images, digits.target):
     ax.imshow(image, cmap="copper")
-    ax.set_title(str(label), fontsize=8)
+    ax.set_title(str(label), fontsize=12)
     ax.axis("off")
 fig.suptitle("The first sixteen digits, as the computer stores them")
 fig.tight_layout()
@@ -487,7 +487,7 @@ with torch.no_grad():
 fig, axes = plt.subplots(2, 6, figsize=(8, 3))
 for ax, image, guess, truth in zip(axes.ravel(), xb, pred, yb):
     ax.imshow(image.squeeze(), cmap="copper")
-    ax.set_title(f"{int(guess)} / {int(truth)}", fontsize=8, color="#2E9B4F" if int(guess)==int(truth) else "#C44536")
+    ax.set_title(f"{int(guess)} / {int(truth)}", fontsize=12, color="#2E9B4F" if int(guess)==int(truth) else "#C44536")
     ax.axis("off")
 fig.suptitle("Guess / truth. Green title means the net agreed.")
 fig.tight_layout(); plt.show()

@@ -9,7 +9,14 @@ from PIL import Image
 
 
 def fig_to_rgb(fig) -> np.ndarray:
-    """Grab the pixels of a matplotlib figure."""
+    """Grab the pixels of a matplotlib figure.
+
+    Text is checked first. A GIF frame is the canvas itself, so a title that
+    sticks out of the figure is cut off in the file.
+    """
+    from sippkit.layout import assert_text_fits
+
+    assert_text_fits(fig)
     fig.canvas.draw()
     width, height = fig.canvas.get_width_height()
     buffer = np.asarray(fig.canvas.buffer_rgba())

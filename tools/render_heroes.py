@@ -37,8 +37,11 @@ from sippkit.physics import hillclimb_cartpole
 
 
 def save_fig(fig, path: Path):
+    from sippkit.layout import assert_text_fits
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path)
+    assert_text_fits(fig, str(path))
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
     print(f"  {path.relative_to(ROOT)}  {path.stat().st_size/1024:.0f} KB")
 
@@ -85,11 +88,11 @@ def main():
     from sklearn.datasets import load_digits
 
     digits = load_digits()
-    fig, axes = plt.subplots(2, 8, figsize=(8, 2.4), dpi=100)
+    fig, axes = plt.subplots(2, 8, figsize=(8.4, 2.8), dpi=110, layout="constrained")
     for i, ax in enumerate(axes.ravel()):
         ax.imshow(digits.images[i], cmap="copper")
         ax.axis("off")
-    fig.suptitle("Eight-by-eight photos of handwritten digits", color="#1C2430")
+    fig.suptitle("Handwritten digits, eight by eight", color="#1C2430", fontsize=14)
     save_fig(fig, ROOT / "1_Foundations/assets/hero.png")
     print("learned cartpole gains", gains.round(2), "scores", scores.astype(int))
 

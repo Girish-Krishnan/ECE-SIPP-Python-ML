@@ -251,9 +251,10 @@ from statsmodels.tsa.seasonal import seasonal_decompose
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 result = seasonal_decompose(co2, model="additive", period=12)
 fig = result.plot()
-fig.set_size_inches(7.2, 6)
-fig.suptitle("Trend, season, and whatever is left", y=1.01)
-fig.tight_layout(); plt.show()
+fig.set_size_inches(8.2, 7.2)
+fig.suptitle("Trend, season, and leftover", fontsize=16)
+fig.tight_layout(rect=(0, 0, 1, 0.96))
+plt.show()
 
 train, test = co2.iloc[:-24], co2.iloc[-24:]
 hw = ExponentialSmoothing(train, trend="add", seasonal="add", seasonal_periods=12).fit()

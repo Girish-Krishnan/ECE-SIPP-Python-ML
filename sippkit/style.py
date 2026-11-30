@@ -37,9 +37,12 @@ def apply_style() -> None:
             "ytick.color": INK,
             "text.color": INK,
             "axes.titleweight": "bold",
-            "axes.titlesize": 13,
-            "axes.labelsize": 11,
-            "font.size": 11,
+            "axes.titlesize": 14,
+            "axes.labelsize": 12,
+            "font.size": 12,
+            "xtick.labelsize": 11,
+            "ytick.labelsize": 11,
+            "legend.fontsize": 11,
             "font.family": "DejaVu Sans",
             "axes.grid": True,
             "grid.color": GRID,
@@ -49,6 +52,7 @@ def apply_style() -> None:
             "legend.frameon": False,
             "figure.dpi": 120,
             "savefig.bbox": "tight",
+            "savefig.pad_inches": 0.25,
         }
     )
 

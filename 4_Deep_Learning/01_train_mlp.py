@@ -88,7 +88,7 @@ def main():
     fig, axes = plt.subplots(1, 6, figsize=(12, 2))
     for i, ax in enumerate(axes):
         ax.imshow(images[i].squeeze() * 0.5 + 0.5, cmap="gray")
-        ax.set_title(f"{preds[i].item()} / {labels[i].item()}")
+        ax.set_title(f"{preds[i].item()} / {labels[i].item()}", fontsize=12)
         ax.axis("off")
     plt.tight_layout()
     plt.savefig("mlp_predictions.png")
