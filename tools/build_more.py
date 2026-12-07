@@ -515,15 +515,28 @@ def show_mass(mass_kg=0.1):
     axes[1].legend(fontsize=8)
     fig.tight_layout(); display(fig); plt.close(fig)
 
+def _slider_has_a_frontend():
+    # nbconvert has no widget frontend, and waiting on one can stall the kernel.
+    # Jupyter and Colab still get the slider.
+    try:
+        import os
+        command = open(f"/proc/{os.getppid()}/cmdline", "rb").read()
+    except Exception:
+        return True
+    return b"nbconvert" not in command
+
 show_mass(0.1)
-try:
-    import ipywidgets as widgets
-    display(widgets.interactive(
-        show_mass,
-        mass_kg=widgets.FloatSlider(value=0.1, min=0.1, max=8.0, step=0.1, description="pole kg"),
-    ))
-except Exception as exc:
-    print("Slider unavailable, static figure kept.", type(exc).__name__)
+if _slider_has_a_frontend():
+    try:
+        import ipywidgets as widgets
+        display(widgets.interactive(
+            show_mass,
+            mass_kg=widgets.FloatSlider(value=0.1, min=0.1, max=8.0, step=0.1, description="pole kg"),
+        ))
+    except Exception as exc:
+        print("Slider unavailable, static figure kept.", type(exc).__name__)
+else:
+    print("Static figure in this run. Open the notebook in Jupyter or Colab to drag the mass.")
 """),
         ("md", """
 ## A pendulum that can hold, but cannot get up
