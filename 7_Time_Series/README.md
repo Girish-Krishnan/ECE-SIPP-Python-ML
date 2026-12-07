@@ -1,44 +1,24 @@
-# Time Series Analysis Tutorials
+# 7 · Signals over time
 
-There are two main ways to run the code in this directory:
+<img src="assets/hero.gif" alt="A forecast extending a seasonal wave" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/7_Time_Series/time_series_tutorials.ipynb)
 
-Click on the badge below to open the Jupyter Notebook in your browser, in Google Colab:
+| | |
+| --- | --- |
+| Difficulty | core |
+| Time | about 60 minutes |
+| Notebook | [time_series_tutorials.ipynb](time_series_tutorials.ipynb) |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/6_Time_Series/time_series_tutorials.ipynb)
+**You will be able to**
 
-This option does not require you to install anything locally. The notebook contains step-by-step explanations and runnable code cells with interactive plots.
+- Smooth CO₂ with a 12-month average and say why that is a low-pass filter.
+- Split trend, season, and leftover.
+- Forecast two held-out years and only then look at the error.
 
-## Option 2: Python Scripts
+The series ships inside statsmodels (`datasets.co2`). No download. A spike in the autocorrelation at 12 months is the season.
 
-Install the required packages with pip:
+## Try this
 
-```bash
-pip install pandas matplotlib statsmodels
-```
-
-### 0. Moving averages
-`python 00_moving_average.py`
-
-Generates a noisy sine wave and visualizes both simple and exponential moving averages.
-
-### 1. ARIMA forecasting
-`python 01_arima_forecast.py`
-
-Loads the monthly CO2 dataset, fits an ARIMA(1,1,1) model and plots a two-year forecast with confidence intervals.
-
-### 2. Seasonal decomposition
-`python 02_seasonal_decomposition.py`
-
-Breaks down the CO2 series into trend, seasonal, and residual components with a 4-panel plot.
-
-### 3. Holt-Winters forecasting
-`python 03_holt_winters.py`
-
-Uses Holt-Winters exponential smoothing to forecast the next two years of CO2 concentrations.
-
-### 4. ACF and PACF plots
-`python 04_acf_pacf.py`
-
-Displays autocorrelation and partial autocorrelation plots for the CO2 series.
+- `warm-up` — Rolling window 3 versus 36. Which one still shows the year?
+- `stretch` — Holt-Winters with `seasonal=None`. How much does the holdout error grow?

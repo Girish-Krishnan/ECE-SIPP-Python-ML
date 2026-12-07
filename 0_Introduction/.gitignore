@@ -1,2 +1,4 @@
 extras/
-dataset*
+# The full-resolution Kaggle photos, if you download them locally.
+dataset_level1_full/
+dataset_level2_full/

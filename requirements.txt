@@ -1,29 +1,10 @@
-# Core scientific computing libraries
-numpy
-pandas
-matplotlib
-seaborn
+# The explore-on-your-own sections, still CPU-friendly.
+# Install the lite file first (it carries the PyTorch CPU index), then:
+#   pip install -r requirements.txt
 
-# Computer vision and deep learning
-opencv-python
-torch
-torchvision
+-r requirements-lite.txt
 
-# Additional libraries used in example applications
-mediapipe
-ultralytics
-segment-anything
-diffusers
-
-# Additional packages for the Applications examples
-pytesseract
-llama-cpp-python
-openai-whisper
-
-# Machine learning utilities
-scikit-learn
-# Time series analysis
-statsmodels
-# Reinforcement learning
-stable-baselines3
-gymnasium
+nltk==3.10.4
+statsmodels==0.15.0
+opencv-python-headless==4.14.0.94
+tqdm==4.70.1
