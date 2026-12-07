@@ -347,7 +347,7 @@ print("Gains it kept [cart, cart speed, tilt, tilt speed]:", np.round(gains, 2))
         ("md", """
 ## Mountain car — a controller you can invent, and one that needs practice
 
-The car is in a valley and the engine is too weak to drive straight up. You have to go backwards first and build speed. A short DQN run often never finds that trick, which used to look like a "successful" training cell with a car that never reaches the flag.
+The car is in a valley and the engine is too weak to drive straight up. You have to go backwards first and build speed. A short DQN run often never finds that trick. A cell that finishes without an error can still leave the car short of the flag.
 
 Here is a controller that does the obvious thing: accelerate in the direction you are already moving, so you pump the valley. The script `01_train_mountaincar.py` can also try DQN for a few thousand steps and will tell you honestly if the flag was reached.
 """),
@@ -394,7 +394,7 @@ Section 0 built the eyes. This section moves something.
 
 **You will be able to**
 
-- Balance a pole with a controller you could write on a whiteboard, and drag the pole's mass until that same controller falls.
+- Balance a pole with a short weighted sum, and drag the pole's mass until that same controller falls.
 - Swing nothing magical: a pendulum holder that works only near the top.
 - Steer a two-link arm with trigonometry, then copy that motion from demonstrations.
 
@@ -404,7 +404,7 @@ Section 0 built the eyes. This section moves something.
 | Time | about 75 minutes |
 | Needs | numpy, matplotlib, gymnasium. No GPU. No game window. |
 
-Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. The frames are drawn here, not in a game window. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
+Cart-pole and the pendulum use Gymnasium's physics, the same plants you meet in a controls textbook. The frames are drawn here, not in a game window. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
 
 Level 2 of the recycling lab was the photos that were no longer cherry-picked. Here the change is a heavier pole. A rule fit to one situation breaks when that situation changes, and the change is a mass you would barely notice on a drawing.
 """),
@@ -430,7 +430,7 @@ display(Image(filename="assets/cartpole.gif"))
 
 Observation: cart position, cart speed, pole angle, pole angular speed. Angle is **zero when the pole is straight up**. The controller is a weighted sum. If the sum is positive, push right.
 
-The big weight is on the angle. A controls student would call this a linear state-feedback law, a cousin of PD control.
+The big weight is on the angle. This is a linear state-feedback law, a cousin of PD control.
 """),
         ("code", """
 def episode(policy, masspole=0.1, seed=0, steps=500, start_angle=0.18):

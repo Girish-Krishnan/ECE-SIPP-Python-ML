@@ -19,7 +19,7 @@ from PIL import Image
 CLASSES = ("cardboard", "metal", "plastic")
 MARKERS = {"cardboard": "s", "metal": "o", "plastic": "^"}
 
-# The handmade rule. Students edit these in the notebook.
+# The handmade rule. You can edit these in the notebook.
 REDNESS_MIN = 22.0
 SAT_CARDBOARD = 15.0
 SAT_METAL = 11.0

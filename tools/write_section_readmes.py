@@ -19,7 +19,7 @@ PAGES = {
         "Look at iris flowers and digit photos before trusting a summary.",
         "Treat a missing number as a decision, not as a zero.",
     ],
-    body="The scripts `00`–`03` match the notebook. The notebook draws the pair plot the old script had and the notebook used to skip.",
+    body="The scripts `00`–`03` do the same steps as the notebook. The notebook also draws the pair plot.",
     tries=[
         "`warm-up` — `students.query(\"score > 80\")`. How many rows?",
         "`stretch` — Load a CSV from a lab class and make one labeled scatter.",

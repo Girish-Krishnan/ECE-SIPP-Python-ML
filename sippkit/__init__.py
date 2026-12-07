@@ -1,8 +1,8 @@
-"""Shared helpers for the ECE-SIPP workshop.
+"""Shared helpers for this workshop.
 
-Students can ignore this package and still read every notebook top to bottom.
+You can ignore this package and still read every notebook top to bottom.
 It holds the plotting colors, the recycling photo loader, and the small
-simulators used to draw animations.
+simulators that draw the animations.
 """
 
 __version__ = "2026.11"

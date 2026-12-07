@@ -13,11 +13,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install the CPU teaching stack
+      - name: Install the CPU packages
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-lite.txt
-      - name: Execute the live workshop
+      - name: Execute the Section 0 notebook
         run: python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 0_Introduction/workshop.ipynb
       - name: Execute the robotics section
         run: python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 9_Robotics/robotics.ipynb
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install the CPU teaching stack
+      - name: Install the CPU packages
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-lite.txt

@@ -16,7 +16,7 @@
 - Look at iris flowers and digit photos before trusting a summary.
 - Treat a missing number as a decision, not as a zero.
 
-The scripts `00`–`03` match the notebook. The notebook draws the pair plot the old script had and the notebook used to skip.
+The scripts `00`–`03` do the same steps as the notebook. The notebook also draws the pair plot.
 
 ## Try this
 

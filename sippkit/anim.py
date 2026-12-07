@@ -54,7 +54,7 @@ def save_gif(
             height = max(1, int(image.height * max_width / image.width))
             image = image.resize((max_width, height), Image.Resampling.LANCZOS)
         images.append(image)
-    # One shared palette keeps flat teaching colors from flickering.
+    # One shared palette keeps flat colors from flickering.
     palette = images[0].quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
     quantized = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
     quantized[0].save(

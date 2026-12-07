@@ -1,9 +1,8 @@
-"""Small simulators for the robotics hour.
+"""Small simulators for the robotics section.
 
-Cart-pole and pendulum use Gymnasium's physics, which is the same toy world
-most controls classes start from. We draw the frames ourselves, so the
-notebooks do not need a game window. The arm is a two-link planar arm: the
-kind of trigonometry an EE student already trusts.
+Cart-pole and pendulum use Gymnasium's physics. The frames are drawn here,
+so the notebooks do not need a game window. The arm is a two-link planar arm
+and a bit of trigonometry.
 """
 
 from __future__ import annotations

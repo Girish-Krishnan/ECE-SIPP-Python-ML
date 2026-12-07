@@ -1,4 +1,4 @@
-"""Fail if a teaching figure clips a title, tick, or legend.
+"""Fail if a figure clips a title, tick, or legend.
 
 Run from the repo root:
 

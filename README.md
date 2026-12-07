@@ -20,7 +20,7 @@ This is a workshop for incoming ECE freshmen and transfer students. Many of you 
 
 ```mermaid
 flowchart TD
-  live["0 · Start here<br/>recycling-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
+  start["0 · Start here<br/>recycling-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
   found --> sup["2 · Supervised<br/>lines and boundaries"]
   sup --> unsup["3 · Unsupervised<br/>groups and squashing"]
   sup --> deep["4 · Deep learning<br/>layers and filters"]
@@ -66,7 +66,7 @@ cd ECE-SIPP-Python-ML
 pip install -r requirements-lite.txt
 ```
 
-That file pins the versions this workshop was last run with, including a CPU build of PyTorch.
+That file pins the versions these notebooks were last run with, including a CPU build of PyTorch.
 
 **Your laptop, the rest of the sections:**
 

@@ -23,4 +23,4 @@ The matching notebook, [responsible_llm.ipynb](responsible_llm.ipynb), runs with
 
 > Here is the error message and the cell that raised it. Explain what the error is claiming. Do not rewrite the cell. Ask me one question.
 
-That prompt is slower than "fix it," and you will still be able to explain the cell on Monday.
+That prompt is slower than "fix it," and you will still be able to explain the cell yourself.

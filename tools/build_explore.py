@@ -184,7 +184,7 @@ def supervised():
 | Time | about 90 minutes |
 | Needs | numpy, matplotlib, scikit-learn |
 
-The recycling hour already fit a logistic regression. This folder slows that idea down.
+Section 0 already fit a logistic regression. This folder slows that idea down.
 """),
         ("code", setup("2_Supervised_ML") + """
 from sippkit.anim import save_gif

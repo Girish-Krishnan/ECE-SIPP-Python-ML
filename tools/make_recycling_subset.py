@@ -1,7 +1,7 @@
 """Build the committed TrashNet subset and print the Section 0 accuracies.
 
 Run from the repo root after the resized TrashNet zip has been unpacked at
-``/tmp/trashnet/dataset-resized``. This is a maintainer script, not a student step.
+``/tmp/trashnet/dataset-resized``. You do not need to run this. The photos are already in the repo.
 """
 
 from __future__ import annotations

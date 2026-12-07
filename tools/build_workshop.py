@@ -82,7 +82,7 @@ print("Dataset is ready. Level 1 and Level 2 photos are in this folder.")
 
 A warehouse robot watches a belt and pushes each item into the right bin. Real plants, such as AMP Robotics, already do this with bottles, cans, and boxes.
 
-The photos are a small subset of **TrashNet** (Gary Thung and Mindy Yang, Stanford CS 229, 2016): real phone pictures of objects on a white posterboard. The original repository is MIT licensed. Please cite it: <https://github.com/garythung/trashnet>. The full set is also on <https://huggingface.co/datasets/garythung/trashnet>. We kept 120 photos each of cardboard, metal, and plastic, resized to 128 px, so a fresh clone runs with no download. This notebook builds the eyes. Section 9 is what happens when the machine itself changes.
+The photos are a small subset of **TrashNet** (Gary Thung and Mindy Yang, Stanford CS 229, 2016): real phone pictures of objects on a white posterboard. The original repository is MIT licensed. Please cite it: <https://github.com/garythung/trashnet>. The full set is also on <https://huggingface.co/datasets/garythung/trashnet>. This folder keeps 120 photos each of cardboard, metal, and plastic, resized to 128 px, so a fresh clone runs with no download. This notebook builds the eyes. Section 9 is what happens when the machine itself changes.
 '''),
 ("code", r'''
 display(Markdown("**Three items on the belt. The robot has to say which bin.**"))
@@ -147,7 +147,7 @@ The white posterboard is not the object. The **ruler** is the measurement that i
 - **Saturation:** how far the color is from gray.
 - **Shininess:** the fraction of object pixels in the brightest tail. Cans glint.
 
-The rule we will score:
+The rule the next cell scores:
 
 - If it is brown and saturated, call it cardboard.
 - Otherwise, if it is gray and glinty, call it metal.
@@ -206,7 +206,7 @@ plt.show()
 ("md", r'''
 ## Step 5 — Every photo, not just the obvious ones
 
-Same rule. Level 2 is all 360 photos, including the crushed cans and the clear bottles. Level 1 was the ones we picked because they looked easy.
+Same rule. Level 2 is all 360 photos, including the crushed cans and the clear bottles. Level 1 is the subset that looked easy.
 
 Run the next cell and read the accuracy before you scroll ahead. The quiet assumption that died is "the obvious photos are the whole belt."
 
