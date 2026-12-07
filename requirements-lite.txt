@@ -1,4 +1,4 @@
-# Enough for the live hour (Section 0) and the robotics section, on CPU.
+# Enough for Section 0 and the robotics section, on CPU.
 # PyTorch's CPU wheels live on the PyTorch index. Install this file with:
 #   pip install -r requirements-lite.txt
 # Colab already has most of these. The notebook setup cells fill any gaps.

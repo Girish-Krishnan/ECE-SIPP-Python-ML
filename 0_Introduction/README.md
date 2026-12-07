@@ -4,29 +4,16 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)
 
-**Live session. About 60 minutes. Difficulty: the room learns this together.**
+**About an hour if you work straight through. You can stop and come back.**
 
 You will be able to:
 
 - Explain a photo as three grids of numbers.
 - Write a color rule that sorts cardboard, metal, and plastic, and watch it fail on the messy photos.
-- Fit a logistic regression that recovers some of the gap, and say in one sentence what it still cannot see.
-- Point at a neural net, a CNN, and a pretrained ResNet without training them live.
+- Fit a logistic regression that recovers some of the gap, and name what it still cannot see.
+- Read a saved neural net, a CNN, and a pretrained ResNet without training them yourself.
 
-## Run of show
-
-| Minutes | What happens |
-| --- | --- |
-| 0–4 | Warehouse, three bins, "we start with the dumbest idea that could work." |
-| 4–16 | Nine photos. Think-pair-share. Images are numbers. Invent a rule. |
-| 16–24 | The rule scores perfectly on Level 1. Read one cell of the confusion matrix out loud. |
-| 24–32 | Level 2. Same rule, much worse. Optional 4-minute retune contest. |
-| 32–40 | Three numbers: redness, saturation, shininess. Train versus test, as a practice exam. |
-| 40–50 | Logistic regression. Softmax as three bars. Skip the matrix formula. |
-| 50–58 | Trailer, from the saved figures: same features through a net, then pixels, then a ResNet that already knew edges. |
-| 58–60 | Level 3 photo, [Teachable Machine](https://teachablemachine.withgoogle.com/), where to wander tonight. |
-
-If you are behind, cut the contest and the softmax bars. Do not cut Level 2 or the scatter plot.
+Work through the notebook in order. The part that matters most is Level 2, where the handmade rule drops, and the scatter plot that shows why. The softmax bars and the optional math can wait.
 
 ## The dataset
 
@@ -38,7 +25,7 @@ If you are behind, cut the contest and the softmax bars. Do not cut Level 2 or t
 - Level 2, on all 360 photos: the handmade rule is 45.8%. Guessing three equal classes is 33%.
 - Level 2, on the held-out third (photos the model never saw): the rule is 47.2%, logistic regression is 62.0%, a small CNN is 75.0%, and a frozen ResNet-18 (last layer only) is 87.0%.
 
-The full TrashNet has six classes and 2,527 photos at 512×384. Glass, paper, and trash were left out so the live hour has three bins a person can tell apart at a glance.
+The full TrashNet has six classes and 2,527 photos at 512×384. Glass, paper, and trash were left out so this section has three bins you can tell apart at a glance.
 
 ## Pictures worth lingering on
 
@@ -63,7 +50,7 @@ A boundary growing around cardboard, metal, and plastic. Squares, circles, and t
 
 Sliders in the notebook use `ipywidgets` and always draw a static figure first, so GitHub, Colab, and Jupyter all show the idea.
 
-## Try this after class
+## Try this after the notebook
 
 - `warm-up` — Move `REDNESS_MIN` until Level 1 breaks. Which bin do you misname first?
 - `stretch` — Average every pixel, including the white board. Level 2 logistic accuracy should fall.

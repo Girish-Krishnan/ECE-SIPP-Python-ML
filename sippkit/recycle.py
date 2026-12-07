@@ -1,4 +1,4 @@
-"""TrashNet photos for the live hour: a robot that sorts recycling.
+"""TrashNet photos for Section 0: a robot that sorts recycling.
 
 The pictures are real phone photos from TrashNet (Gary Thung and Mindy Yang,
 Stanford CS 229, 2016), resized to 128 px. The repository is MIT licensed.

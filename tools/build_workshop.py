@@ -1,4 +1,4 @@
-"""Author the live Section 0 notebook."""
+"""Author the Section 0 notebook."""
 
 from __future__ import annotations
 
@@ -56,19 +56,11 @@ CELLS = [
 ("md", r'''
 # The recycling-sorting robot
 
-One hour. A conveyor belt. Three bins: cardboard, metal, and plastic. We will build the robot's eyes, starting with the dumbest idea that could work.
+A conveyor belt. Three bins: cardboard, metal, and plastic. You build the robot's eyes, starting with the simplest idea that could work.
 
-| Minutes | What we do |
-| --- | --- |
-| 0–4 | The warehouse story |
-| 4–16 | Pictures are grids of numbers. Invent a rule together. |
-| 16–32 | The rule nails the obvious photos, then the messy ones arrive |
-| 32–50 | Let the computer write the rule (logistic regression) |
-| 50–60 | Trailer: a small net, a CNN, a pretrained ResNet. We *watch* these. We do not retrain them live. |
+You will look at photos and invent a rule, watch that rule work on the obvious photos and fail on the rest, then let logistic regression write a better rule from three numbers. After that, a saved trailer shows a small net, a CNN, and a pretrained ResNet. Leave `REGENERATE` set to False. You do not retrain those models here.
 
-> **Speaker note.** You drive. Students run the short cells with you. Do not retrain the CNN during the hour. If you are behind, cut the slider contest and the softmax bars. Do not cut the Level 2 surprise or the scatter plot.
-
-> **How to follow along.** Colab: run the setup cell (it clones this repo). Laptop: open this notebook from a clone of the repo. CPU is enough.
+Colab: run the setup cell. It clones this repo. On your laptop, open this notebook from a clone. CPU is enough.
 '''),
 ("code", SETUP + r'''
 %matplotlib inline
@@ -90,9 +82,7 @@ print("Dataset is ready. Level 1 and Level 2 photos are in this folder.")
 
 A warehouse robot watches a belt and pushes each item into the right bin. Real plants, such as AMP Robotics, already do this with bottles, cans, and boxes.
 
-The photos are a small subset of **TrashNet** (Gary Thung and Mindy Yang, Stanford CS 229, 2016): real phone pictures of objects on a white posterboard. The original repository is MIT licensed. Please cite it: <https://github.com/garythung/trashnet>. The full set is also on <https://huggingface.co/datasets/garythung/trashnet>. We kept 120 photos each of cardboard, metal, and plastic, resized to 128 px, so a fresh clone runs with no download.
-
-> **Speaker note.** Point at the belt. "Today we only build the eyes. Section 9 is what happens when the machine itself changes."
+The photos are a small subset of **TrashNet** (Gary Thung and Mindy Yang, Stanford CS 229, 2016): real phone pictures of objects on a white posterboard. The original repository is MIT licensed. Please cite it: <https://github.com/garythung/trashnet>. The full set is also on <https://huggingface.co/datasets/garythung/trashnet>. We kept 120 photos each of cardboard, metal, and plastic, resized to 128 px, so a fresh clone runs with no download. This notebook builds the eyes. Section 9 is what happens when the machine itself changes.
 '''),
 ("code", r'''
 display(Markdown("**Three items on the belt. The robot has to say which bin.**"))
@@ -110,7 +100,7 @@ plt.show()
 ("md", r'''
 ## Step 1 — Look before you code
 
-> **Think-pair-share, 2 minutes.** Look at nine photos. What would make this easy? What would make it hard? A crushed can, a clear bottle, a printed box, the white board showing through? Write one sentence. No machine learning yet.
+Look at the nine photos in the next cell before you write any code. What would make sorting easy, and what would make it hard? A crushed can, a clear bottle, a printed box, the white board showing through? Write one sentence. No library yet.
 '''),
 ("code", r'''
 paths, labels = load_level(1)
@@ -129,9 +119,7 @@ plt.show()
 ("md", r'''
 ## Step 2 — A picture is a grid of numbers
 
-Every pixel has three numbers: red, green, and blue, each from 0 to 255. That is the whole camera. There is no "cardboard" in the file until we decide how to measure one.
-
-> **Speaker note.** Open one channel and say the word "number" out loud. This is the bridge from ECE signals to machine learning.
+Every pixel has three numbers: red, green, and blue, each from 0 to 255. That is the whole camera. There is no "cardboard" in the file until you decide how to measure one. The next cell splits one photo into those three numbers.
 '''),
 ("code", r'''
 img = np.asarray(PILImage.open(paths[0]).convert("RGB"))
@@ -149,9 +137,9 @@ fig.tight_layout()
 plt.show()
 '''),
 ("md", r'''
-## Step 3 — Invent a rule together
+## Step 3 — Invent a rule
 
-> **Think-pair-share, 3 minutes.** You may not use a library. You may look at the photos. Write a rule in plain English that a robot could follow.
+Write a rule in plain English that a robot could follow. No library yet. You can look back at the photos.
 
 The white posterboard is not the object. The **ruler** is the measurement that ignores those near-white pixels and keeps three numbers from what is left:
 
@@ -194,7 +182,7 @@ print("Rule says:", classify(sample), "  label is:", labels[paths[0].name])
 
 A **confusion matrix** is a tally. Rows are the truth. Columns are the robot's guess. The diagonal is "got it right." Off the diagonal is a mix-up.
 
-> **Speaker note.** Read one cell of the matrix in a sentence: "truth was metal, robot said plastic, this many times."
+Read one off-diagonal cell as a sentence. For example: "the truth was metal, the rule said plastic, this many times."
 '''),
 ("code", r'''
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score
@@ -220,9 +208,9 @@ plt.show()
 
 Same rule. Level 2 is all 360 photos, including the crushed cans and the clear bottles. Level 1 was the ones we picked because they looked easy.
 
-> **Speaker note.** Run the next cell before you explain it. Let the accuracy land. Then ask: "Which quiet assumption just died?"
+Run the next cell and read the accuracy before you scroll ahead. The quiet assumption that died is "the obvious photos are the whole belt."
 
-> **Class contest, 4 minutes.** In pairs, change `REDNESS_MIN` or `SAT_CARDBOARD` in the rule cell and rerun the scorer. Highest Level 2 accuracy wins. You will feel why hand-tuning hurts.
+Then try changing `REDNESS_MIN` or `SAT_CARDBOARD` in the rule cell and rerun the scorer. See whether you can raise the Level 2 accuracy by hand. That is harder than it looks.
 '''),
 ("code", r'''
 # Rerun this after you edit REDNESS_MIN / SAT_CARDBOARD above. This cell reads those globals.
@@ -257,7 +245,7 @@ Random guessing gets 1 in 3, about 33%. Our rule beats that, but not by much. Th
 
 The ruler did not fail because we measured the wrong pixel in the middle. It failed because brown / gray / everything-else is too small a story for real photos. A blue bottle and a blue can can share a color. The shape is still in the picture, and three numbers throw it away.
 
-Those three numbers are the **features**. Machine learning, for the rest of the hour, means: keep the features, and let an algorithm set the thresholds.
+Those three numbers are the **features**. From here on, machine learning means: keep the features, and let an algorithm set the thresholds.
 '''),
 ("code", r'''
 example = np.asarray(PILImage.open(paths2[0]).convert("RGB"))
@@ -294,9 +282,7 @@ display(Markdown("Level 2: the same lines, and the clouds overlap. Color was nev
 ("md", r'''
 ### Drag the thresholds
 
-The sliders are the class contest, in widget form. On GitHub, and anywhere widgets are unavailable, you still get the static figure from the cell above. In Colab or Jupyter, drag the two thresholds and watch Level 2.
-
-> **Speaker note.** Ask someone to drag the redness line through the cardboard cloud on Level 1 and say what breaks.
+On GitHub, and anywhere widgets are unavailable, you still get the static figure from the cell above. In Colab or Jupyter, drag the two thresholds and watch Level 2. Drag the redness line through the cardboard cloud on Level 1 and notice which photos you start getting wrong.
 '''),
 ("code", r'''
 def show_thresholds(redness_min=22, sat_cardboard=15, level=1):
@@ -321,9 +307,7 @@ except Exception as exc:
 ("md", r'''
 ## Step 7 — Practice exam, then the real exam
 
-We show the algorithm some photos (**training**) and hide the rest (**testing**). Training is studying last year's exam. Testing is sitting a new one. If you study the new exam ahead of time, the score is a lie.
-
-> **Speaker note.** One sentence. Move on. We will not tune anything on the test set.
+We show the algorithm some photos (**training**) and hide the rest (**testing**). Training is studying last year's exam. Testing is sitting a new one. If you study the new exam ahead of time, the score is a lie. Do not tune the rule on the test photos.
 '''),
 ("code", r'''
 from sklearn.model_selection import train_test_split
@@ -336,7 +320,7 @@ print("train", len(y_train), "test", len(y_test))
 print("A training row:", np.round(X_train[0], 1), "→", y_train[0])
 '''),
 ("md", r'''
-## A 90-second aside — what "training" means
+## What "training" means
 
 Before the recycling model, here is the whole idea on a line. We have points. We guess a slope and an intercept. **Error** is how far the line misses. **Training** is walking downhill on that error.
 
@@ -345,7 +329,7 @@ Drag the slope on the next cell. Then watch the animation: the line snaps into p
 <details>
 <summary>Optional math</summary>
 
-Mean squared error for a line \(y \approx wx + b\) is the average of \((wx_i + b - y_i)^2\). Gradient descent nudges \(w\) and \(b\) in the direction that reduces that average. You do not need this formula today.
+Mean squared error for a line \(y \approx wx + b\) is the average of \((wx_i + b - y_i)^2\). Gradient descent nudges \(w\) and \(b\) in the direction that reduces that average. You do not need this formula to continue.
 </details>
 '''),
 ("code", r'''
@@ -396,9 +380,7 @@ The animation plays for about five seconds, then rests.
 
 **Logistic regression** looks at the three numbers and learns a score for each bin. The biggest score wins.
 
-We first put every feature on a similar scale (subtract the average, divide by the spread). Otherwise redness, which can be tens of points, would shout louder than shininess.
-
-> **Speaker note.** Do not derive softmax on the board. Show the bar chart. The optional math is in the fold for anyone who wants it tonight.
+The model first puts every feature on a similar scale (subtract the average, divide by the spread). Otherwise redness, which can be tens of points, would shout louder than shininess. The bar chart below is the idea. The optional math is folded away if you want it later.
 
 <details>
 <summary>Optional math</summary>
@@ -442,19 +424,17 @@ plt.show()
 ("md", r'''
 The handmade rule was a couple of straight cuts. Logistic regression moves those cuts, and it recovers some of the photos. It does not recover the ones whose color is a lie (a silver-looking bottle, a painted can). The shape never entered the three numbers.
 
-> **Thirty seconds.** Say, in one sentence, why the learned rule recovered as much as it did, and what it still cannot see.
->
-> **Speaker note.** Take one answer. The sentence you want: it used all three numbers at once, so the cuts fit the clouds better, but a bottle and a can can share a color.
+Write one sentence: why did the learned rule recover as much as it did, and what can it still not see? A useful answer is that it used all three numbers at once, so the cuts fit the clouds better, but a bottle and a can can share a color.
 
 ---
 
-# Trailer — saved results, not a live training run
+# Trailer — saved results
 
-> **Speaker note.** Do not flip `REGENERATE` to True in class. Talk over the pictures. Six minutes:
+Leave `REGENERATE` set to False. The pictures below are from a saved run.
 
-> 1. A neural net on the **same three numbers** does not magically do better. The measurements were the bottleneck.
-> 2. A CNN looks at pixels with tiny flashlights (kernels). On these photos it beats the three-number models, because shape is in the pixels.
-> 3. A network that has already seen a million ordinary photos can be retargeted at cardboard, metal, and plastic by teaching only the last layer. That gap is the large one.
+1. A neural net on the **same three numbers** does not magically do better. The measurements were the bottleneck.
+2. A CNN looks at pixels with tiny flashlights (kernels). On these photos it beats the three-number models, because shape is in the pixels.
+3. A network that has already seen a million ordinary photos can be retargeted at cardboard, metal, and plastic by teaching only the last layer. That gap is the large one.
 
 ![Same three numbers, small neural net](assets/trailer_mlp.png)
 
@@ -462,10 +442,10 @@ The handmade rule was a couple of straight cuts. Logistic regression moves those
 
 ![A kernel is a tiny flashlight sliding across one photo](assets/cnn.gif)
 
-Links for tonight, no install: [Teachable Machine](https://teachablemachine.withgoogle.com/), [TensorFlow Playground](https://playground.tensorflow.org/), [CNN Explainer](https://poloclub.github.io/cnn-explainer/).
+Links, no install needed: [Teachable Machine](https://teachablemachine.withgoogle.com/), [TensorFlow Playground](https://playground.tensorflow.org/), [CNN Explainer](https://poloclub.github.io/cnn-explainer/).
 '''),
 ("code", r'''
-# Leave this False during the live hour.
+# Leave this False while you read the notebook.
 # True retrains all three and reprints their test accuracies:
 #   MLP on the three numbers, and writes assets/trailer_mlp.png
 #   a small CNN, 30 epochs on 96x96 photos
@@ -604,12 +584,10 @@ if REGENERATE:
 ("md", r'''
 ## What those saved numbers mean
 
-A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same three numbers**, it is about the same as logistic regression (64.8% versus 62.0%). Three numbers, not a new kind of eye. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. The CNN's gain comes from seeing pixels. ResNet-18 already learned flashlights from everyday photos; the saved run only taught the last layer these three bins.
-
-> **Speaker note.** "We did not teach it edges. Someone else did. We taught it cardboard."
+A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same three numbers**, it is about the same as logistic regression (64.8% versus 62.0%). Three numbers, not a new kind of eye. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. The CNN's gain comes from seeing pixels. ResNet-18 already learned flashlights from everyday photos; the saved run only taught the last layer these three bins. The pretrained network already knew edges. This run only taught it cardboard.
 '''),
 ("md", r'''
-## Where you go tonight
+## Where to go next
 
 The robot's eyes, in order: a rule a person wrote, a line the computer fit, a small net on handmade numbers, a net that looks at pixels, a net that already knew what edges were.
 
@@ -623,7 +601,7 @@ The next job looks like this: many items, not one, and then a pusher. Real belt 
 
 - `warm-up` — Move `REDNESS_MIN` until Level 1 breaks. Which bin do you start calling the wrong name?
 - `warm-up` — In `extract_features` (see `sippkit/recycle.py`), average every pixel, including the white board. What happens to Level 2 logistic accuracy?
-- `stretch` — Set `REGENERATE = True` once, after class, and see whether a flip of each photo moves the CNN number.
+- `stretch` — After you have finished the notebook, set `REGENERATE = True` once and see whether a flip of each photo moves the CNN number.
 - `stretch` — Open [Teachable Machine](https://teachablemachine.withgoogle.com/) and train on three objects from your desk.
 
 </td></tr>

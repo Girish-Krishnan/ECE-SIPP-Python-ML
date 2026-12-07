@@ -404,9 +404,9 @@ Section 0 built the eyes. This section moves something.
 | Time | about 75 minutes |
 | Needs | numpy, matplotlib, gymnasium. No GPU. No game window. |
 
-Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. We draw the frames ourselves. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
+Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. The frames are drawn here, not in a game window. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
 
-> **Speaker note, if you teach this live.** "Level 2 of the recycling lab was the photos we stopped cherry-picking. This is a heavier pole. Same lesson: a rule fit to one situation breaks when that situation changes, and here the change is a mass you would barely notice on a drawing."
+Level 2 of the recycling lab was the photos that were no longer cherry-picked. Here the change is a heavier pole. A rule fit to one situation breaks when that situation changes, and the change is a mass you would barely notice on a drawing.
 """),
         ("code", setup("9_Robotics") + """
 import math

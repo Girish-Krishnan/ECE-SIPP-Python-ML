@@ -89,7 +89,7 @@ def main():
     save_fig(loss_surface_figure(), ROOT / "0_Introduction/assets/loss_surface.png")
     save_fig(feature_map_figure(), ROOT / "4_Deep_Learning/assets/feature_maps.png")
     save_fig(feature_map_figure(), ROOT / "0_Introduction/assets/feature_maps.png")
-    # Trailer curve uses the same three features as the live notebook.
+    # Trailer curve uses the same three features as the workshop notebook.
     import numpy as np
     from PIL import Image
     import torch

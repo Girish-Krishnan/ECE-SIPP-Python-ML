@@ -14,13 +14,13 @@
 
 This is a workshop for incoming ECE freshmen and transfer students. Many of you have not taken linear algebra or a probability course yet. The pictures come first. The formulas are optional and folded out of the way.
 
-**Section 0 is live, about 60 minutes.** Girish drives. You run the short cells. Everything after that is yours to explore.
+**Start with Section 0.** It takes about an hour if you work straight through. Everything after that is yours to explore.
 
 ## Learning path
 
 ```mermaid
 flowchart TD
-  live["0 · Live hour<br/>recycling-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
+  live["0 · Start here<br/>recycling-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
   found --> sup["2 · Supervised<br/>lines and boundaries"]
   sup --> unsup["3 · Unsupervised<br/>groups and squashing"]
   sup --> deep["4 · Deep learning<br/>layers and filters"]
@@ -39,7 +39,7 @@ flowchart TD
 
 | | Section | What it feels like | Time | Start |
 | --- | --- | --- | --- | --- |
-| 0 | [The recycling robot](0_Introduction/README.md) | Live, together. A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
+| 0 | [The recycling robot](0_Introduction/README.md) | A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
 | 1 | [Foundations](1_Foundations/README.md) | Tables, flowers, tiny digit photos, missing numbers. | 45 min | [notebook](1_Foundations/foundations.ipynb) |
 | 2 | [Supervised](2_Supervised_ML/README.md) | Fit a line. Watch a border move. | 90 min | [notebook](2_Supervised_ML/supervised_ml_tutorials.ipynb) |
 | 3 | [Unsupervised](3_Unsupervised_ML/README.md) | Groups with no answer key. Squash a cloud. | 60 min | [notebook](3_Unsupervised_ML/unsupervised_ml_tutorials.ipynb) |
@@ -54,7 +54,7 @@ flowchart TD
 
 ## Setup
 
-**Colab, which is the path to use during the live hour.** Open this notebook, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve.
+**Colab is the easiest way to run Section 0.** Open this notebook, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)
 
