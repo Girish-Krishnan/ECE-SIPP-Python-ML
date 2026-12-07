@@ -137,7 +137,7 @@ The pose scripts draw the stick figure a pose model returns, so you can see the 
 
 ## Try this
 
-- `warm-up` — Change the GrabCut rectangle so it misses the candies. What does the mask do?
+- `warm-up` — Change the GrabCut rectangle so it misses the items. What does the mask do?
 - `stretch` — `python 02_yolov8_webcam.py` on the still image (no `--camera`). The first run downloads a small YOLO weight.
 - `stretch, GPU` — `python 04_text_to_image_diffusion.py --full` only if you have a GPU and the disk space. Read the warning in the script first.
 """),
@@ -272,7 +272,7 @@ def draft_plan(goal: str) -> str:
         "5. Which numbers will you compute yourself?\\n"
     )
 
-print(draft_plan("sort candies, then move the arm to the right bin"))
+print(draft_plan("sort the recycling, then move the arm to the right bin"))
 
 key = os.environ.get("OPENAI_API_KEY") or os.environ.get("GEMINI_API_KEY")
 if not key:

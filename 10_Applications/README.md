@@ -31,5 +31,5 @@ The denoising animation at the top of this page is `assets/hero.gif`.
 
 ## Try this
 
-- `warm-up` — Move the GrabCut box off the candies.
+- `warm-up` — Move the GrabCut box off the items.
 - `stretch` — Install ultralytics and rerun the detector on `assets/sample.png`.

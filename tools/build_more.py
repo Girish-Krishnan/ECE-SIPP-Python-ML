@@ -50,7 +50,7 @@ from sklearn.pipeline import make_pipeline
 docs = [
     "I love this robot arm lab",
     "The conveyor belt demo was fun and great",
-    "Amazing candy classifier, I love it",
+    "Amazing recycling sorter, I love it",
     "This bug is terrible and boring",
     "I hate waiting for the webcam",
     "The homework is boring and terrible",
@@ -176,7 +176,7 @@ Before a model, you can measure. A bright blob detector is the recycling rule, w
 """),
         ("code", """
 hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
-# Green-ish pixels, the Skittles pile.
+# Green-ish pixels, the plastic bottle.
 mask = cv2.inRange(hsv, (35, 40, 40), (90, 255, 255))
 ys, xs = np.where(mask > 0)
 fig, axes = plt.subplots(1, 2, figsize=(7, 3))
@@ -406,7 +406,7 @@ Section 0 built the eyes. This section moves something.
 
 Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. We draw the frames ourselves. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
 
-> **Speaker note, if you teach this live.** "Level 2 of the recycling lab was a messier photo. This is a heavier pole. Same lesson: a rule fit to one world breaks when the world moves, and here the change is a mass you would barely notice on a drawing."
+> **Speaker note, if you teach this live.** "Level 2 of the recycling lab was the photos we stopped cherry-picking. This is a heavier pole. Same lesson: a rule fit to one situation breaks when that situation changes, and here the change is a mass you would barely notice on a drawing."
 """),
         ("code", setup("9_Robotics") + """
 import math
@@ -520,7 +520,7 @@ try:
     import ipywidgets as widgets
     display(widgets.interactive(
         show_mass,
-        mass_kg=widgets.FloatLogSlider(value=0.1, base=10, min=-1, max=0.90309, step=0.05, description="pole kg"),
+        mass_kg=widgets.FloatSlider(value=0.1, min=0.1, max=8.0, step=0.1, description="pole kg"),
     ))
 except Exception as exc:
     print("Slider unavailable, static figure kept.", type(exc).__name__)
@@ -588,8 +588,7 @@ fig.tight_layout(); plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Set the tilt gain slider to 0. How fast does the pole fall?
-- `warm-up` — Drag the mass slider to 4.4 kg, then to 4.6 kg. What changed, and what did not?
+- `warm-up` — Drag the pole-mass slider from 4.4 kg to 4.6 kg. What changed, and what did not?
 - `stretch` — Move `target` outside the demonstrations, for example `[-0.5, 1.4]`. Does the copycat still get close? That is distribution shift again.
 - `stretch` — Write a swing-up for the pendulum: pump while it is low, and hand over to the PD holder when the angle is small and the speed is not huge. The torque limit is ±2.
 

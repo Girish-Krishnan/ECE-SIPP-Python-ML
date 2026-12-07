@@ -13,7 +13,7 @@ def script_home(file: str) -> Path:
 
 
 def ensure_scene(folder: Path) -> Path:
-    """A candy-belt photo scripts can read without a download or a webcam."""
+    """A recycling-belt photo scripts can read without a download or a webcam."""
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "sample.png"
     if not path.exists():

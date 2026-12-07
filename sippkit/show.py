@@ -101,7 +101,7 @@ def softmax_figure(logits=((1.0, 4.5, 0.4), (1.2, 1.4, 1.1), (5.0, 0.2, 0.4))):
         "Unsure — scores are close",
         "Confident and wrong",
     ]
-    truth = 1  # reeses
+    truth = 1  # metal, the middle class
     apply_style()
     fig, axes = plt.subplots(2, 3, figsize=(11.2, 6.0), dpi=110, layout="constrained")
     for col, (scores, title) in enumerate(zip(logits, titles)):
@@ -155,7 +155,10 @@ def recycle_scatter_figure(level: int = 1, redness_min: float = 22, sat_cardboar
     ax.axhline(sat_cardboard, color=CLASS_COLORS["metal"], ls="--", lw=1.6, label=f"saturation > {sat_cardboard:.0f}")
     ax.set_xlabel("redness (red minus blue)")
     ax.set_ylabel("saturation")
-    ax.set_title(f"Level {level}: brown boxes sit up and to the right")
+    if level == 1:
+        ax.set_title("Level 1: brown boxes sit up and to the right")
+    else:
+        ax.set_title("Level 2: same cuts, and now they overlap")
     pad_x = 4
     pad_y = 2
     ax.set_xlim(xs.min() - pad_x, xs.max() + pad_x)
@@ -165,10 +168,10 @@ def recycle_scatter_figure(level: int = 1, redness_min: float = 22, sat_cardboar
 
 
 def decision_region_frames(n: int = 12):
-    """Watch a logistic boundary grow around all three candies.
+    """Watch a logistic boundary grow around cardboard, metal, and plastic.
 
-    Regions use the candy colors at low opacity. Markers differ by shape so the
-    classes are still distinct if green and brown look similar.
+    Regions use the class colors at low opacity. Markers differ by shape so the
+    classes stay distinct if two of the colors look similar.
     """
     from sklearn.linear_model import LogisticRegression
 
@@ -277,7 +280,7 @@ def pca_frames(n: int = 14):
 
 def network_frames():
     """Light up a tiny network, layer by layer."""
-    layers = [6, 4, 4, 3]
+    layers = [3, 4, 4, 3]
     frames = []
     for lit in range(len(layers)):
         fig, ax = _fig((7.6, 4.2))
@@ -299,7 +302,7 @@ def network_frames():
                 for x1, y1 in coords[i + 1]:
                     on = i < lit
                     ax.plot([x0, x1], [y0, y1], color=ACCENT if on else "#E0D8CE", lw=1.0 if on else 0.7, alpha=0.9 if on else 0.7, zorder=1)
-        labels = ["6 features", "hidden", "hidden", "3 candies"]
+        labels = ["3 numbers", "hidden", "hidden", "3 bins"]
         for i, nodes in coords.items():
             for x, y in nodes:
                 on = i <= lit
@@ -314,7 +317,7 @@ def network_frames():
 
 
 def feature_map_figure(image: np.ndarray | None = None):
-    """A candy photo and three handmade filters: smooth, vertical edges, horizontal edges."""
+    """One recycling photo and three handmade filters: smooth, vertical edges, horizontal edges."""
     from sippkit.recycle import load_level
 
     if image is None:
@@ -415,7 +418,7 @@ def denoise_frames(steps: int = 8):
 
 
 def projects_frames():
-    """Three project cards. The Projects page should not reuse the candy belt."""
+    """Three project cards. The Projects page has its own picture."""
     cards = [
         ("A phone camera", "Which object is this?"),
         ("A small robot", "Balance, then reach"),
@@ -450,7 +453,7 @@ def projects_frames():
 
 
 def kernel_frames(n: int = 10):
-    """A 3×3 flashlight sliding across a candy. This replaces the old CNN diagram."""
+    """A 3×3 flashlight sliding across one recycling photo."""
     from sippkit.recycle import load_level
 
     paths, _labels = load_level(1)
@@ -567,16 +570,36 @@ def mass_sweep_frames(max_draw: int = 60):
     masses, steps = mass_sweep()
     frames = []
     for mass, score in zip(masses, steps):
-        observations, actions, _ = rollout_cartpole_mass(masspole=float(mass), max_steps=max_draw)
-        fig, ax = _fig((6.2, 3.4))
+        # Survivors: a pose after the lean has been caught. Failures: the step
+        # the pole actually crosses the fall line, not an earlier upright frame.
+        horizon = max_draw if score >= 400 else int(score) + 2
+        observations, actions, _ = rollout_cartpole_mass(masspole=float(mass), max_steps=horizon)
+        fig, ax = _fig((6.4, 3.5))
         action = actions[-1] if actions else None
-        _draw_cart(ax, observations[-1], action, "#3D5A80" if score >= 400 else "#E07B2A")
-        ax.set_xlim(-2.6, 2.6)
-        ax.set_ylim(-0.45, 1.35)
+        fell = score < 400
+        pose = observations[-1]
+        _draw_cart(ax, pose, action, "#E07B2A" if fell else "#3D5A80")
+        # Zoom on the cart so a 12 degree fall, the simulator's limit, is visible.
+        cart_x = float(np.clip(pose[0], -2.2, 2.2))
+        ax.set_xlim(cart_x - 1.5, cart_x + 1.5)
+        ax.set_ylim(-0.45, 1.45)
         ax.set_aspect("equal")
         ax.axis("off")
         ax.axhline(0, color="#D9D0C4", lw=4)
-        ending = "still up" if score >= 400 else f"fell after {score:.0f}"
+        if fell:
+            limit = 12 * np.pi / 180
+            pivot_y = 0.18
+            for sign in (-1, 1):
+                ax.plot(
+                    [cart_x, cart_x + np.sin(sign * limit)],
+                    [pivot_y, pivot_y + np.cos(limit)],
+                    color="#1C2430", ls="--", lw=1.0, alpha=0.7,
+                )
+        if fell:
+            seconds = score * 0.02  # CartPole-v1 updates every 0.02 s
+            ending = f"fell after {score:.0f} steps ({seconds:.1f} s)"
+        else:
+            ending = "still up"
         ax.set_title(f"{mass:.1f} kg — {ending}")
         frames.append(fig_to_rgb(fig))
         plt.close(fig)

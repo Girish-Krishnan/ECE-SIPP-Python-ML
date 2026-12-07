@@ -499,7 +499,7 @@ def full(prompt: str, home: Path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true")
-    parser.add_argument("--prompt", default="a candy on a conveyor belt, studio photo")
+    parser.add_argument("--prompt", default="a plastic bottle on a conveyor belt, studio photo")
     args = parser.parse_args()
     home = script_home(__file__)
     if not args.full:

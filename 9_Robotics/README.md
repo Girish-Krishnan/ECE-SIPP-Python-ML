@@ -18,11 +18,11 @@
 
 Physics is Gymnasium's cart-pole and pendulum. The pictures are drawn with matplotlib, so there is no game window and no MuJoCo install. The arm is numpy: law of cosines, then a PD loop on the joints.
 
-This is the Level 2 lesson again. The same gains hold a 0.1 kg pole from a 10 degree lean and drop an 8 kg pole. The pushes were sized for one machine. The eyes from Section 0 pick the bin. This arm can go there.
+This is the Level 2 lesson again. The same gains hold through 4.5 kg and fall at 4.6 kg (step 74, about 1.5 s). Eight kilograms is the far end of that sweep, not a separate demo. The eyes from Section 0 pick the bin. This arm can go there.
 
-Also in `assets/`: `cartpole.gif`, `learning_curve.png`.
+Also in `assets/`: `cartpole.gif`, `mass.gif`, `learning_curve.png`.
 
 ## Try this
 
-- `warm-up` — Drag the tilt-gain slider to 0.
+- `warm-up` — Drag the pole-mass slider from 4.4 kg to 4.6 kg.
 - `stretch` — Ask the copycat arm for a target outside the demonstrations.

@@ -35,13 +35,14 @@ If you are behind, cut the contest and the softmax bars. Do not cut Level 2 or t
 120 photos each of cardboard, metal, and plastic, resized to 128×128, about 1 MB. A clone runs with no Kaggle account and no download.
 
 - Level 1: 87 obvious photos (brown boxes, silver cans, colored bottles). The handmade rule gets every one.
-- Level 2: all 360 photos. On the held-out third, that rule is about 47%. Logistic regression on the same three numbers is about 62%. A small CNN is about 75%. A frozen ResNet-18, last layer only, is about 87%.
+- Level 2, on all 360 photos: the handmade rule is 45.8%. Guessing three equal classes is 33%.
+- Level 2, on the held-out third (photos the model never saw): the rule is 47.2%, logistic regression is 62.0%, a small CNN is 75.0%, and a frozen ResNet-18 (last layer only) is 87.0%.
 
 The full TrashNet has six classes and 2,527 photos at 512×384. Glass, paper, and trash were left out so the live hour has three bins a person can tell apart at a glance.
 
 ## Pictures worth lingering on
 
-The ruler's view, before and after the world moves.
+The ruler's view on the obvious photos, then on every photo.
 
 <p>
 <img src="assets/scatter_level1.png" alt="Level 1: cardboard, metal, and plastic in three clouds a threshold can separate" width="420"/>

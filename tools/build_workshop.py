@@ -216,9 +216,9 @@ ax.set_title("Level 1 — handmade rule")
 plt.show()
 '''),
 ("md", r'''
-## Step 5 — The world moved
+## Step 5 — Every photo, not just the obvious ones
 
-Same rule. Every committed photo, including the crushed cans and the clear bottles. Level 1 was the obvious ones. This is the rest of the belt.
+Same rule. Level 2 is all 360 photos, including the crushed cans and the clear bottles. Level 1 was the ones we picked because they looked easy.
 
 > **Speaker note.** Run the next cell before you explain it. Let the accuracy land. Then ask: "Which quiet assumption just died?"
 
@@ -227,7 +227,17 @@ Same rule. Every committed photo, including the crushed cans and the clear bottl
 ("code", r'''
 # Rerun this after you edit REDNESS_MIN / SAT_CARDBOARD above. This cell reads those globals.
 paths2, labels2, truth2, pred2 = score_rule(2)
-print(f"Level 2 accuracy with the same rule: {accuracy_score(truth2, pred2):.1%}")
+level2_all = accuracy_score(truth2, pred2)
+print(f"Handmade rule on all {len(truth2)} photos: {level2_all:.1%}")
+fig, ax = plt.subplots(figsize=(5.2, 3.4))
+ax.bar(["handmade rule\non all photos"], [level2_all * 100], color="#1F6F8B")
+ax.axhline(100 / 3, color="#1C2430", ls="--", lw=1.5, label="guessing, 33%")
+ax.set_ylim(0, 105)
+ax.set_ylabel("accuracy (%)")
+ax.set_title("Level 2 — every photo, not a picked subset")
+ax.legend()
+fig.tight_layout()
+plt.show()
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.8))
 ConfusionMatrixDisplay.from_predictions(truth2, pred2, labels=list(CLASSES), ax=axes[0], cmap="Oranges")
 axes[0].set_title("Level 2 — same handmade rule")
@@ -242,6 +252,8 @@ plt.show()
 '''),
 ("md", r'''
 ## Step 6 — The same three numbers, drawn
+
+Random guessing gets 1 in 3, about 33%. Our rule beats that, but not by much. The bar above is the rule on all 360 photos. The number on the photos it never saw is in the logistic-regression cell, and it is close to this one.
 
 The ruler did not fail because we measured the wrong pixel in the middle. It failed because brown / gray / everything-else is too small a story for real photos. A blue bottle and a blue can can share a color. The shape is still in the picture, and three numbers throw it away.
 
@@ -401,8 +413,23 @@ model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=800))
 model.fit(X_train, y_train)
 test_pred = model.predict(X_test)
 rule_on_test = [hand_rule(row) for row in X_test]
-print(f"Level 2 handmade rule, same test photos: {accuracy_score(y_test, rule_on_test):.1%}")
-print(f"Level 2 logistic regression, test accuracy: {accuracy_score(y_test, test_pred):.1%}")
+rule_unseen = accuracy_score(y_test, rule_on_test)
+logistic_unseen = accuracy_score(y_test, test_pred)
+print(f"Handmade rule on the {len(y_test)} photos it never saw: {rule_unseen:.1%}")
+print(f"Logistic regression on those same unseen photos: {logistic_unseen:.1%}")
+fig, ax = plt.subplots(figsize=(5.8, 3.5))
+ax.bar(
+    ["handmade rule\nunseen photos", "logistic regression\nunseen photos"],
+    [rule_unseen * 100, logistic_unseen * 100],
+    color=["#6B3E26", "#1F6F8B"],
+)
+ax.axhline(100 / 3, color="#1C2430", ls="--", lw=1.5, label="guessing, 33%")
+ax.set_ylim(0, 105)
+ax.set_ylabel("accuracy (%)")
+ax.set_title("Photos the model did not train on")
+ax.legend()
+fig.tight_layout()
+plt.show()
 fig, ax = plt.subplots(figsize=(4.4, 4))
 ConfusionMatrixDisplay.from_predictions(y_test, test_pred, labels=list(CLASSES), ax=ax, cmap="Greens")
 ax.set_title("Level 2 — logistic regression")
@@ -427,7 +454,7 @@ The handmade rule was a couple of straight cuts. Logistic regression moves those
 > 2. A CNN looks at pixels with tiny flashlights (kernels). On these photos it beats the three-number models, because shape is in the pixels.
 > 3. A network that has already seen a million ordinary photos can be retargeted at cardboard, metal, and plastic by teaching only the last layer. That gap is the large one.
 
-![Same six numbers, small neural net](assets/trailer_mlp.png)
+![Same three numbers, small neural net](assets/trailer_mlp.png)
 
 ![Filters are tiny flashlights](assets/feature_maps.png)
 
@@ -438,8 +465,8 @@ Links for tonight, no install: [Teachable Machine](https://teachablemachine.with
 ("code", r'''
 # Leave this False during the live hour.
 # True retrains all three and reprints their test accuracies:
-#   MLP on the six numbers, and writes assets/trailer_mlp.png
-#   a small CNN, 40 epochs on 48x48 photos
+#   MLP on the three numbers, and writes assets/trailer_mlp.png
+#   a small CNN, 30 epochs on 96x96 photos
 #   frozen ResNet-18, last layer only (downloads ImageNet weights the first time)
 # It also redraws assets/feature_maps.png and assets/cnn.gif.
 REGENERATE = False
@@ -454,6 +481,17 @@ print("Saved trailer. Not training right now.")
 print(f"MLP on the three numbers: {SAVED['mlp_test']:.1%} test.")
 print(f"CNN, {SAVED['cnn_epochs']} epochs on 96x96 photos: {SAVED['cnn_test']:.1%} test.")
 print(f"Frozen ResNet-18, last layer only, 12 epochs: {SAVED['resnet_test']:.1%} test.")
+fig, ax = plt.subplots(figsize=(6.6, 3.5))
+trailer_names = ["rule\nunseen", "logistic", "MLP", "CNN", "ResNet"]
+trailer_scores = [rule_unseen * 100, logistic_unseen * 100, SAVED["mlp_test"] * 100, SAVED["cnn_test"] * 100, SAVED["resnet_test"] * 100]
+ax.bar(trailer_names, trailer_scores, color=["#6B3E26", "#1F6F8B", "#3D5A80", "#E07B2A", "#E0A106"])
+ax.axhline(100 / 3, color="#1C2430", ls="--", lw=1.5, label="guessing, 33%")
+ax.set_ylim(0, 105)
+ax.set_ylabel("accuracy (%)")
+ax.set_title("Unseen photos. Guessing is the dashed line.")
+ax.legend()
+fig.tight_layout()
+plt.show()
 print("Pictures are in assets/trailer_mlp.png, assets/feature_maps.png, and assets/cnn.gif.")
 
 if REGENERATE:
@@ -491,20 +529,23 @@ if REGENERATE:
     loss_fn = nn.CrossEntropyLoss()
     net = nn.Sequential(nn.Linear(3, 16), nn.ReLU(), nn.Linear(16, 16), nn.ReLU(), nn.Linear(16, 3))
     opt = torch.optim.Adam(net.parameters(), lr=1e-2)
-    train_loss = []
+    train_acc, val_acc = [], []
     Xte, yte = to_xy(X_test, y_test)
     for _epoch in range(80):
         net.train(); opt.zero_grad()
         loss = loss_fn(net(nrm(Xt)), yt); loss.backward(); opt.step()
-        train_loss.append(float(loss.detach()))
-    net.eval()
+        net.eval()
+        with torch.no_grad():
+            train_acc.append(float((net(nrm(Xt)).argmax(1) == yt).float().mean()))
+            val_acc.append(float((net(nrm(Xv)).argmax(1) == yv).float().mean()))
     with torch.no_grad():
         mlp_pred = [decoder[i] for i in net(nrm(Xte)).argmax(1).tolist()]
-        val_loss = [float(loss_fn(net(nrm(Xv)), yv))] * len(train_loss)
     fig, ax = plt.subplots(figsize=(5.4, 3.3))
-    ax.plot(train_loss, label="train"); ax.plot(val_loss, label="validation")
+    ax.plot(train_acc, label="train accuracy"); ax.plot(val_acc, label="validation accuracy")
+    ax.axhline(1 / 3, color="#1C2430", ls="--", lw=1.2, label="guessing, 33%")
+    ax.set_ylim(0, 1.05)
     ax.set_title("Same three numbers. Not a miracle.")
-    ax.set_xlabel("epoch"); ax.set_ylabel("cross-entropy"); ax.legend()
+    ax.set_xlabel("epoch"); ax.set_ylabel("accuracy"); ax.legend()
     fig.tight_layout(); fig.savefig("assets/trailer_mlp.png"); plt.close(fig)
     print(f"MLP test accuracy: {accuracy_score(y_test, mlp_pred):.1%}")
 
@@ -561,7 +602,7 @@ if REGENERATE:
 ("md", r'''
 ## What those saved numbers mean
 
-A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same three numbers**, it ties logistic regression. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. The CNN's gain comes from seeing pixels. ResNet-18 already learned flashlights from everyday photos; the saved run only taught the last layer these three bins.
+A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same three numbers**, it is about the same as logistic regression (64.8% versus 62.0%). Three numbers, not a new kind of eye. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. The CNN's gain comes from seeing pixels. ResNet-18 already learned flashlights from everyday photos; the saved run only taught the last layer these three bins.
 
 > **Speaker note.** "We did not teach it edges. Someone else did. We taught it cardboard."
 '''),
