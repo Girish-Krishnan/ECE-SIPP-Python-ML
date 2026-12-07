@@ -1,9 +1,9 @@
 <h1 align="center">UCSD ECE Summer Internship Prep Program</h1>
-<h2 align="center">Python, machine learning, and a robot that sorts candy</h2>
+<h2 align="center">Python, machine learning, and a robot that sorts recycling</h2>
 <p align="center">Girish Krishnan · <a href="https://www.linkedin.com/in/girk">LinkedIn</a> · <a href="https://github.com/Girish-Krishnan">GitHub</a></p>
 
 <p align="center">
-  <img src="0_Introduction/assets/hero.gif" alt="Candies riding a belt into three bins" width="520"/>
+  <img src="0_Introduction/assets/hero.gif" alt="Cardboard, metal, and plastic riding a belt into three bins" width="520"/>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@ This is a workshop for incoming ECE freshmen and transfer students. Many of you 
 
 ```mermaid
 flowchart TD
-  live["0 · Live hour<br/>candy-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
+  live["0 · Live hour<br/>recycling-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
   found --> sup["2 · Supervised<br/>lines and boundaries"]
   sup --> unsup["3 · Unsupervised<br/>groups and squashing"]
   sup --> deep["4 · Deep learning<br/>layers and filters"]
@@ -29,7 +29,7 @@ flowchart TD
   unsup --> deep
   found --> time["7 · Signals over time"]
   sup --> rl["8 · Learning by trying"]
-  rl --> arm["9 · Robotics<br/>the arm that moves the candy"]
+  rl --> arm["9 · Robotics<br/>the arm after the sort"]
   vision --> apps["10 · Applications<br/>this afternoon vs needs a GPU"]
   arm --> projects["Projects"]
   apps --> projects
@@ -39,7 +39,7 @@ flowchart TD
 
 | | Section | What it feels like | Time | Start |
 | --- | --- | --- | --- | --- |
-| 0 | [The candy robot](0_Introduction/README.md) | Live, together. A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
+| 0 | [The recycling robot](0_Introduction/README.md) | Live, together. A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
 | 1 | [Foundations](1_Foundations/README.md) | Tables, flowers, tiny digit photos, missing numbers. | 45 min | [notebook](1_Foundations/foundations.ipynb) |
 | 2 | [Supervised](2_Supervised_ML/README.md) | Fit a line. Watch a border move. | 90 min | [notebook](2_Supervised_ML/supervised_ml_tutorials.ipynb) |
 | 3 | [Unsupervised](3_Unsupervised_ML/README.md) | Groups with no answer key. Squash a cloud. | 60 min | [notebook](3_Unsupervised_ML/unsupervised_ml_tutorials.ipynb) |
@@ -78,13 +78,13 @@ Exercises tagged `warm-up` change one number. Exercises tagged `stretch` ask for
 
 **Optional and heavy** (YOLO, Whisper, a local LLM, real diffusion): read `requirements-full.txt` and uncomment one line at a time. The scripts run without those packages and tell you what they skipped.
 
-## The candy photos
+## The recycling photos
 
-The original photos are a 2.74 GB Kaggle set and are not in git. This repo draws a small synthetic set (Level 1 centered and evenly lit, Level 2 slid off-center with the lights changed) so a fresh clone runs. The lesson is the same: a handmade color rule works, the world moves, the rule breaks, a learned rule recovers. Details are in [0_Introduction/README.md](0_Introduction/README.md).
+Section 0 uses a small subset of [TrashNet](https://github.com/garythung/trashnet) (Gary Thung and Mindy Yang, MIT license). 120 photos each of cardboard, metal, and plastic, at 128 px, committed in the repo. A handmade color rule works on the obvious photos and fails on the rest. Logistic regression on those same numbers recovers part of the gap. A CNN, and especially a frozen ResNet, recover more, because they see shape. Details and the citation are in [0_Introduction/README.md](0_Introduction/README.md).
 
 ## A year or two from now
 
-These are Girish's own projects, past the scope of this workshop. Fun to browse after you have built the candy robot, not before.
+These are Girish's own projects, past the scope of this workshop. Fun to browse after you have built the recycling robot, not before.
 
 - [Neural net from scratch in C++ and CUDA](https://github.com/Girish-Krishnan/CUDA-CPP-NeuralNet)
 - [Q-learning on a maze, in CUDA](https://github.com/Girish-Krishnan/Multi-Agent-Q-Learning-CUDA)

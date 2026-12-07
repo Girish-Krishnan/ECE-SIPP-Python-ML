@@ -36,7 +36,7 @@ import wave
 from PIL import Image as PILImage, ImageDraw, ImageFont
 import cv2
 from sippkit.anim import save_gif
-from sippkit.candy import render_scene
+from sippkit.recycle import render_scene
 
 scene = render_scene(np.random.default_rng(2))
 scene.save("assets/sample.png")
@@ -213,14 +213,14 @@ if "penguins" in frames:
 
 **Eyes (from Section 0 and OpenCV)**
 
-- Photograph three objects on your desk and beat a color rule with logistic regression, on purpose, the way the candy lab did.
+- Photograph three objects on your desk and beat a color rule with logistic regression, on purpose, the way the recycling lab did.
 - Resistor stripe reader, or "is this solder joint shiny?" from a phone photo. Start with color features. A CNN is the stretch.
 - Line follower from a camera: threshold the tape, estimate its angle, and that angle is already a control signal.
 
 **Arms and controllers (from the robotics section)**
 
 - Balance the cart-pole after you change the pole mass. Retune the four gains by hand, then let guess-and-check do it.
-- Two-link arm that drops a candy in a bin chosen by the Section 0 classifier. The eyes pick the bin. The arm already knows how to reach.
+- Two-link arm that drops an item in a bin chosen by the Section 0 classifier. The eyes pick the bin. The arm already knows how to reach.
 - Pendulum swing-up: pump at the bottom, catch with PD at the top. Plot energy over time.
 
 **Signals**
@@ -290,7 +290,7 @@ else:
 # response = client.responses.create(model="...", input=draft_plan(goal))
 ```
 
-If a teammate (or a model) labels ten examples for you, you still open every label. A wrong label teaches the next model the wrong rule. That is the candy lab with the names swapped.
+If a teammate (or a model) labels ten examples for you, you still open every label. A wrong label teaches the next model the wrong rule. That is the recycling lab with the names swapped.
 """),
     ]
 

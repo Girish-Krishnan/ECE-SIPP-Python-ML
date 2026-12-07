@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import matplotlib.pyplot as plt
 
-# Cream paper, ink, and the three candies. Used by notebooks and hero GIFs.
+# Cream paper, ink, and the three recycling classes. Used by notebooks and hero GIFs.
 CREAM = "#FFF8F0"
 INK = "#1C2430"
 MUTED = "#5C6B7A"
@@ -16,11 +16,11 @@ BAD = "#C44536"
 GOLD = "#E0A106"
 
 CLASS_COLORS = {
-    "snickers": "#6B3E26",
-    "reeses": "#E07B2A",
-    "skittles": "#3CAA55",
+    "cardboard": "#6B3E26",
+    "metal": "#3D5A80",
+    "plastic": "#E07B2A",
 }
-CLASS_ORDER = ("snickers", "reeses", "skittles")
+CLASS_ORDER = ("cardboard", "metal", "plastic")
 
 
 def apply_style() -> None:

@@ -19,7 +19,7 @@ def ensure_scene(folder: Path) -> Path:
     if not path.exists():
         from PIL import Image
 
-        from sippkit.candy import render_scene
+        from sippkit.recycle import render_scene
 
         image = render_scene(np.random.default_rng(1))
         image.save(path)

@@ -1,4 +1,4 @@
-# 9 · Robotics — the arm that moves the candy
+# 9 · Robotics — the arm after the sort
 
 <img src="assets/hero.gif" alt="A two-link arm reaching toward a bin" width="520"/>
 

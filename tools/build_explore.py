@@ -116,7 +116,7 @@ plt.show()
         ("md", """
 ## Digits are tiny photos
 
-Each handwritten digit is an 8×8 grid of ink. That is the same idea as the candy photos, just grayscale and very small.
+Each handwritten digit is an 8×8 grid of ink. That is the same idea as the recycling photos, just grayscale and very small.
 """),
         ("code", """
 from sklearn.datasets import load_digits
@@ -184,7 +184,7 @@ def supervised():
 | Time | about 90 minutes |
 | Needs | numpy, matplotlib, scikit-learn |
 
-The candy hour already fit a logistic regression. This folder slows that idea down.
+The recycling hour already fit a logistic regression. This folder slows that idea down.
 """),
         ("code", setup("2_Supervised_ML") + """
 from sippkit.anim import save_gif

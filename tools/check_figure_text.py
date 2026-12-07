@@ -19,7 +19,9 @@ sys.path.insert(0, str(ROOT))
 
 from sippkit.layout import FigureTextError, assert_text_fits
 from sippkit.show import (
-    candy_scatter_figure,
+    mass_curve_figure,
+    mass_sweep_frames,
+    recycle_scatter_figure,
     decision_region_frames,
     denoise_frames,
     feature_map_figure,
@@ -66,11 +68,16 @@ def main() -> int:
         _frames("denoise", lambda: denoise_frames(steps=2))
         _frames("kernel", lambda: kernel_frames(n=2))
         _frames("projects", projects_frames)
+        _frames("pole mass", lambda: mass_sweep_frames(max_draw=8))
         _still("loss surface", loss_surface_figure())
         _still("softmax", softmax_figure())
-        _still("scatter level 1", candy_scatter_figure(1))
-        _still("scatter level 2", candy_scatter_figure(2))
-        _still("scatter features", candy_scatter_figure(2, source="colorful"))
+        _still("scatter level 1", recycle_scatter_figure(1))
+        _still("scatter level 2", recycle_scatter_figure(2))
+        _still("pole-mass curve", mass_curve_figure(
+            __import__("numpy").array([0.1, 4.4, 4.6, 8.0]),
+            __import__("numpy").array([400, 400, 74, 8]),
+            current=4.6,
+        ))
         _still("feature maps", feature_map_figure())
         _still("sentiment", sentiment_figure())
         _gains, scores = hillclimb_cartpole(generations=3, population=6)

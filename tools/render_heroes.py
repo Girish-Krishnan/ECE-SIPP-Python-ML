@@ -14,12 +14,11 @@ sys.path.insert(0, str(ROOT))
 import matplotlib.pyplot as plt
 
 from sippkit.anim import save_gif
-from sippkit.candy import ensure_dataset
-from sippkit.candy import annotated_detection
+from sippkit.recycle import annotated_detection, ensure_dataset
 from sippkit.show import (
     arm_frames,
     belt_frames,
-    candy_scatter_figure,
+    recycle_scatter_figure,
     cartpole_compare_frames,
     decision_region_frames,
     denoise_frames,
@@ -29,6 +28,7 @@ from sippkit.show import (
     kernel_frames,
     kmeans_frames,
     learning_curve_figure,
+    mass_sweep_frames,
     loss_surface_figure,
     network_frames,
     pca_frames,
@@ -72,20 +72,67 @@ def main():
         (ROOT / "8_Reinforcement_Learning/assets/hero.gif", lambda: cartpole_compare_frames(n=28)),
         (ROOT / "9_Robotics/assets/hero.gif", arm_frames),
         (ROOT / "9_Robotics/assets/cartpole.gif", lambda: cartpole_compare_frames(n=28)),
-        (ROOT / "10_Applications/assets/hero.gif", denoise_frames),
+        (ROOT / "9_Robotics/assets/mass.gif", mass_sweep_frames),
         (ROOT / "Projects/assets/hero.gif", projects_frames),
     ]
     print("animations")
     for path, builder in jobs:
         save_frames(builder(), path)
+    denoise_path = ROOT / "10_Applications/assets/hero.gif"
+    save_gif(denoise_frames(steps=6), denoise_path, colors=24, max_width=640)
+    print(f"  {denoise_path.relative_to(ROOT)}")
 
     print("stills")
-    save_fig(candy_scatter_figure(1), ROOT / "0_Introduction/assets/scatter_level1.png")
-    save_fig(candy_scatter_figure(2), ROOT / "0_Introduction/assets/scatter_level2.png")
+    save_fig(recycle_scatter_figure(1), ROOT / "0_Introduction/assets/scatter_level1.png")
+    save_fig(recycle_scatter_figure(2), ROOT / "0_Introduction/assets/scatter_level2.png")
     save_fig(softmax_figure(), ROOT / "0_Introduction/assets/softmax.png")
     save_fig(loss_surface_figure(), ROOT / "0_Introduction/assets/loss_surface.png")
     save_fig(feature_map_figure(), ROOT / "4_Deep_Learning/assets/feature_maps.png")
     save_fig(feature_map_figure(), ROOT / "0_Introduction/assets/feature_maps.png")
+    # Trailer curve uses the same three features as the live notebook.
+    import numpy as np
+    from PIL import Image
+    import torch
+    from torch import nn
+    from sklearn.model_selection import train_test_split
+    from sippkit.recycle import extract_features, load_level
+
+    paths, labels = load_level(2)
+    order = sorted(paths)
+    X = np.stack([extract_features(np.asarray(Image.open(p).convert("RGB"))) for p in order])
+    y = np.array([labels[p.name] for p in order])
+    classes = ("cardboard", "metal", "plastic")
+    enc = {name: i for i, name in enumerate(classes)}
+    idx = np.arange(len(y))
+    tr, te = train_test_split(idx, test_size=0.3, random_state=0, stratify=y)
+    yt = torch.tensor([enc[name] for name in y])
+    mu = torch.tensor(X[tr].mean(0))
+    sd = torch.tensor(X[tr].std(0)).clamp(min=1e-3)
+    Xt = (torch.tensor(X) - mu) / sd
+    torch.manual_seed(0)
+    net = nn.Sequential(nn.Linear(3, 16), nn.ReLU(), nn.Linear(16, 16), nn.ReLU(), nn.Linear(16, 3))
+    opt = torch.optim.Adam(net.parameters(), lr=1e-2)
+    loss_fn = nn.CrossEntropyLoss()
+    train_loss = []
+    for _epoch in range(80):
+        net.train()
+        opt.zero_grad()
+        loss = loss_fn(net(Xt[tr]), yt[tr])
+        loss.backward()
+        opt.step()
+        train_loss.append(float(loss.detach()))
+    net.eval()
+    with torch.no_grad():
+        val_loss = float(loss_fn(net(Xt[te]), yt[te]))
+    fig, ax = plt.subplots(figsize=(5.4, 3.3), dpi=110)
+    ax.plot(train_loss, label="train", color="#1F6F8B")
+    ax.axhline(val_loss, color="#E0A106", ls="--", label="test")
+    ax.set_title("Same three numbers. Not a miracle.")
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("cross-entropy")
+    ax.legend()
+    fig.tight_layout()
+    save_fig(fig, ROOT / "0_Introduction/assets/trailer_mlp.png")
     annotated_detection(ROOT / "0_Introduction/assets/level3.png")
     print("  0_Introduction/assets/level3.png")
     save_fig(sentiment_figure(), ROOT / "5_NLP/assets/hero.png")

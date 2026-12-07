@@ -18,7 +18,7 @@
 
 Pass `--camera` to the scripts only when a webcam exists. The default reads `assets/sample.png`, which the script draws if it is missing, and writes `assets/out_*.png`.
 
-`03_face_detection.py` can report zero faces. That is a result. Haar was built for a certain kind of portrait, not for a drawing of a candy.
+`03_face_detection.py` can report zero faces. That is a result. Haar was built for a certain kind of portrait, not for a photo of a bottle.
 
 ## Try this
 

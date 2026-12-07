@@ -148,7 +148,7 @@ Haar cascades are a classic first face detector. Newer detectors (the applicatio
 """),
         ("code", setup("6_OpenCV") + """
 import cv2
-from sippkit.candy import render_scene
+from sippkit.recycle import render_scene
 scene = render_scene(np.random.default_rng(1))
 scene.save("assets/sample.png")
 bgr = cv2.cvtColor(np.asarray(scene), cv2.COLOR_RGB2BGR)
@@ -172,7 +172,7 @@ fig.tight_layout(); plt.show()
         ("md", """
 ## Drawing is also computer vision
 
-Before a model, you can measure. A bright blob detector is the candy rule, wearing an OpenCV hat.
+Before a model, you can measure. A bright blob detector is the recycling rule, wearing an OpenCV hat.
 """),
         ("code", """
 hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
@@ -388,13 +388,13 @@ ax.legend(); fig.tight_layout(); plt.show()
 def robotics():
     return [
         ("md", """
-# Robotics — the arm that moves the candy
+# Robotics — the arm after the sort
 
 Section 0 built the eyes. This section moves something.
 
 **You will be able to**
 
-- Balance a pole with a controller you could write on a whiteboard, and watch it fail when the pole gets heavier.
+- Balance a pole with a controller you could write on a whiteboard, and drag the pole's mass until that same controller falls.
 - Swing nothing magical: a pendulum holder that works only near the top.
 - Steer a two-link arm with trigonometry, then copy that motion from demonstrations.
 
@@ -406,7 +406,7 @@ Section 0 built the eyes. This section moves something.
 
 Cart-pole and the pendulum use Gymnasium's physics, the same textbook plants from a controls class. We draw the frames ourselves. The arm is two links and a bit of trig. Its joints use PD control: a spring that pulls toward the goal, plus a damper that keeps the motion from oscillating.
 
-> **Speaker note, if you teach this live.** "Level 2 of the candy lab was a lighting change. This is a mass change. Same lesson: a rule fit to one world breaks when the world moves."
+> **Speaker note, if you teach this live.** "Level 2 of the recycling lab was a messier photo. This is a heavier pole. Same lesson: a rule fit to one world breaks when the world moves, and here the change is a mass you would barely notice on a drawing."
 """),
         ("code", setup("9_Robotics") + """
 import math
@@ -416,7 +416,8 @@ from sippkit.physics import (
     arm_fk, arm_reach, cartpole_pd, hillclimb_cartpole, imitate_arm,
     pendulum_hold_only, rollout_cartpole, rollout_pendulum,
 )
-from sippkit.show import arm_frames, cartpole_compare_frames, learning_curve_figure
+from sippkit.physics import mass_sweep, rollout_cartpole_mass
+from sippkit.show import arm_frames, cartpole_compare_frames, learning_curve_figure, mass_curve_figure, mass_sweep_frames
 save_gif(arm_frames(n=24), "assets/hero.gif")
 save_gif(cartpole_compare_frames(n=28), "assets/cartpole.gif")
 display(Markdown("**The arm, heading for the green bin**"))
@@ -453,20 +454,17 @@ def episode(policy, masspole=0.1, seed=0, steps=500, start_angle=0.18):
     env.close()
     return total, trace
 
-hand = lambda obs: cartpole_pd(obs)
-print(f"Pole it was tuned for (0.1 kg): {episode(hand, 0.1)[0]:.0f} steps")
-print(f"Same motor, 8 kg pole:           {episode(hand, 8.0)[0]:.0f} steps")
-print("Same gains. The plant changed. This is Level 2, in hardware.")
-
-angles_light = [t[2] for t in episode(hand, 0.1)[1]]
-angles_heavy = [t[2] for t in episode(hand, 8.0)[1]]
-fig, ax = plt.subplots(figsize=(6.4, 3.2))
-ax.plot(angles_light, color="#2E9B4F", label="0.1 kg pole, the one it was tuned for")
-ax.plot(angles_heavy, color="#C44536", label="8 kg pole, same controller")
-ax.axhline(0, color="#1C2430", lw=0.8)
-ax.set_xlabel("step"); ax.set_ylabel("tilt (radians, 0 is up)")
-ax.set_title("A controller is a promise about a specific machine")
-ax.legend(); fig.tight_layout(); plt.show()
+masses, survived = mass_sweep()
+print("Same gains. Only the pole's mass changes. 400 steps means it held.")
+for mass, steps in zip(masses, survived):
+    print(f"  {mass:4.1f} kg   {steps:5.0f} steps")
+print("Measured on a 0.18 rad lean: it holds through 4.5 kg, falls at step 74 when the pole is 4.6 kg, and falls at step 8 at 8 kg.")
+print("Around 4.4 kg it is still up, but the leftover tilt has about doubled. That is the wobble.")
+display(mass_curve_figure(masses, survived, current=0.1))
+plt.show()
+save_gif(mass_sweep_frames(), "assets/mass.gif")
+display(Markdown("**Drag is below. This GIF is the same sweep, for GitHub.**"))
+display(Image(filename="assets/mass.gif", width=520))
 """),
         ("md", """
 ## Learning the four gains by trying
@@ -484,9 +482,11 @@ _, _, score = rollout_cartpole(lambda obs, g=gains: cartpole_pd(obs, g), seed=5,
 print("Held-out episode with the learned gains:", score)
 """),
         ("md", """
-### Drag one gain
+### Drag the pole's mass
 
-Static picture first, so GitHub still shows the idea. In Colab or Jupyter the slider reruns a short episode.
+Same controller the whole time. Static curve first, so GitHub still shows the idea. In Colab or Jupyter the slider reruns one episode and marks that mass on the curve.
+
+A hand-tuned controller is brittle to a change you would barely notice. That is the robotics version of the hand rule failing on Level 2.
 """),
         ("code", """
 def show_gain(tilt_gain=15):
@@ -498,10 +498,30 @@ def show_gain(tilt_gain=15):
     ax.set_xlabel("step"); ax.set_ylabel("tilt")
     fig.tight_layout(); display(fig); plt.close(fig)
 
-show_gain(15)
+def show_mass(mass_kg=0.1):
+    score, trace = episode(cartpole_pd, masspole=float(mass_kg), steps=400)
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.3))
+    axes[0].plot([t[2] for t in trace], color="#1F6F8B")
+    axes[0].axhline(0, color="#1C2430", lw=0.8)
+    axes[0].set_title(f"{mass_kg:.2f} kg    survived {score:.0f} steps")
+    axes[0].set_xlabel("step"); axes[0].set_ylabel("tilt (radians)")
+    held = survived >= 399
+    axes[1].plot(masses, survived, color="#1F6F8B", lw=2)
+    axes[1].scatter(masses[held], survived[held], marker="o", s=36, color="#1F6F8B", label="still up")
+    axes[1].scatter(masses[~held], survived[~held], marker="X", s=46, color="#E07B2A", label="fell")
+    axes[1].axvline(mass_kg, color="#1C2430", ls="--", lw=1.1)
+    axes[1].set_xlabel("pole mass (kg)"); axes[1].set_ylabel("steps survived")
+    axes[1].set_title("where this drag sits")
+    axes[1].legend(fontsize=8)
+    fig.tight_layout(); display(fig); plt.close(fig)
+
+show_mass(0.1)
 try:
     import ipywidgets as widgets
-    display(widgets.interactive(show_gain, tilt_gain=widgets.FloatSlider(min=0, max=30, step=1, value=15, description="tilt gain")))
+    display(widgets.interactive(
+        show_mass,
+        mass_kg=widgets.FloatLogSlider(value=0.1, base=10, min=-1, max=0.90309, step=0.05, description="pole kg"),
+    ))
 except Exception as exc:
     print("Slider unavailable, static figure kept.", type(exc).__name__)
 """),
@@ -569,11 +589,11 @@ fig.tight_layout(); plt.show()
 ## Try this
 
 - `warm-up` — Set the tilt gain slider to 0. How fast does the pole fall?
-- `warm-up` — Change `masspole` to 0.3 and to 2. Where does the original controller stop coping?
+- `warm-up` — Drag the mass slider to 4.4 kg, then to 4.6 kg. What changed, and what did not?
 - `stretch` — Move `target` outside the demonstrations, for example `[-0.5, 1.4]`. Does the copycat still get close? That is distribution shift again.
 - `stretch` — Write a swing-up for the pendulum: pump while it is low, and hand over to the PD holder when the angle is small and the speed is not huge. The torque limit is ±2.
 
-The eyes from Section 0 pick the bin. This arm moves the candy. `Projects/` has that combined starter written out as a project, not a solved lab.
+The eyes from Section 0 pick the bin. This arm moves the item. `Projects/` has that combined starter written out as a project, not a solved lab.
 """),
     ]
 

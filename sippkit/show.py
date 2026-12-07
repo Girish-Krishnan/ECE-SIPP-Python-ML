@@ -117,59 +117,49 @@ def softmax_figure(logits=((1.0, 4.5, 0.4), (1.2, 1.4, 1.1), (5.0, 0.2, 0.4))):
         axes[1, col].set_ylabel("probability" if col == 0 else "")
         axes[1, col].set_title(f"loss {loss:.2f}", fontsize=11)
         axes[1, col].text(
-            0.5, 0.90, f"P(reeses) {probs[truth]:.0%}",
+            0.5, 0.90, f"P({names[truth]}) {probs[truth]:.0%}",
             transform=axes[1, col].transAxes, ha="center", fontsize=9, color=INK,
         )
     fig.suptitle("Softmax turns scores into percentages.\nA confident mistake is a large loss.", color=INK)
     return fig
 
 
-def _pairs(level: int, source: str):
-    """``center`` is what the handmade ruler sees. ``colorful`` is what we hand the model."""
-    from sippkit.candy import center_means, extract_features, load_level
+def _pairs(level: int):
+    """Redness and saturation, measured on the object rather than the white board."""
+    from sippkit.recycle import extract_features, load_level
 
     paths, labels = load_level(level)
     xs, ys, cs = [], [], []
     for path in paths:
         image = np.asarray(Image.open(path).convert("RGB"))
-        if source == "center":
-            red, green, _blue = center_means(image)
-        else:
-            feats = extract_features(image)
-            red, green = feats[0], feats[1]
-        xs.append(red)
-        ys.append(green)
+        redness, saturation, _shiny = extract_features(image)
+        xs.append(redness)
+        ys.append(saturation)
         cs.append(labels[path.name])
     return np.asarray(xs), np.asarray(ys), np.asarray(cs)
 
 
-def candy_scatter_figure(level: int = 1, red_max: float = 100, green_min: float = 80, source: str = "center"):
-    """Red versus green. Draw the handmade thresholds on the center-box view."""
-    xs, ys, labels = _pairs(level, source)
+def recycle_scatter_figure(level: int = 1, redness_min: float = 22, sat_cardboard: float = 15):
+    """The handmade rule, drawn on redness versus saturation."""
+    from sippkit.recycle import MARKERS
+
+    xs, ys, labels = _pairs(level)
     fig, ax = _fig((7.4, 4.8))
     for name in CLASS_ORDER:
         mask = labels == name
-        ax.scatter(xs[mask], ys[mask], s=28, color=CLASS_COLORS[name], label=name, zorder=3)
-    if source == "center":
-        ax.axvline(red_max, color=CLASS_COLORS["snickers"], ls="-", lw=1.8, label=f"red < {red_max:.0f} → snickers")
-        ax.plot(
-            [red_max, max(xs.max() + 8, red_max + 20)],
-            [green_min, green_min],
-            color="#3D5A80",
-            ls="--",
-            lw=1.8,
-            label=f"green > {green_min:.0f} → skittles",
+        ax.scatter(
+            xs[mask], ys[mask], s=36, marker=MARKERS[name],
+            color=CLASS_COLORS[name], edgecolor=INK, linewidths=0.4, label=name, zorder=3,
         )
-        ax.set_xlabel("center-box red")
-        ax.set_ylabel("center-box green")
-        ax.set_title(f"Level {level}: the handmade ruler's view")
-    else:
-        ax.set_xlabel("colorful-pixel red")
-        ax.set_ylabel("colorful-pixel green")
-        ax.set_title(f"Level {level}: color, ignoring the gray belt")
-    pad = 12
-    ax.set_xlim(xs.min() - pad, xs.max() + pad)
-    ax.set_ylim(ys.min() - pad, ys.max() + pad)
+    ax.axvline(redness_min, color=CLASS_COLORS["cardboard"], ls="-", lw=1.6, label=f"redness > {redness_min:.0f}")
+    ax.axhline(sat_cardboard, color=CLASS_COLORS["metal"], ls="--", lw=1.6, label=f"saturation > {sat_cardboard:.0f}")
+    ax.set_xlabel("redness (red minus blue)")
+    ax.set_ylabel("saturation")
+    ax.set_title(f"Level {level}: brown boxes sit up and to the right")
+    pad_x = 4
+    pad_y = 2
+    ax.set_xlim(xs.min() - pad_x, xs.max() + pad_x)
+    ax.set_ylim(max(0, ys.min() - pad_y), ys.max() + pad_y)
     ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=11, borderaxespad=0.2)
     return fig
 
@@ -182,9 +172,11 @@ def decision_region_frames(n: int = 12):
     """
     from sklearn.linear_model import LogisticRegression
 
-    xs, ys, labels = _pairs(2, "colorful")
+    from sippkit.recycle import MARKERS
+
+    xs, ys, labels = _pairs(2)
     X = np.c_[xs, ys]
-    markers = {"snickers": "s", "reeses": "o", "skittles": "^"}
+    markers = MARKERS
     order = np.random.default_rng(0).permutation(len(X))
     frames = []
     grid_x = np.linspace(X[:, 0].min() - 12, X[:, 0].max() + 12, 160)
@@ -213,8 +205,8 @@ def decision_region_frames(n: int = 12):
                 edgecolor=INK, linewidths=0.4, label=name, zorder=3,
             )
         ax.set_title(f"After {len(take)} photos")
-        ax.set_xlabel("red")
-        ax.set_ylabel("green")
+        ax.set_xlabel("redness")
+        ax.set_ylabel("saturation")
         ax.legend(loc="best", fontsize=11, frameon=True, facecolor=CREAM, framealpha=0.92)
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
@@ -229,7 +221,7 @@ def kmeans_frames(n: int = 10):
         blobs.append(c + rng.normal(0, 0.45, size=(40, 2)))
     X = np.vstack(blobs)
     centers = np.array([[-3.0, -1.0], [3.0, -0.5], [0.0, 2.5]])
-    colors = [CLASS_COLORS["snickers"], CLASS_COLORS["reeses"], CLASS_COLORS["skittles"]]
+    colors = [CLASS_COLORS[name] for name in CLASS_ORDER]
     frames = []
     for step in range(n):
         dist = ((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
@@ -323,7 +315,7 @@ def network_frames():
 
 def feature_map_figure(image: np.ndarray | None = None):
     """A candy photo and three handmade filters: smooth, vertical edges, horizontal edges."""
-    from sippkit.candy import load_level
+    from sippkit.recycle import load_level
 
     if image is None:
         paths, _ = load_level(1)
@@ -372,7 +364,7 @@ def _label_frame(rgb: np.ndarray, name: str) -> np.ndarray:
 def pipeline_frames():
     """Photo → gray → blur → edges → cartoon, crossfaded so the change is easy to see."""
     import cv2
-    from sippkit.candy import render_scene
+    from sippkit.recycle import render_scene
 
     image = np.asarray(render_scene().resize((640, 360)))
     bgr = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
@@ -398,7 +390,7 @@ def denoise_frames(steps: int = 8):
     check runs on the lite install, which does not include it.
     """
     from scipy.ndimage import uniform_filter
-    from sippkit.candy import render_scene
+    from sippkit.recycle import render_scene
 
     clean = np.asarray(render_scene().resize((640, 320))).astype(np.float32)
     rng = np.random.default_rng(0)
@@ -429,7 +421,7 @@ def projects_frames():
         ("A small robot", "Balance, then reach"),
         ("A sensor log", "What happens next?"),
     ]
-    colors = [CLASS_COLORS["snickers"], CLASS_COLORS["reeses"], "#3D5A80"]
+    colors = [CLASS_COLORS["cardboard"], CLASS_COLORS["plastic"], CLASS_COLORS["metal"]]
     frames = []
     for active in range(len(cards)):
         fig, ax = _fig((7.4, 3.6))
@@ -459,7 +451,7 @@ def projects_frames():
 
 def kernel_frames(n: int = 10):
     """A 3×3 flashlight sliding across a candy. This replaces the old CNN diagram."""
-    from sippkit.candy import load_level
+    from sippkit.recycle import load_level
 
     paths, _labels = load_level(1)
     photo = np.asarray(Image.open(paths[36]).convert("RGB").resize((96, 96)))
@@ -552,8 +544,47 @@ def cartpole_compare_frames(n: int = 40):
     return frames
 
 
+def mass_curve_figure(masses, steps, current: float | None = None):
+    """Steps survived versus pole mass. Circles held. Crosses fell."""
+    fig, ax = _fig((6.8, 3.6))
+    held = steps >= (steps.max() - 1)
+    ax.plot(masses, steps, color=ACCENT, lw=2.2, zorder=2)
+    ax.scatter(masses[held], steps[held], marker="o", s=46, color=ACCENT, label="still up at 400", zorder=3)
+    ax.scatter(masses[~held], steps[~held], marker="X", s=56, color="#E07B2A", label="fell", zorder=3)
+    if current is not None:
+        ax.axvline(current, color=INK, ls="--", lw=1.2, label=f"now {current:.2g} kg")
+    ax.set_xlabel("pole mass (kg)")
+    ax.set_ylabel("steps survived")
+    ax.set_title("Same gains. Heavier pole.")
+    ax.legend(fontsize=10, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    return fig
+
+
+def mass_sweep_frames(max_draw: int = 60):
+    """One pose per mass, so a GIF can sweep the slider without a widget."""
+    from sippkit.physics import mass_sweep, rollout_cartpole_mass
+
+    masses, steps = mass_sweep()
+    frames = []
+    for mass, score in zip(masses, steps):
+        observations, actions, _ = rollout_cartpole_mass(masspole=float(mass), max_steps=max_draw)
+        fig, ax = _fig((6.2, 3.4))
+        action = actions[-1] if actions else None
+        _draw_cart(ax, observations[-1], action, "#3D5A80" if score >= 400 else "#E07B2A")
+        ax.set_xlim(-2.6, 2.6)
+        ax.set_ylim(-0.45, 1.35)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.axhline(0, color="#D9D0C4", lw=4)
+        ending = "still up" if score >= 400 else f"fell after {score:.0f}"
+        ax.set_title(f"{mass:.1f} kg — {ending}")
+        frames.append(fig_to_rgb(fig))
+        plt.close(fig)
+    return frames
+
+
 def arm_frames(n: int = 28):
-    """A two-link arm carrying a candy to the green bin."""
+    """A two-link arm carrying a bottle toward the plastic bin."""
     from sippkit.physics import arm_fk, arm_reach
 
     target = (1.45, 0.62)
@@ -567,7 +598,7 @@ def arm_frames(n: int = 28):
         ax.set_ylim(-0.15, 1.85)
         ax.set_aspect("equal")
         ax.axis("off")
-        for x, name in ((-0.15, "snickers"), (0.6, "reeses"), (1.35, "skittles")):
+        for x, name in ((-0.15, "cardboard"), (0.55, "metal"), (1.25, "plastic")):
             ax.add_patch(Rectangle((x, 0.0), 0.52, 0.26, facecolor=CLASS_COLORS[name], alpha=0.35, edgecolor=INK))
             ax.text(x + 0.26, 0.13, name, ha="center", va="center", fontsize=12, color=INK)
         ys = shoulder_y
@@ -578,7 +609,7 @@ def arm_frames(n: int = 28):
         )
         ax.add_patch(Circle((0.1, ys), 0.06, color=INK))
         ax.add_patch(Circle((0.1 + elbow[0], ys + elbow[1]), 0.05, color=INK))
-        ax.add_patch(Circle((0.1 + tip[0], ys + tip[1]), 0.09, color=CLASS_COLORS["skittles"], ec=INK))
+        ax.add_patch(Circle((0.1 + tip[0], ys + tip[1]), 0.09, color=CLASS_COLORS["plastic"], ec=INK))
         ax.scatter([0.1 + target[0]], [ys + target[1]], marker="x", s=70, color=BAD, zorder=4)
         fig.suptitle("The controller eases the arm to the bin", fontsize=14)
         frames.append(fig_to_rgb(fig))
@@ -587,10 +618,10 @@ def arm_frames(n: int = 28):
 
 
 def belt_frames(n: int = 18):
-    """Candies ride a belt into colored bins. The section 0 hero."""
-    from sippkit.candy import _sprite
+    """Real items ride a belt into labeled bins. The section 0 hero."""
+    from sippkit.recycle import keyed_thumbnail, representative
 
-    sprites = {name: _sprite(name).resize((54, 54), Image.Resampling.BILINEAR) for name in CLASS_ORDER}
+    sprites = {name: keyed_thumbnail(representative(name), 64) for name in CLASS_ORDER}
     frames = []
     for step in range(n):
         canvas = Image.new("RGB", (480, 220), (255, 248, 240))
@@ -603,15 +634,15 @@ def belt_frames(n: int = 18):
         from PIL import ImageDraw, ImageFont
 
         pen = ImageDraw.Draw(image)
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
-        bins = [("snickers", 40), ("reeses", 190), ("skittles", 340)]
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
+        bins = [("cardboard", 30), ("metal", 175), ("plastic", 330)]
         for name, x in bins:
-            pen.rounded_rectangle((x, 158, x + 100, 214), radius=8, fill=CLASS_COLORS[name], outline=INK)
+            pen.rounded_rectangle((x, 158, x + 130, 214), radius=8, fill=CLASS_COLORS[name], outline=INK)
             text_box = pen.textbbox((0, 0), name, font=font)
             text_w = text_box[2] - text_box[0]
-            pen.text((x + (100 - text_w) / 2, 176), name, fill="white", font=font)
+            pen.text((x + (130 - text_w) / 2, 178), name, fill="white", font=font)
         progress = step / (n - 1)
-        slots = [("snickers", 28), ("reeses", 168), ("skittles", 318)]
+        slots = [("cardboard", 18), ("metal", 158), ("plastic", 308)]
         for name, x0 in slots:
             x = int(x0 + progress * 36)
             image.paste(sprites[name], (x, 96), sprites[name])

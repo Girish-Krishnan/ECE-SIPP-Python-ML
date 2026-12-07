@@ -17,7 +17,7 @@ The matching notebook, [responsible_llm.ipynb](responsible_llm.ipynb), runs with
 - Paste unpublished lab data, photos of people, student records, or access keys.
 - Ask the model to finish the notebook and then run it as if you had written it.
 - Trust a citation, a paper title, or a package version the model invented. Open the page.
-- Let a model label your dataset unsupervised. If it labels ten examples, you open all ten. A wrong label teaches the next model the wrong candy.
+- Let a model label your dataset unsupervised. If it labels ten examples, you open all ten. A wrong label teaches the next model the wrong bin.
 
 ## A prompt that stays useful
 

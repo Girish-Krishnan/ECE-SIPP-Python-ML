@@ -104,6 +104,41 @@ def hillclimb_cartpole(generations: int = 10, population: int = 16, seed: int = 
     return gains, np.asarray(history)
 
 
+def rollout_cartpole_mass(policy=None, masspole: float = 0.1, seed: int = 0, max_steps: int = 400, start_angle: float = 0.18):
+    """Same controller, a heavier or lighter pole. Angle 0 is upright."""
+    policy = cartpole_pd if policy is None else policy
+    gym = _require_gym()
+    env = gym.make("CartPole-v1")
+    env.reset(seed=seed)
+    plant = env.unwrapped
+    plant.masspole = float(masspole)
+    plant.total_mass = plant.masscart + plant.masspole
+    plant.polemass_length = plant.masspole * plant.length
+    plant.state = np.array([0.0, 0.0, start_angle, 0.0])
+    obs = np.array(plant.state, dtype=np.float32)
+    observations = [np.asarray(obs, dtype=float).copy()]
+    actions = []
+    total = 0.0
+    for _ in range(max_steps):
+        action = int(policy(obs))
+        obs, reward, terminated, truncated, _ = env.step(action)
+        observations.append(np.asarray(obs, dtype=float).copy())
+        actions.append(action)
+        total += float(reward)
+        if terminated or truncated:
+            break
+    env.close()
+    return observations, actions, total
+
+
+def mass_sweep(masses=None, max_steps: int = 400):
+    """Steps survived by the hand-tuned gains as the pole gets heavier."""
+    if masses is None:
+        masses = np.array([0.1, 0.5, 1.0, 2.0, 3.2, 4.0, 4.4, 4.5, 4.6, 5.0, 6.0, 8.0])
+    steps = [rollout_cartpole_mass(masspole=float(mass), max_steps=max_steps)[2] for mass in masses]
+    return np.asarray(masses, dtype=float), np.asarray(steps, dtype=float)
+
+
 def cartpole_drawing(obs, action: int | None = None, title: str = ""):
     """Return line segments for a cart and a pole. Angle 0 is upright."""
     x, _, theta, _ = [float(v) for v in obs]

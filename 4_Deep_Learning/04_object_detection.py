@@ -17,7 +17,7 @@ import matplotlib.patches as patches
 import numpy as np
 import torch
 from PIL import Image
-from sippkit.candy import render_scene
+from sippkit.recycle import render_scene
 
 
 def ensure_photo() -> Path:
