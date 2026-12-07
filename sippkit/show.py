@@ -619,33 +619,35 @@ def arm_frames(n: int = 28):
 
 def belt_frames(n: int = 18):
     """Real items ride a belt into labeled bins. The section 0 hero."""
-    from sippkit.recycle import keyed_thumbnail, representative
+    from sippkit.recycle import photo_tile, representative
 
-    sprites = {name: keyed_thumbnail(representative(name), 64) for name in CLASS_ORDER}
+    sprites = {
+        name: photo_tile(representative(name), size=78, radius=12, border=tuple(int(CLASS_COLORS[name][i : i + 2], 16) for i in (1, 3, 5)))
+        for name in CLASS_ORDER
+    }
     frames = []
     for step in range(n):
-        canvas = Image.new("RGB", (480, 220), (255, 248, 240))
-        draw_belt = np.asarray(canvas).copy()
-        # Belt
-        draw_belt[120:175, :] = (196, 190, 182)
-        for y in range(128, 175, 12):
+        canvas = Image.new("RGB", (640, 280), (255, 248, 240))
+        draw_belt = np.array(canvas)
+        draw_belt[168:236, :] = (196, 190, 182)
+        for y in range(176, 236, 14):
             draw_belt[y : y + 3, :] = (176, 170, 162)
         image = Image.fromarray(draw_belt)
         from PIL import ImageDraw, ImageFont
 
         pen = ImageDraw.Draw(image)
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
-        bins = [("cardboard", 30), ("metal", 175), ("plastic", 330)]
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
+        bins = [("cardboard", 36), ("metal", 246), ("plastic", 456)]
         for name, x in bins:
-            pen.rounded_rectangle((x, 158, x + 130, 214), radius=8, fill=CLASS_COLORS[name], outline=INK)
+            pen.rounded_rectangle((x, 214, x + 148, 268), radius=10, fill=CLASS_COLORS[name], outline=INK)
             text_box = pen.textbbox((0, 0), name, font=font)
             text_w = text_box[2] - text_box[0]
-            pen.text((x + (130 - text_w) / 2, 178), name, fill="white", font=font)
+            pen.text((x + (148 - text_w) / 2, 230), name, fill="white", font=font)
         progress = step / (n - 1)
-        slots = [("cardboard", 18), ("metal", 158), ("plastic", 308)]
+        slots = [("cardboard", 48), ("metal", 258), ("plastic", 468)]
         for name, x0 in slots:
-            x = int(x0 + progress * 36)
-            image.paste(sprites[name], (x, 96), sprites[name])
+            x = int(x0 + progress * 28)
+            image.paste(sprites[name], (x, 100), sprites[name])
         frames.append(np.asarray(image))
     return frames
 
