@@ -83,7 +83,9 @@ Add up a few words we scored by hand. Then, if `transformers` is installed, ask 
 """),
         ("code", """
 from sippkit.show import sentiment_figure
-display(sentiment_figure()); plt.show()
+fig = sentiment_figure()
+display(fig)
+plt.close(fig)
 try:
     from transformers import pipeline
     sentiment = pipeline("sentiment-analysis", model="distilbert-base-uncased-finetuned-sst-2-english")
@@ -337,11 +339,12 @@ report("random pushes", lambda obs: int(rng.integers(0, 2)))
 report("hand-tuned", cartpole_pd)
 gains, scores = hillclimb_cartpole(generations=14, population=6, seed=7)
 report("after guess-and-check", lambda obs, g=gains: cartpole_pd(obs, g))
-display(learning_curve_figure(
+fig = learning_curve_figure(
     scores, "generation", "steps balanced (average of 3 starts)",
     "Guess-and-check keeps a controller only when the pole lasts longer",
-))
-plt.show()
+)
+display(fig)
+plt.close(fig)
 print("Gains it kept [cart, cart speed, tilt, tilt speed]:", np.round(gains, 2))
 """),
         ("md", """
@@ -460,8 +463,9 @@ for mass, steps in zip(masses, survived):
     print(f"  {mass:4.1f} kg   {steps:5.0f} steps")
 print("Measured on a 0.18 rad lean: it holds through 4.5 kg, falls at step 74 when the pole is 4.6 kg, and falls at step 8 at 8 kg.")
 print("Around 4.4 kg it is still up, but the leftover tilt has about doubled. That is the wobble.")
-display(mass_curve_figure(masses, survived, current=0.1))
-plt.show()
+fig = mass_curve_figure(masses, survived, current=0.1)
+display(fig)
+plt.close(fig)
 save_gif(mass_sweep_frames(), "assets/mass.gif")
 display(Markdown("**Drag is below. This GIF is the same sweep, for GitHub.**"))
 display(Image(filename="assets/mass.gif", width=520))
@@ -473,11 +477,12 @@ Start from zeros, which cannot balance anything. Propose a handful of gain vecto
 """),
         ("code", """
 gains, scores = hillclimb_cartpole(generations=14, population=6, seed=7)
-display(learning_curve_figure(
+fig = learning_curve_figure(
     scores, "generation", "steps balanced",
     "Keep a guess only when the pole lasts longer",
-))
-plt.show()
+)
+display(fig)
+plt.close(fig)
 _, _, score = rollout_cartpole(lambda obs, g=gains: cartpole_pd(obs, g), seed=5, max_steps=500)
 print("Held-out episode with the learned gains:", score)
 """),

@@ -434,8 +434,9 @@ from sippkit.anim import save_gif
 from sippkit.show import feature_map_figure, network_frames
 save_gif(network_frames(), "assets/hero.gif")
 display(Image(filename="assets/hero.gif"))
-display(feature_map_figure())
-plt.show()
+fig = feature_map_figure()
+display(fig)
+plt.close(fig)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 print("device:", device)
 torch.manual_seed(0)

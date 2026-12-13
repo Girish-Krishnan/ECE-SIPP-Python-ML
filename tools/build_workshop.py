@@ -272,11 +272,13 @@ def table(level):
     return np.asarray(X), np.asarray(y)
 
 from sippkit.show import recycle_scatter_figure
-display(recycle_scatter_figure(1))
-plt.show()
+fig = recycle_scatter_figure(1)
+display(fig)
+plt.close(fig)
 display(Markdown("Level 1: the obvious photos sit where the rule expects them. Squares, circles, and triangles are the three classes."))
-display(recycle_scatter_figure(2))
-plt.show()
+fig = recycle_scatter_figure(2)
+display(fig)
+plt.close(fig)
 display(Markdown("Level 2: the same lines, and the clouds overlap. Color was never the whole object."))
 '''),
 ("md", r'''
@@ -367,8 +369,9 @@ from sippkit.anim import save_gif
 from sippkit.show import gradient_descent_frames, loss_surface_figure, softmax_figure
 gif_path = Path("assets/gradient_descent.gif")
 save_gif(gradient_descent_frames(n=16), gif_path)
-display(loss_surface_figure())
-plt.show()
+fig = loss_surface_figure()
+display(fig)
+plt.close(fig)
 '''),
 ("md", r'''
 ![A line walking downhill onto the points, then resting on the fit](assets/gradient_descent.gif)
@@ -418,8 +421,9 @@ fig, ax = plt.subplots(figsize=(4.4, 4))
 ConfusionMatrixDisplay.from_predictions(y_test, test_pred, labels=list(CLASSES), ax=ax, cmap="Greens")
 ax.set_title("Level 2 — logistic regression")
 plt.show()
-display(softmax_figure())
-plt.show()
+fig = softmax_figure()
+display(fig)
+plt.close(fig)
 '''),
 ("md", r'''
 The handmade rule was a couple of straight cuts. Logistic regression moves those cuts, and it recovers some of the photos. It does not recover the ones whose color is a lie (a silver-looking bottle, a painted can). The shape never entered the three numbers.
