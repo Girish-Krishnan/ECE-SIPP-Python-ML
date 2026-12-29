@@ -1,20 +1,22 @@
+"""Draw on a photo. The same calls work on a webcam frame."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cv2
-import numpy as np
-
+from sippkit.cli import ensure_scene, image_or_camera, script_home
 
 def main():
-    canvas = np.zeros((400, 400, 3), dtype=np.uint8)
+    args = image_or_camera("Draw shapes.")
+    home = script_home(__file__)
+    path = Path(args.image) if args.image else ensure_scene(home / "assets")
+    frame = cv2.imread(str(path))
+    h, w = frame.shape[:2]
+    cv2.rectangle(frame, (8, 8), (w - 8, h - 8), (30, 90, 160), 2)
+    cv2.circle(frame, (w // 2, h // 2), 18, (40, 140, 70), 2)
+    cv2.putText(frame, "sipp", (12, h - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (20, 20, 20), 2, cv2.LINE_AA)
+    dest = home / "assets" / "out_draw.png"
+    cv2.imwrite(str(dest), frame)
+    print("saved", dest)
 
-    cv2.rectangle(canvas, (50, 50), (150, 150), (0, 255, 0), 2)
-    cv2.circle(canvas, (300, 100), 50, (255, 0, 0), -1)
-    cv2.line(canvas, (50, 300), (350, 300), (0, 0, 255), 3)
-    cv2.putText(canvas, 'OpenCV!', (180, 250), cv2.FONT_HERSHEY_SIMPLEX,
-                1.0, (255, 255, 255), 2)
-
-    cv2.imshow('Shapes', canvas)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

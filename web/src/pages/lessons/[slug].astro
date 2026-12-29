@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import { lessons } from "../../lessons.js";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const readme = readFileSync(resolve("../", lesson.readme), "utf8");
+const runHref = `${base}lite/notebooks/index.html?path=${lesson.folder}/${lesson.notebook}`;
+const downloadHref = `${base}media/${lesson.folder}/${lesson.notebook}`;
+
+function media(src) {
+  if (src.startsWith("http") || src.startsWith("/")) return src;
+  const joined = new URL(src, `https://example.invalid/${lesson.folder}/`).pathname.replace(/^\//, "");
+  return `${base}media/${joined}`;
+}
+
+function render(md) {
+  let html = md
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => `<img src="${media(src)}" alt="${alt}" />`);
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+    const out = href.startsWith("http") ? href : media(href);
+    return `<a href="${out}">${label}</a>`;
+  });
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  html = html.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+  html = html.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+  html = html.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+  html = html.replace(/^\- (.*)$/gm, "<li>$1</li>");
+  return `<p>${html.replace(/\n\n/g, "</p><p>")}</p>`;
+}
+---
+<Base title={`${lesson.num}. ${lesson.title}`}>
+  <article class="lesson">
+    <p class="note">Run the notebook in this browser. If an old edit is still sitting in browser storage, use Reset before you start. Download saves the original notebook.</p>
+    <div class="actions">
+      <a class="btn" href={runHref}>Run in browser</a>
+      <a class="btn secondary" href={downloadHref} download>Download</a>
+      <button class="btn secondary" id="reset" type="button">Reset to original notebook</button>
+    </div>
+    <div set:html={render(readme)} />
+  </article>
+  <script>
+    document.getElementById("reset")?.addEventListener("click", async () => {
+      const dbs = await indexedDB.databases();
+      await Promise.all(dbs.map((db) => new Promise((resolve, reject) => {
+        const req = indexedDB.deleteDatabase(db.name);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      })));
+      localStorage.clear();
+      alert("Browser copies cleared. Open Run in browser again to load the original notebook.");
+    });
+  </script>
+</Base>

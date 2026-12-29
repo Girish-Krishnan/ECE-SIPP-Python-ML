@@ -1,21 +1,17 @@
-# Unsupervised Machine Learning Tutorials
+# 3. Unsupervised learning
 
-This folder contains short examples of clustering and dimensionality reduction using scikit-learn.
+<img src="assets/hero.gif" alt="k-means centers walking toward three groups" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/3_Unsupervised_ML/unsupervised_ml_tutorials.ipynb)
 
-Click on the badge below to open the Jupyter Notebook in your browser, in Google Colab:
+About 60 minutes. Do [Section 1](../1_Foundations/README.md) and [Section 2](../2_Supervised_ML/README.md) first. Notebook: [unsupervised_ml_tutorials.ipynb](unsupervised_ml_tutorials.ipynb).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/2_Unsupervised_ML/unsupervised_ml_tutorials.ipynb)
+You will watch centers walk to the middle of their groups, use an elbow plot when you have to choose k, and say what PCA does in one sentence before you look at the digits.
 
-This option does not require you to install anything locally. The notebook contains step-by-step explanations and runnable code cells.
+PCA finds the directions the cloud is longest in, and keeps those. The eigen-decomposition is in a folded cell.
 
-### 0. k-means clustering
-`python 00_kmeans_clustering.py`
+<img src="assets/kmeans_step.png" alt="Assign points, move the center, repeat" width="480"/>
 
-Performs k-means clustering with three clusters on the Iris features and prints the cluster counts and centers.
+Try this after the notebook. Warm-up: refit with k=2 and k=4. Which picture would you trust? Stretch: plot `explained_variance_ratio_` for 10 components of the digits.
 
-### 1. Principal component analysis
-`python 01_pca_digits.py`
-
-Reduces the dimensionality of the digits dataset to two components using PCA and prints the explained variance ratio.
+Next: [Section 4](../4_Deep_Learning/README.md).

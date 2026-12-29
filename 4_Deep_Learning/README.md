@@ -1,57 +1,21 @@
-# PyTorch Deep Learning Tutorials
+# 4. Deep learning
 
-There are two main ways to run the examples in this directory:
+<img src="assets/hero.gif" alt="A small network lighting up layer by layer" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/4_Deep_Learning/deep_learning_tutorials.ipynb)
 
-Click on the badge below to open the notebook in Google Colab:
+About 90 minutes on the CPU subsets. Do [Section 2](../2_Supervised_ML/README.md) and [Section 3](../3_Unsupervised_ML/README.md) first. Notebook: [deep_learning_tutorials.ipynb](deep_learning_tutorials.ipynb).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/3_Deep_Learning/deep_learning_tutorials.ipynb)
+You will train a small MLP and a tiny CNN on the digits that ship with scikit-learn, see a convolution as a flashlight for edges, and rebuild a digit from 16 numbers. The notebook is plain NumPy, so it trains in the browser and on your laptop. No download.
 
-The notebook mirrors the scripts: datasets are split into training, validation and test sets and the training progress is visualized with loss curves.
+Color photos have three channels, and the transform has to say that before the dataset is built. That PyTorch path stays in the laptop scripts. `03_transfer_learning.py` freezes ResNet-18 and trains the last layer on 200 CIFAR photos at 96 px. `SIPP_FULL=1` is the longer run. `04_object_detection.py` draws blobs by default. `SIPP_DETECT=1` runs Faster R-CNN and plots the original photo, not the normalized tensor. Those scripts are local only.
 
-## Option 2: Python Scripts
+<img src="assets/layer.png" alt="Three inputs, a weighted sum, a ReLU bend, and a score" width="520"/>
 
-You can also execute the scripts individually with `python`. Make sure PyTorch and torchvision are installed:
+<img src="assets/convolution.png" alt="A 3 by 3 window on a grid, beside one edge kernel" width="520"/>
 
-```bash
-pip install torch torchvision
-```
+Feature maps: `assets/feature_maps.png`.
 
-### 0. PyTorch tensor basics
-`python 00_tensor_basics.py`
+Try this after the notebook. Warm-up: shrink the MLP hidden layer from 64 to 8. Stretch: set the autoencoder hallway to 2 numbers and look at the reconstructions.
 
-Demonstrates creating tensors, running operations, basic autograd and a tiny
-gradient-descent example.
-
-### 1. Train a simple MLP
-`python 01_train_mlp.py`
-
-Downloads the MNIST dataset, splits it into training/validation/test sets and trains a multilayer perceptron for a few epochs. A plot of the learning curve is saved and a few sample predictions are visualized. The weights are written to `mlp_mnist.pt`.
-
-### 2. Train a basic CNN
-`python 02_train_cnn.py`
-
-Builds a small convolutional neural network trained on the same MNIST splits. Training/validation curves are plotted and sample predictions are shown. The final weights are written to `cnn_mnist.pt`.
-
-### 3. Finetune a pretrained ResNet
-`python 03_transfer_learning.py`
-
-Uses a ResNet18 pretrained on ImageNet and finetunes it on CIFAR10 using proper train/val/test splits. Loss curves and example predictions are produced and the finetuned weights are written to `resnet18_cifar10.pt`.
-
-### 4. Run object detection
-`python 04_object_detection.py`
-
-Loads a pretrained Faster R-CNN model and performs object detection on your own image (save as `sample.jpg`). Detected boxes with high confidence are displayed using Matplotlib.
-
-### 5. Autoencoder for MNIST
-`python 05_autoencoder.py`
-
-Trains a simple autoencoder on MNIST with validation and test evaluation. Loss curves and sample reconstructions are displayed. The trained weights are saved as `autoencoder_mnist.pt`.
-
-### 6. Inference with a saved CNN
-`python 06_inference_example.py`
-
-Loads the CNN from script 02 and runs inference on a sample from the test set.
-
-These short scripts provide a starting point for experimenting with deep learning in computer vision. Feel free to modify the code or plug in your own datasets to learn more!
+Next: [Section 5](../5_NLP/README.md).

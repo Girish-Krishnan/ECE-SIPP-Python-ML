@@ -1,42 +1,83 @@
 <h1 align="center">UCSD ECE Summer Internship Prep Program</h1>
-<h2 align="center">Python and Machine Learning Workshop</h2>
-<p align="center">Girish Krishnan | <a href="https://www.linkedin.com/in/girk">LinkedIn</a> | <a href="https://github.com/Girish-Krishnan">GitHub</a></p>
+<h2 align="center">Python, machine learning, and a robot that sorts recycling</h2>
+<p align="center">Girish Krishnan · <a href="https://www.linkedin.com/in/girk">LinkedIn</a> · <a href="https://github.com/Girish-Krishnan">GitHub</a></p>
 
 <p align="center">
-    <img src="./assets/main_image.png" alt="" width="500"/>
+  <img src="0_Introduction/assets/hero.gif" alt="Cardboard, metal, and plastic riding a belt into three bins" width="520"/>
 </p>
 
 <p align="center">
-    <img src="https://img.shields.io/badge/python-3.9%2B-blue.svg" alt="Python 3.9+"/>
-    <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/python-3.11%20to%203.12-blue.svg" alt="Python 3.11 to 3.12"/>
+  <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/hardware-CPU%20is%20enough-orange.svg" alt="CPU is enough"/>
 </p>
 
-This repository collects small but complete examples for learning scientific computing and machine learning with Python, for the UCSD ECE Summer Internship Prep Program.
+This repo is meant to be done alone. No instructor is hiding in the notebooks. The pictures come first. The formulas are optional and folded away.
 
-## Directory overview
-- **`0_Introduction/`** – a story to explain how ML and computer vision can be used to solve basic real-world problems.
-- **`1_Foundations/`** – introductory pandas examples for data analysis and visualization.
-- **`2_Supervised_ML/`** – basic supervised machine learning tutorials using scikit-learn.
-- **`3_Unsupervised_ML/`** – clustering and dimensionality reduction examples with scikit-learn.
-- **`4_Deep_Learning/`** – PyTorch based training scripts from simple MLPs to transfer learning.
-- **`5_NLP/`** – natural language processing tutorials using Hugging Face Transformers, covering text classification, tokenization, and more.
-- **`6_OpenCV/`** – webcam and image processing demos using OpenCV.
-- **`7_Time_Series/`** – simple time series analysis examples using pandas and statsmodels.
-- **`8_Reinforcement_Learning/`** – short Stable Baselines3 examples using Gym.
-- **`9_Applications/`** – fun demos using Mediapipe, YOLO, Segment Anything and more.
-- **`Projects/`** – prompts for small projects to practice your skills.
+## How to use this on your own
 
-## Some of my cool projects to check out
+Start with Section 0. Do the sections in folder order, 0 through 10, then Projects. Each notebook says what you will learn, what you should already have done, and where to go next. If you get stuck, open the hint. Then try the self-check before you peek at the answer.
 
-- Implementing a Neural Network from Scratch in C++ and CUDA [Link](https://github.com/Girish-Krishnan/CUDA-CPP-NeuralNet)
-- Implementing Q-Learning to solve a maze from scratch in CUDA [Link](https://github.com/Girish-Krishnan/Multi-Agent-Q-Learning-CUDA)
-- Introductory Reinforcement Learning Assignments [Link](https://github.com/Girish-Krishnan/AI-Algorithms)
-- Implementing a GAN for Video Prediction [Link](https://github.com/Girish-Krishnan/FutureGAN-HMDB-Video-Prediction)
-- Deepfake Detection using CNNs [Link](https://github.com/Girish-Krishnan/Deepfake-Detection)
-- ML for Galaxy Image Classification [Link](https://github.com/Girish-Krishnan/Computer-Vision-Galaxy-Classification)
-- Reinforcement Learning for Mobile Robot Manipulation [Link](https://github.com/Girish-Krishnan/MPC-and-RL-Mobile-Manipulator)
-- Physics-Informed Deep Learning for Geological Waveform Inversion [Link](https://github.com/Girish-Krishnan/ECE-228-Final-Project)
-- GPT + Stable Diffusion for Visual-Textual Storytelling [Link](https://github.com/Girish-Krishnan/Visual-Textual-Story-Generation)
-- Semantic Segmentation for Laser Line Detection [Link](https://github.com/Girish-Krishnan/Semantic-Segmentation-Laser-Line-Detection)
-- Training a conditional GAN and VAE for generating X-Ray images [Link](https://github.com/Girish-Krishnan/X-Ray-Image-GAN-VAE)
-- Training Transformer models for music generation [Link](https://github.com/sdubnov/ML4Music-HW/blob/main/Assignment%2010%20PyTorch.ipynb)
+**In the browser.** Open the course site and press Run in browser. The notebooks run there with no install. The site is [https://girish-krishnan.github.io/ECE-SIPP-Python-ML/](https://girish-krishnan.github.io/ECE-SIPP-Python-ML/).
+
+[![Run in your browser](https://img.shields.io/badge/run-in%20your%20browser-1F6F8B.svg)](https://girish-krishnan.github.io/ECE-SIPP-Python-ML/)
+
+**Colab.** Open the Section 0 notebook from the badge below, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve. The badges point at `main`, so they work once this copy is on `main`. Until then, clone the repo and open the notebook yourself.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)
+
+**Your laptop.** Python 3.11 or 3.12.
+
+```bash
+git clone https://github.com/Girish-Krishnan/ECE-SIPP-Python-ML.git
+cd ECE-SIPP-Python-ML
+pip install -r requirements-lite.txt
+```
+
+`requirements-lite.txt` is enough for Section 0 and Section 9. It pins the versions these notebooks were last run with, including a CPU build of PyTorch. For the other sections:
+
+```bash
+pip install -r requirements.txt
+```
+
+Optional and heavy tools, YOLO, Whisper, a local LLM, and real diffusion, live in `requirements-full.txt`. Uncomment one line at a time. The scripts run without those packages and tell you what they skipped.
+
+## The path
+
+| | Section | What you do | Time | Start |
+| --- | --- | --- | --- | --- |
+| 0 | [The recycling robot](0_Introduction/README.md) | A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
+| 1 | [Foundations](1_Foundations/README.md) | Tables, flowers, tiny digit photos, missing numbers. | 45 min | [notebook](1_Foundations/foundations.ipynb) |
+| 2 | [Supervised](2_Supervised_ML/README.md) | Fit a line. Watch a border move. | 90 min | [notebook](2_Supervised_ML/supervised_ml_tutorials.ipynb) |
+| 3 | [Unsupervised](3_Unsupervised_ML/README.md) | Groups with no answer key. Squash a cloud. | 60 min | [notebook](3_Unsupervised_ML/unsupervised_ml_tutorials.ipynb) |
+| 4 | [Deep learning](4_Deep_Learning/README.md) | Layers, filters, a compressor for digits. | 90 min | [notebook](4_Deep_Learning/deep_learning_tutorials.ipynb) |
+| 5 | [Language](5_NLP/README.md) | Counts of words, a feelings ruler. | 60 min | [notebook](5_NLP/nlp_tutorials.ipynb) |
+| 6 | [Computer vision](6_OpenCV/README.md) | Gray, edges, cartoon. No webcam required. | 45 min | [notebook](6_OpenCV/vision.ipynb) |
+| 7 | [Signals over time](7_Time_Series/README.md) | CO2, seasons, a forecast that did not peek. | 60 min | [notebook](7_Time_Series/time_series_tutorials.ipynb) |
+| 8 | [Learning by trying](8_Reinforcement_Learning/README.md) | A pole, a valley, and a humanoid that will not walk yet. | 45 min | [notebook](8_Reinforcement_Learning/reinforcement_learning_tutorials.ipynb) |
+| 9 | [Robotics](9_Robotics/README.md) | PD control, a heavier pole, a two-link arm. | 75 min | [notebook](9_Robotics/robotics.ipynb) |
+| 10 | [Applications](10_Applications/README.md) | OCR, a waveform, GrabCut, a toy denoiser. | 40 min | [notebook](10_Applications/applications.ipynb) |
+| | [Projects](Projects/README.md) | Starters, including the robot, and a page on LLMs. | a week | [ideas](Projects/dataset_projects.ipynb) |
+
+Warm-up means change one number. Stretch means try a new idea.
+
+## The recycling photos
+
+Section 0 uses a small subset of [TrashNet](https://github.com/garythung/trashnet) (Gary Thung and Mindy Yang, MIT license). 120 photos each of cardboard, metal, and plastic, at 128 px, committed in the repo. A handmade color rule works on the obvious photos and fails on the rest. Logistic regression on those same numbers recovers part of the gap. A CNN, and especially a frozen ResNet, recover more, because they see shape. Details and the citation are in [0_Introduction/README.md](0_Introduction/README.md).
+
+## A year or two from now
+
+These are Girish's own projects, past the scope of this workshop. Fun to browse after you have built the recycling robot, not before.
+
+- [Neural net from scratch in C++ and CUDA](https://github.com/Girish-Krishnan/CUDA-CPP-NeuralNet)
+- [Q-learning on a maze, in CUDA](https://github.com/Girish-Krishnan/Multi-Agent-Q-Learning-CUDA)
+- [Introductory RL assignments](https://github.com/Girish-Krishnan/AI-Algorithms)
+- [GAN for video prediction](https://github.com/Girish-Krishnan/FutureGAN-HMDB-Video-Prediction)
+- [Deepfake detection](https://github.com/Girish-Krishnan/Deepfake-Detection)
+- [Galaxy images](https://github.com/Girish-Krishnan/Computer-Vision-Galaxy-Classification)
+- [Mobile robot manipulation](https://github.com/Girish-Krishnan/MPC-and-RL-Mobile-Manipulator)
+- [Physics-informed waveform inversion](https://github.com/Girish-Krishnan/ECE-228-Final-Project)
+- [Story generation](https://github.com/Girish-Krishnan/Visual-Textual-Story-Generation)
+- [Laser line segmentation](https://github.com/Girish-Krishnan/Semantic-Segmentation-Laser-Line-Detection)
+- [X-ray GAN and VAE](https://github.com/Girish-Krishnan/X-Ray-Image-GAN-VAE)
+- [Music transformers](https://github.com/sdubnov/ML4Music-HW/blob/main/Assignment%2010%20PyTorch.ipynb)

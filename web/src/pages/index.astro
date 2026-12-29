@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { lessons } from "../lessons.js";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="SIPP Python and machine learning">
+  <section class="hero">
+    <div>
+      <h1>A robot that sorts recycling, and the notebooks that teach it to see.</h1>
+      <p class="lede">Work through the sections alone, in order. Each lesson opens in the browser. No install, and no waiting for a Colab runtime to find the pictures.</p>
+      <div class="actions">
+        <a class="btn" href={`${base}lessons/00/`}>Start with the recycling robot</a>
+        <a class="btn secondary" href={`${base}lite/notebooks/index.html?path=0_Introduction/workshop.ipynb`}>Run Section 0 now</a>
+      </div>
+    </div>
+    <img src={`${base}media/0_Introduction/assets/hero.gif`} alt="Cardboard, metal, and plastic riding a belt into three bins" />
+  </section>
+  <section class="grid">
+    {lessons.map((lesson) => (
+      <a class="card" href={`${base}lessons/${lesson.slug}/`}>
+        <img src={`${base}media/${lesson.hero}`} alt="" />
+        <h2>{lesson.num}. {lesson.title}</h2>
+        <p>{lesson.time}. {lesson.blurb}</p>
+      </a>
+    ))}
+  </section>
+</Base>

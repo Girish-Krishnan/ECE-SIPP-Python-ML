@@ -1,43 +1,17 @@
-# Foundations: pandas data analysis
+# 1. Foundations
 
-There are two main ways to run the code in this directory:
+<img src="assets/hero.png" alt="A row of handwritten digits" width="520"/>
 
-## Option 1: Jupyter Notebook
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/1_Foundations/foundations.ipynb)
 
-Click on the badge below to open the notebook in Google Colab:
+About 45 minutes. Do [Section 0](../0_Introduction/README.md) first. Notebook: [foundations.ipynb](foundations.ipynb).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Foundations/foundations.ipynb)
+You will put rows in a table and ask the table a question, look at iris flowers and digit photos before trusting a summary, and treat a missing number as a decision rather than a zero.
 
-The notebook contains step-by-step explanations for beginners. No local installation is required when using Colab.
+The scripts `00_pandas_basics.py` through `03_missing_data.py` do the same steps as the notebook. The notebook also draws the pair plot.
 
-## Option 2: Python Scripts
+<img src="assets/table_to_plot.png" alt="A table becomes a picture, then a question" width="480"/>
 
-Each script corresponds to a section in the notebook. Install the required libraries if needed:
+Try this after the notebook. Warm-up: `students.query("score > 80")`. How many rows? Stretch: load a CSV from a lab and make one labeled scatter.
 
-```bash
-pip install pandas matplotlib seaborn scikit-learn
-```
-
-### 0. pandas basics
-`python 00_pandas_basics.py`
-
-Creating DataFrames and computing basic statistics.
-
-### 1. Exploratory data analysis (Iris dataset)
-`python 01_eda_plotting.py`
-
-Load the Iris dataset and create simple visualizations. The script now also
-generates a pair plot and correlation heatmap for all four features.
-
-### 2. Digits dataset EDA
-`python 02_digits_eda.py`
-
-Inspect the digits dataset, plot the distribution of target classes, and display
-example images from the built-in digits dataset.
-
-### 3. Handling missing data
-`python 03_missing_data.py`
-
-Examples of filling and dropping missing values.
-
-Feel free to modify these examples or use them as a starting point for your own experiments!
+Next: [Section 2](../2_Supervised_ML/README.md).

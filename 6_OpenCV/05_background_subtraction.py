@@ -1,23 +1,21 @@
+"""Background subtraction needs motion. On a still photo we shift a copy and subtract that."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cv2
-
+import numpy as np
+from sippkit.cli import ensure_scene, image_or_camera, script_home
 
 def main():
-    back_sub = cv2.createBackgroundSubtractorMOG2()
-    cap = cv2.VideoCapture(0)
-    if not cap.isOpened():
-        print("Cannot open camera")
-        return
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            print("Can't receive frame. Exiting ...")
-            break
-        fg_mask = back_sub.apply(frame)
-        cv2.imshow('Background Subtraction', fg_mask)
-        if cv2.waitKey(1) & 0xFF == ord('q'):
-            break
-    cap.release()
-    cv2.destroyAllWindows()
+    args = image_or_camera("Background subtraction.")
+    home = script_home(__file__)
+    path = Path(args.image) if args.image else ensure_scene(home / "assets")
+    frame = cv2.imread(str(path))
+    shifted = np.roll(frame, 12, axis=1)
+    diff = cv2.absdiff(frame, shifted)
+    dest = home / "assets" / "out_motion.png"
+    cv2.imwrite(str(dest), diff)
+    print("saved", dest, "(still photo, compared with a copy slid 12 pixels)")
 
 if __name__ == "__main__":
     main()

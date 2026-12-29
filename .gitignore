@@ -70,6 +70,17 @@ instance/
 # Scrapy stuff:
 .scrapy
 
+# Course site build output
+node_modules/
+web/node_modules/
+web/dist/
+web/.astro/
+web/lite-contents/
+web/lite-dist/
+web/public/media/
+.cache/
+.jupyterlite.doit.db
+
 # Sphinx documentation
 docs/_build/
 
@@ -79,6 +90,15 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+
+# Downloaded datasets and training artifacts (MNIST, CIFAR, checkpoints)
+data/
+**/data/
+videos/
+*.pth
+*.pt
+*.gguf
+*.task
 
 # IPython
 profile_default/
