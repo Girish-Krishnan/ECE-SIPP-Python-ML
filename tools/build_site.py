@@ -116,11 +116,13 @@ def build_lite() -> None:
         [str(user_jupyter), env.get("JUPYTER_PATH", "")]
     ).rstrip(os.pathsep)
     env["JUPYTERLITE_PYODIDE_URL"] = str(pyodide_archive())
+    # JupyterLite already reads sys.prefix. Passing that same folder again
+    # makes the build abort on a duplicated extension task.
+    default_extensions = (Path(sys.prefix) / "share/jupyter/labextensions").resolve()
     extension_paths = []
-    for base in (Path(sys.prefix), Path.home() / ".local"):
-        candidate = base / "share/jupyter/labextensions"
-        if candidate.exists():
-            extension_paths.append(str(candidate))
+    user_extensions = (Path.home() / ".local/share/jupyter/labextensions").resolve()
+    if user_extensions.exists() and user_extensions != default_extensions:
+        extension_paths.append(str(user_extensions))
     command = [
         jupyter, "lite", "build",
         "--contents", str(CONTENTS),
