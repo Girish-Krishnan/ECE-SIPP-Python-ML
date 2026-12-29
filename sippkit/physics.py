@@ -11,6 +11,10 @@ import math
 
 import numpy as np
 
+from sippkit.browser import prepare as _prepare_browser
+
+_prepare_browser()
+
 try:
     import gymnasium as gym
 except ImportError:  # pragma: no cover - robotics notebook explains the install

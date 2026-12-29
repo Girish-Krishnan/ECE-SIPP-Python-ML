@@ -18,6 +18,10 @@ This repo is meant to be done alone. No instructor is hiding in the notebooks. T
 
 Start with Section 0. Do the sections in folder order, 0 through 10, then Projects. Each notebook says what you will learn, what you should already have done, and where to go next. If you get stuck, open the hint. Then try the self-check before you peek at the answer.
 
+**In the browser.** Open the course site and press Run in browser. The notebooks run there with no install. The site is [https://girish-krishnan.github.io/ECE-SIPP-Python-ML/](https://girish-krishnan.github.io/ECE-SIPP-Python-ML/).
+
+[![Run in your browser](https://img.shields.io/badge/run-in%20your%20browser-1F6F8B.svg)](https://girish-krishnan.github.io/ECE-SIPP-Python-ML/)
+
 **Colab.** Open the Section 0 notebook from the badge below, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve. The badges point at `main`, so they work once this copy is on `main`. Until then, clone the repo and open the notebook yourself.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)

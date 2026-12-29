@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="brand" href={base}>SIPP Python and ML</a>
+        <a href={`${base}lite/lab/index.html`}>Open the notebook lab</a>
+      </header>
+      <slot />
+      <footer>Runs in the browser. A laptop still works the old way, with a clone and Jupyter.</footer>
+    </div>
+  </body>
+</html>

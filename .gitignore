@@ -70,6 +70,17 @@ instance/
 # Scrapy stuff:
 .scrapy
 
+# Course site build output
+node_modules/
+web/node_modules/
+web/dist/
+web/.astro/
+web/lite-contents/
+web/lite-dist/
+web/public/media/
+.cache/
+.jupyterlite.doit.db
+
 # Sphinx documentation
 docs/_build/
 

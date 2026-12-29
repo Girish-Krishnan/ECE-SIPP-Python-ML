@@ -6,3 +6,7 @@ simulators that draw the animations.
 """
 
 __version__ = "2026.11"
+
+from sippkit.browser import prepare as _prepare_browser
+
+_prepare_browser()

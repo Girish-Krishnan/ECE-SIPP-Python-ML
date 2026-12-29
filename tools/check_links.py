@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from http.client import RemoteDisconnected
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -33,9 +34,12 @@ def check_external(url: str) -> str | None:
                 return f"{response.status} {url}"
     except HTTPError as exc:
         if exc.code == 404:
+            if "github.io/ECE-SIPP-Python-ML" in url:
+                print(f"warn: Pages is not published yet: {url}")
+                return None
             return f"404 {url}"
         return None
-    except (URLError, TimeoutError):
+    except (URLError, TimeoutError, RemoteDisconnected, ConnectionError):
         print(f"warn: could not reach {url}")
     return None
 
@@ -46,7 +50,7 @@ def main() -> int:
     for path in ROOT.rglob("*"):
         if path.suffix.lower() not in {".md", ".ipynb"}:
             continue
-        if any(part in {".git", "data", ".ipynb_checkpoints"} for part in path.parts):
+        if any(part in {".git", "data", ".ipynb_checkpoints", "web", "node_modules", ".cache"} for part in path.parts):
             continue
         text = path.read_text(errors="ignore")
         for match in BADGE.findall(text):

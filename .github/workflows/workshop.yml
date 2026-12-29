@@ -33,6 +33,19 @@ jobs:
       - name: Colab badges and relative links
         run: python3 tools/check_links.py
 
+  browser-notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Execute notebooks in Pyodide
+        run: |
+          npm install pyodide@314.0.8
+          node tools/run_pyodide_notebooks.mjs
+
   figures:
     runs-on: ubuntu-latest
     timeout-minutes: 15
