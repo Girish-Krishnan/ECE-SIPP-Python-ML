@@ -7,37 +7,40 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.11%20%E2%80%93%203.12-blue.svg" alt="Python 3.11–3.12"/>
+  <img src="https://img.shields.io/badge/python-3.11%20to%203.12-blue.svg" alt="Python 3.11 to 3.12"/>
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"/>
   <img src="https://img.shields.io/badge/hardware-CPU%20is%20enough-orange.svg" alt="CPU is enough"/>
 </p>
 
-This is a workshop for incoming ECE freshmen and transfer students. Many of you have not taken linear algebra or a probability course yet. The pictures come first. The formulas are optional and folded out of the way.
+This repo is meant to be done alone. No instructor is hiding in the notebooks. The pictures come first. The formulas are optional and folded away.
 
-**Start with Section 0.** It takes about an hour if you work straight through. Everything after that is yours to explore.
+## How to use this on your own
 
-## Learning path
+Start with Section 0. Do the sections in folder order, 0 through 10, then Projects. Each notebook says what you will learn, what you should already have done, and where to go next. If you get stuck, open the hint. Then try the self-check before you peek at the answer.
 
-```mermaid
-flowchart TD
-  start["0 · Start here<br/>recycling-sorting robot"] --> found["1 · Foundations<br/>tables and plots"]
-  found --> sup["2 · Supervised<br/>lines and boundaries"]
-  sup --> unsup["3 · Unsupervised<br/>groups and squashing"]
-  sup --> deep["4 · Deep learning<br/>layers and filters"]
-  deep --> vision["6 · Computer vision<br/>filters you can see"]
-  deep --> lang["5 · Language<br/>words as numbers"]
-  unsup --> deep
-  found --> time["7 · Signals over time"]
-  sup --> rl["8 · Learning by trying"]
-  rl --> arm["9 · Robotics<br/>the arm after the sort"]
-  vision --> apps["10 · Applications<br/>this afternoon vs needs a GPU"]
-  arm --> projects["Projects"]
-  apps --> projects
+**Colab.** Open the Section 0 notebook from the badge below, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve. The badges point at `main`, so they work once this copy is on `main`. Until then, clone the repo and open the notebook yourself.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)
+
+**Your laptop.** Python 3.11 or 3.12.
+
+```bash
+git clone https://github.com/Girish-Krishnan/ECE-SIPP-Python-ML.git
+cd ECE-SIPP-Python-ML
+pip install -r requirements-lite.txt
 ```
 
-## Sections
+`requirements-lite.txt` is enough for Section 0 and Section 9. It pins the versions these notebooks were last run with, including a CPU build of PyTorch. For the other sections:
 
-| | Section | What it feels like | Time | Start |
+```bash
+pip install -r requirements.txt
+```
+
+Optional and heavy tools, YOLO, Whisper, a local LLM, and real diffusion, live in `requirements-full.txt`. Uncomment one line at a time. The scripts run without those packages and tell you what they skipped.
+
+## The path
+
+| | Section | What you do | Time | Start |
 | --- | --- | --- | --- | --- |
 | 0 | [The recycling robot](0_Introduction/README.md) | A rule you write, then one the computer writes. | 60 min | [notebook](0_Introduction/workshop.ipynb) |
 | 1 | [Foundations](1_Foundations/README.md) | Tables, flowers, tiny digit photos, missing numbers. | 45 min | [notebook](1_Foundations/foundations.ipynb) |
@@ -46,37 +49,13 @@ flowchart TD
 | 4 | [Deep learning](4_Deep_Learning/README.md) | Layers, filters, a compressor for digits. | 90 min | [notebook](4_Deep_Learning/deep_learning_tutorials.ipynb) |
 | 5 | [Language](5_NLP/README.md) | Counts of words, a feelings ruler. | 60 min | [notebook](5_NLP/nlp_tutorials.ipynb) |
 | 6 | [Computer vision](6_OpenCV/README.md) | Gray, edges, cartoon. No webcam required. | 45 min | [notebook](6_OpenCV/vision.ipynb) |
-| 7 | [Signals over time](7_Time_Series/README.md) | CO₂, seasons, a forecast that did not peek. | 60 min | [notebook](7_Time_Series/time_series_tutorials.ipynb) |
-| 8 | [Learning by trying](8_Reinforcement_Learning/README.md) | A pole, a valley, an honest humanoid note. | 45 min | [notebook](8_Reinforcement_Learning/reinforcement_learning_tutorials.ipynb) |
+| 7 | [Signals over time](7_Time_Series/README.md) | CO2, seasons, a forecast that did not peek. | 60 min | [notebook](7_Time_Series/time_series_tutorials.ipynb) |
+| 8 | [Learning by trying](8_Reinforcement_Learning/README.md) | A pole, a valley, and a humanoid that will not walk yet. | 45 min | [notebook](8_Reinforcement_Learning/reinforcement_learning_tutorials.ipynb) |
 | 9 | [Robotics](9_Robotics/README.md) | PD control, a heavier pole, a two-link arm. | 75 min | [notebook](9_Robotics/robotics.ipynb) |
 | 10 | [Applications](10_Applications/README.md) | OCR, a waveform, GrabCut, a toy denoiser. | 40 min | [notebook](10_Applications/applications.ipynb) |
 | | [Projects](Projects/README.md) | Starters, including the robot, and a page on LLMs. | a week | [ideas](Projects/dataset_projects.ipynb) |
 
-## Setup
-
-**Colab is the easiest way to run Section 0.** Open this notebook, run the first cell, and stay on a CPU runtime. The first cell clones the repo so the pictures resolve.
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Girish-Krishnan/ECE-SIPP-Python-ML/blob/main/0_Introduction/workshop.ipynb)
-
-**Your laptop, lite.** Section 0 and the robotics section. Python 3.11 or 3.12.
-
-```bash
-git clone https://github.com/Girish-Krishnan/ECE-SIPP-Python-ML.git
-cd ECE-SIPP-Python-ML
-pip install -r requirements-lite.txt
-```
-
-That file pins the versions these notebooks were last run with, including a CPU build of PyTorch.
-
-**Your laptop, the rest of the sections:**
-
-```bash
-pip install -r requirements.txt
-```
-
-Exercises tagged `warm-up` change one number. Exercises tagged `stretch` ask for a new idea. Those two words are the difficulty labels on the try-this lists.
-
-**Optional and heavy** (YOLO, Whisper, a local LLM, real diffusion): read `requirements-full.txt` and uncomment one line at a time. The scripts run without those packages and tell you what they skipped.
+Warm-up means change one number. Stretch means try a new idea.
 
 ## The recycling photos
 

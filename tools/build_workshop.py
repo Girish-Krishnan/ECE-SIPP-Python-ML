@@ -98,7 +98,7 @@ fig.tight_layout()
 plt.show()
 '''),
 ("md", r'''
-## Step 1 — Look before you code
+## Step 1, Look before you code
 
 Look at the nine photos in the next cell before you write any code. What would make sorting easy, and what would make it hard? A crushed can, a clear bottle, a printed box, the white board showing through? Write one sentence. No library yet.
 '''),
@@ -112,12 +112,12 @@ for ax, path in zip(axes.ravel(), picked):
     ax.imshow(PILImage.open(path))
     ax.set_title(labels[path.name], color=CLASS_COLORS[labels[path.name]])
     ax.axis("off")
-fig.suptitle("Level 1 — the obvious photos")
+fig.suptitle("Level 1, the obvious photos")
 fig.tight_layout()
 plt.show()
 '''),
 ("md", r'''
-## Step 2 — A picture is a grid of numbers
+## Step 2, A picture is a grid of numbers
 
 Every pixel has three numbers: red, green, and blue, each from 0 to 255. That is the whole camera. There is no "cardboard" in the file until you decide how to measure one. The next cell splits one photo into those three numbers.
 '''),
@@ -137,7 +137,7 @@ fig.tight_layout()
 plt.show()
 '''),
 ("md", r'''
-## Step 3 — Invent a rule
+## Step 3, Invent a rule
 
 Write a rule in plain English that a robot could follow. No library yet. You can look back at the photos.
 
@@ -178,7 +178,7 @@ print("The bright mask is the ruler: it throws away the white board.")
 print("Rule says:", classify(sample), "  label is:", labels[paths[0].name])
 '''),
 ("md", r'''
-## Step 4 — Does the rule work?
+## Step 4, Does the rule work?
 
 A **confusion matrix** is a tally. Rows are the truth. Columns are the robot's guess. The diagonal is "got it right." Off the diagonal is a mix-up.
 
@@ -200,11 +200,11 @@ paths, labels, truth, pred = score_rule(1)
 print(f"Level 1 accuracy: {accuracy_score(truth, pred):.1%}")
 fig, ax = plt.subplots(figsize=(4.4, 4))
 ConfusionMatrixDisplay.from_predictions(truth, pred, labels=list(CLASSES), ax=ax, cmap="Blues")
-ax.set_title("Level 1 — handmade rule")
+ax.set_title("Level 1, handmade rule")
 plt.show()
 '''),
 ("md", r'''
-## Step 5 — Every photo, not just the obvious ones
+## Step 5, Every photo, not just the obvious ones
 
 Same rule. Level 2 is all 360 photos, including the crushed cans and the clear bottles. Level 1 is the subset that looked easy.
 
@@ -222,13 +222,13 @@ ax.bar(["handmade rule\non all photos"], [level2_all * 100], color="#1F6F8B")
 ax.axhline(100 / 3, color="#1C2430", ls="--", lw=1.5, label="guessing, 33%")
 ax.set_ylim(0, 105)
 ax.set_ylabel("accuracy (%)")
-ax.set_title("Level 2 — every photo, not a picked subset")
+ax.set_title("Level 2, every photo, not a picked subset")
 ax.legend()
 fig.tight_layout()
 plt.show()
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.8))
 ConfusionMatrixDisplay.from_predictions(truth2, pred2, labels=list(CLASSES), ax=axes[0], cmap="Oranges")
-axes[0].set_title("Level 2 — same handmade rule")
+axes[0].set_title("Level 2, same handmade rule")
 wrong = [p for p, t, g in zip(paths2, truth2, pred2) if t != g]
 right = [p for p, t, g in zip(paths2, truth2, pred2) if t == g]
 thumbs = [np.asarray(PILImage.open(p).resize((96, 96))) for p in (wrong[:3] + right[:1])]
@@ -239,7 +239,7 @@ fig.tight_layout()
 plt.show()
 '''),
 ("md", r'''
-## Step 6 — The same three numbers, drawn
+## Step 6, The same three numbers, drawn
 
 Random guessing gets 1 in 3, about 33%. Our rule beats that, but not by much. The bar above is the rule on all 360 photos. The number on the photos it never saw is in the logistic-regression cell, and it is close to this one.
 
@@ -307,7 +307,7 @@ except Exception as exc:
     print(type(exc).__name__, exc)
 '''),
 ("md", r'''
-## Step 7 — Practice exam, then the real exam
+## Step 7, Practice exam, then the real exam
 
 We show the algorithm some photos (**training**) and hide the rest (**testing**). Training is studying last year's exam. Testing is sitting a new one. If you study the new exam ahead of time, the score is a lie. Do not tune the rule on the test photos.
 '''),
@@ -379,7 +379,7 @@ plt.close(fig)
 The animation plays for about five seconds, then rests.
 '''),
 ("md", r'''
-## Step 8 — Let the computer write the rule
+## Step 8, Let the computer write the rule
 
 **Logistic regression** looks at the three numbers and learns a score for each bin. The biggest score wins.
 
@@ -419,7 +419,7 @@ fig.tight_layout()
 plt.show()
 fig, ax = plt.subplots(figsize=(4.4, 4))
 ConfusionMatrixDisplay.from_predictions(y_test, test_pred, labels=list(CLASSES), ax=ax, cmap="Greens")
-ax.set_title("Level 2 — logistic regression")
+ax.set_title("Level 2, logistic regression")
 plt.show()
 fig = softmax_figure()
 display(fig)
@@ -432,7 +432,7 @@ Write one sentence: why did the learned rule recover as much as it did, and what
 
 ---
 
-# Trailer — saved results
+# Trailer, saved results
 
 Leave `REGENERATE` set to False. The pictures below are from a saved run.
 
@@ -588,7 +588,7 @@ if REGENERATE:
 ("md", r'''
 ## What those saved numbers mean
 
-A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same three numbers**, it is about the same as logistic regression (64.8% versus 62.0%). Three numbers, not a new kind of eye. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. The CNN's gain comes from seeing pixels. ResNet-18 already learned flashlights from everyday photos; the saved run only taught the last layer these three bins. The pretrained network already knew edges. This run only taught it cardboard.
+A neural net is stacked weighted sums, with a bend (ReLU) after each one so it can curve. On the **same three numbers**, it is about the same as logistic regression (64.8% versus 62.0%). Three numbers, not a new kind of eye. The flashlight picture is a kernel: a 3×3 pattern slid across the photo. The CNN's gain comes from seeing pixels. ResNet-18 already learned flashlights from everyday photos. The saved run only taught the last layer these three bins. The pretrained network already knew edges. This run only taught it cardboard.
 '''),
 ("md", r'''
 ## Where to go next
@@ -603,10 +603,10 @@ The next job looks like this: many items, not one, and then a pusher. Real belt 
 
 **Try this**
 
-- `warm-up` — Move `REDNESS_MIN` until Level 1 breaks. Which bin do you start calling the wrong name?
-- `warm-up` — In `extract_features` (see `sippkit/recycle.py`), average every pixel, including the white board. What happens to Level 2 logistic accuracy?
-- `stretch` — After you have finished the notebook, set `REGENERATE = True` once and see whether a flip of each photo moves the CNN number.
-- `stretch` — Open [Teachable Machine](https://teachablemachine.withgoogle.com/) and train on three objects from your desk.
+- `warm-up`, Move `REDNESS_MIN` until Level 1 breaks. Which bin do you start calling the wrong name?
+- `warm-up`, In `extract_features` (see `sippkit/recycle.py`), average every pixel, including the white board. What happens to Level 2 logistic accuracy?
+- `stretch`, After you have finished the notebook, set `REGENERATE = True` once and see whether a flip of each photo moves the CNN number.
+- `stretch`, Open [Teachable Machine](https://teachablemachine.withgoogle.com/) and train on three objects from your desk.
 
 </td></tr>
 </table>

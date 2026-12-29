@@ -14,7 +14,7 @@ from tools.nbutil import write_notebook
 def applications():
     return [
         ("md", """
-# Applications — things you can run this afternoon
+# Applications, things you can run this afternoon
 
 **You will be able to**
 
@@ -137,9 +137,9 @@ The pose scripts draw the stick figure a pose model returns, so you can see the 
 
 ## Try this
 
-- `warm-up` — Change the GrabCut rectangle so it misses the items. What does the mask do?
-- `stretch` — `python 02_yolov8_webcam.py` on the still image (no `--camera`). The first run downloads a small YOLO weight.
-- `stretch, GPU` — `python 04_text_to_image_diffusion.py --full` only if you have a GPU and the disk space. Read the warning in the script first.
+- `warm-up`, Change the GrabCut rectangle so it misses the items. What does the mask do?
+- `stretch`, `python 02_yolov8_webcam.py` on the still image (no `--camera`). The first run downloads a small YOLO weight.
+- `stretch, GPU`, `python 04_text_to_image_diffusion.py --full` only if you have a GPU and the disk space. Read the warning in the script first.
 """),
         ("code", """
 # The 33 landmarks of a standing person, drawn by hand so the picture exists offline.
@@ -199,7 +199,7 @@ if "penguins" in frames:
     for species, part in frames["penguins"].dropna(subset=["bill_length_mm", "bill_depth_mm"]).groupby("species"):
         ax.scatter(part["bill_length_mm"], part["bill_depth_mm"], s=18, label=species)
     ax.set_xlabel("bill length (mm)"); ax.set_ylabel("bill depth (mm)")
-    ax.set_title("Palmer penguins — a scatter before a model")
+    ax.set_title("Palmer penguins, a scatter before a model")
     ax.legend(); fig.tight_layout(); plt.show()
 """),
         ("md", """
@@ -233,8 +233,8 @@ if "penguins" in frames:
 
 ## Try this
 
-- `warm-up` — For penguins, drop rows with missing measurements and print how many you lost.
-- `stretch` — Pick one idea above and write a half-page plan: what is the input, what is the output, what picture would convince you it works, what would a distribution shift look like.
+- `warm-up`, For penguins, drop rows with missing measurements and print how many you lost.
+- `stretch`, Pick one idea above and write a half-page plan: what is the input, what is the output, what picture would convince you it works, what would a distribution shift look like.
 """),
     ]
 

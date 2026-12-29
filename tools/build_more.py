@@ -14,7 +14,7 @@ from tools.nbutil import write_notebook
 def nlp():
     return [
         ("md", """
-# Language — turning words into numbers a model can add
+# Language, turning words into numbers a model can add
 
 **You will be able to**
 
@@ -103,9 +103,9 @@ spaCy tags "Apple" as an organization and "California" as a place. The small Eng
 
 ## Try this
 
-- `warm-up` — Add your own sentence to `docs` and to the feelings cell. Did the guess match what you meant?
-- `stretch` — `python -m spacy download en_core_web_sm`, then rerun the name-tagger.
-- `stretch` — Order matters and bags of words ignore it. Find two sentences with the same words in a different order that should mean different things.
+- `warm-up`, Add your own sentence to `docs` and to the feelings cell. Did the guess match what you meant?
+- `stretch`, `python -m spacy download en_core_web_sm`, then rerun the name-tagger.
+- `stretch`, Order matters and bags of words ignore it. Find two sentences with the same words in a different order that should mean different things.
 """),
         ("code", """
 sentence = "Apple was founded by Steve Jobs in California."
@@ -130,7 +130,7 @@ except Exception as exc:
 def vision():
     return [
         ("md", """
-# Computer vision — filters you can see
+# Computer vision, filters you can see
 
 **You will be able to**
 
@@ -192,9 +192,9 @@ fig.tight_layout(); plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Change the Canny thresholds (`60, 140`) and watch which edges survive.
-- `warm-up` — Run `python 01_gray_filter.py` and then `python 01_gray_filter.py --camera` on a laptop with a webcam.
-- `stretch` — `python 03_face_detection.py` on the included photo. If Haar finds nothing, say so in a sentence: templates only fire on the kind of face they were built for.
+- `warm-up`, Change the Canny thresholds (`60, 140`) and watch which edges survive.
+- `warm-up`, Run `python 01_gray_filter.py` and then `python 01_gray_filter.py --camera` on a laptop with a webcam.
+- `stretch`, `python 03_face_detection.py` on the included photo. If Haar finds nothing, say so in a sentence: templates only fire on the kind of face they were built for.
 """),
     ]
 
@@ -202,7 +202,7 @@ fig.tight_layout(); plt.show()
 def timeseries():
     return [
         ("md", """
-# Signals over time — the future as a careful extension of the past
+# Signals over time, the future as a careful extension of the past
 
 **You will be able to**
 
@@ -238,7 +238,7 @@ smooth = co2.rolling(12).mean()
 fig, ax = plt.subplots(figsize=(7.2, 3.4))
 ax.plot(co2.index, co2.values, color="#C9C1B6", lw=1, label="monthly")
 ax.plot(smooth.index, smooth.values, color="#1F6F8B", lw=2.2, label="12-month average")
-ax.set_title("Mauna Loa CO₂ — the wiggle is the year, the climb is the trend")
+ax.set_title("Mauna Loa CO₂, the wiggle is the year, the climb is the trend")
 ax.set_ylabel("ppm")
 ax.legend()
 fig.tight_layout(); plt.show()
@@ -280,14 +280,14 @@ from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 fig, axes = plt.subplots(2, 1, figsize=(7, 4.6))
 plot_acf(co2, lags=36, ax=axes[0])
 plot_pacf(co2, lags=36, ax=axes[1], method="ywm")
-axes[0].set_title("Autocorrelation — the spike at 12 months is the season")
+axes[0].set_title("Autocorrelation, the spike at 12 months is the season")
 fig.tight_layout(); plt.show()
 """),
         ("md", """
 ## Try this
 
-- `warm-up` — Change the rolling window from 12 to 3 and to 36. Which one still shows the seasons?
-- `stretch` — Fit the same Holt-Winters model with `seasonal=None`. How much worse is the holdout error?
+- `warm-up`, Change the rolling window from 12 to 3 and to 36. Which one still shows the seasons?
+- `stretch`, Fit the same Holt-Winters model with `seasonal=None`. How much worse is the holdout error?
 """),
     ]
 
@@ -348,7 +348,7 @@ plt.close(fig)
 print("Gains it kept [cart, cart speed, tilt, tilt speed]:", np.round(gains, 2))
 """),
         ("md", """
-## Mountain car — a controller you can invent, and one that needs practice
+## Mountain car, a controller you can invent, and one that needs practice
 
 The car is in a valley and the engine is too weak to drive straight up. You have to go backwards first and build speed. A short DQN run often never finds that trick. A cell that finishes without an error can still leave the car short of the flag.
 
@@ -381,9 +381,9 @@ ax.legend(); fig.tight_layout(); plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Change the hand-tuned tilt gain from 15 to 0. Does the pole still stand?
-- `stretch` — In `01_train_mountaincar.py`, compare the pump controller's episode length with a short DQN run.
-- `stretch, and honest` — `SIPP_FULL=1 python 02_humanoid_ppo.py` needs MuJoCo and will not look like walking after a short run. Read the script's note before you spend the afternoon.
+- `warm-up`, Change the hand-tuned tilt gain from 15 to 0. Does the pole still stand?
+- `stretch`, In `01_train_mountaincar.py`, compare the pump controller's episode length with a short DQN run.
+- `stretch, and honest`, `SIPP_FULL=1 python 02_humanoid_ppo.py` needs MuJoCo and will not look like walking after a short run. Read the script's note before you spend the afternoon.
 """),
     ]
 
@@ -391,7 +391,7 @@ ax.legend(); fig.tight_layout(); plt.show()
 def robotics():
     return [
         ("md", """
-# Robotics — the arm after the sort
+# Robotics, the arm after the sort
 
 Section 0 built the eyes. This section moves something.
 
@@ -546,7 +546,7 @@ else:
         ("md", """
 ## A pendulum that can hold, but cannot get up
 
-Near the top, a PD torque (spring plus damper) holds the pendulum. From the bottom, the same law just presses it into the floor. Swing-up — pumping energy until you can catch it at the top — is a classic project. The torque limit is small, which is why it is a project and not a one-liner.
+Near the top, a PD torque (spring plus damper) holds the pendulum. From the bottom, the same law just presses it into the floor. Swing-up, pumping energy until you can catch it at the top, is a classic project. The torque limit is small, which is why it is a project and not a one-liner.
 """),
         ("code", """
 def draw_pendulum(states, title):
@@ -606,9 +606,9 @@ fig.tight_layout(); plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Drag the pole-mass slider from 4.4 kg to 4.6 kg. What changed, and what did not?
-- `stretch` — Move `target` outside the demonstrations, for example `[-0.5, 1.4]`. Does the copycat still get close? That is distribution shift again.
-- `stretch` — Write a swing-up for the pendulum: pump while it is low, and hand over to the PD holder when the angle is small and the speed is not huge. The torque limit is ±2.
+- `warm-up`, Drag the pole-mass slider from 4.4 kg to 4.6 kg. What changed, and what did not?
+- `stretch`, Move `target` outside the demonstrations, for example `[-0.5, 1.4]`. Does the copycat still get close? That is distribution shift again.
+- `stretch`, Write a swing-up for the pendulum: pump while it is low, and hand over to the PD holder when the angle is small and the speed is not huge. The torque limit is ±2.
 
 The eyes from Section 0 pick the bin. This arm moves the item. `Projects/` has that combined starter written out as a project, not a solved lab.
 """),

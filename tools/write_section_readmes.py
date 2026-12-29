@@ -19,10 +19,10 @@ PAGES = {
         "Look at iris flowers and digit photos before trusting a summary.",
         "Treat a missing number as a decision, not as a zero.",
     ],
-    body="The scripts `00`–`03` do the same steps as the notebook. The notebook also draws the pair plot.",
+    body="The scripts `00` to `03` do the same steps as the notebook. The notebook also draws the pair plot.",
     tries=[
-        "`warm-up` — `students.query(\"score > 80\")`. How many rows?",
-        "`stretch` — Load a CSV from a lab class and make one labeled scatter.",
+        "`warm-up`,  `students.query(\"score > 80\")`. How many rows?",
+        "`stretch`,  Load a CSV from a lab class and make one labeled scatter.",
     ],
 ),
 "2_Supervised_ML/README.md": dict(
@@ -39,8 +39,8 @@ PAGES = {
     ],
     body="Scripts: `00_linear_regression.py`, `02_knn_digits.py`, `03_perceptron.py`, `04_logistic_regression.py`. The boundary picture lives in the notebook.",
     tries=[
-        "`warm-up` — Set k to 1 and to 50 on the moons. Which border memorized the noise?",
-        "`stretch` — Add the third iris species. A single straight cut is no longer the whole story.",
+        "`warm-up`,  Set k to 1 and to 50 on the moons. Which border memorized the noise?",
+        "`stretch`,  Add the third iris species. A single straight cut is no longer the whole story.",
     ],
 ),
 "3_Unsupervised_ML/README.md": dict(
@@ -57,8 +57,8 @@ PAGES = {
     ],
     body="One sentence for PCA: it finds the directions the cloud is longest in, and keeps those. The eigen-decomposition is in a folded cell.",
     tries=[
-        "`warm-up` — Refit with k=2 and k=4. Which picture would you show a teammate?",
-        "`stretch` — Plot `explained_variance_ratio_` for 10 components of the digits.",
+        "`warm-up`,  Refit with k=2 and k=4. Which picture would you show a teammate?",
+        "`stretch`,  Plot `explained_variance_ratio_` for 10 components of the digits.",
     ],
 ),
 "4_Deep_Learning/README.md": dict(
@@ -80,8 +80,8 @@ PAGES = {
 Feature maps: `assets/feature_maps.png`.
 """,
     tries=[
-        "`warm-up` — Shrink the MLP hidden layer from 64 to 8.",
-        "`stretch` — Set the autoencoder hallway to 2 numbers and look at the reconstructions.",
+        "`warm-up`,  Shrink the MLP hidden layer from 64 to 8.",
+        "`stretch`,  Set the autoencoder hallway to 2 numbers and look at the reconstructions.",
     ],
 ),
 "5_NLP/README.md": dict(
@@ -98,8 +98,8 @@ Feature maps: `assets/feature_maps.png`.
     ],
     body="`03_sentiment_transformers.py` pins `distilbert-base-uncased-finetuned-sst-2-english` and skips cleanly if transformers is not installed. spaCy's `en_core_web_md` is not downloaded by default. `05_word_embeddings.py` uses a three-number toy until you install it.",
     tries=[
-        "`warm-up` — Add a sentence of your own to the bag-of-words cell.",
-        "`stretch` — `python -m spacy download en_core_web_sm` and rerun the name tagger.",
+        "`warm-up`,  Add a sentence of your own to the bag-of-words cell.",
+        "`stretch`,  `python -m spacy download en_core_web_sm` and rerun the name tagger.",
     ],
 ),
 "6_OpenCV/README.md": dict(
@@ -119,8 +119,8 @@ Feature maps: `assets/feature_maps.png`.
 `03_face_detection.py` can report zero faces. That is a result. Haar was built for a certain kind of portrait, not for a photo of a bottle.
 """,
     tries=[
-        "`warm-up` — Change the Canny thresholds and see which edges survive.",
-        "`stretch` — Point `03_face_detection.py --image` at a portrait you are allowed to use.",
+        "`warm-up`,  Change the Canny thresholds and see which edges survive.",
+        "`stretch`,  Point `03_face_detection.py --image` at a portrait you are allowed to use.",
     ],
 ),
 "7_Time_Series/README.md": dict(
@@ -137,8 +137,8 @@ Feature maps: `assets/feature_maps.png`.
     ],
     body="The series ships inside statsmodels (`datasets.co2`). No download. A spike in the autocorrelation at 12 months is the season.",
     tries=[
-        "`warm-up` — Rolling window 3 versus 36. Which one still shows the year?",
-        "`stretch` — Holt-Winters with `seasonal=None`. How much does the holdout error grow?",
+        "`warm-up`,  Rolling window 3 versus 36. Which one still shows the year?",
+        "`stretch`,  Holt-Winters with `seasonal=None`. How much does the holdout error grow?",
     ],
 ),
 "8_Reinforcement_Learning/README.md": dict(
@@ -160,12 +160,12 @@ Feature maps: `assets/feature_maps.png`.
 `02_humanoid_ppo.py` exits immediately. Humanoid-v5 (v4 still exists) plus 10,000 steps does not walk. `SIPP_FULL=1` opts into that run anyway.
 """,
     tries=[
-        "`warm-up` — Set the tilt gain to 0. Count the steps until the pole falls.",
-        "`stretch` — Compare the pump controller with `SIPP_DQN=1`.",
+        "`warm-up`,  Set the tilt gain to 0. Count the steps until the pole falls.",
+        "`stretch`,  Compare the pump controller with `SIPP_DQN=1`.",
     ],
 ),
 "9_Robotics/README.md": dict(
-    title="9 · Robotics — the arm after the sort",
+    title="9 · Robotics,  the arm after the sort",
     hero="assets/hero.gif",
     alt="A two-link arm reaching toward a bin",
     notebook="robotics.ipynb",
@@ -183,8 +183,8 @@ This is the Level 2 lesson again. The same gains hold through 4.5 kg and fall at
 Also in `assets/`: `cartpole.gif`, `mass.gif`, `learning_curve.png`.
 """,
     tries=[
-        "`warm-up` — Drag the pole-mass slider from 4.4 kg to 4.6 kg.",
-        "`stretch` — Ask the copycat arm for a target outside the demonstrations.",
+        "`warm-up`,  Drag the pole-mass slider from 4.4 kg to 4.6 kg.",
+        "`stretch`,  Ask the copycat arm for a target outside the demonstrations.",
     ],
 ),
 "10_Applications/README.md": dict(
@@ -213,8 +213,8 @@ Also in `assets/`: `cartpole.gif`, `mass.gif`, `learning_curve.png`.
 The denoising animation at the top of this page is `assets/hero.gif`.
 """,
     tries=[
-        "`warm-up` — Move the GrabCut box off the items.",
-        "`stretch` — Install ultralytics and rerun the detector on `assets/sample.png`.",
+        "`warm-up`,  Move the GrabCut box off the items.",
+        "`stretch`,  Install ultralytics and rerun the detector on `assets/sample.png`.",
     ],
 ),
 "Projects/README.md": dict(
@@ -238,8 +238,8 @@ Robotics-shaped starters, written out in the notebook:
 - Pendulum swing-up: pump at the bottom, PD at the top, plot the energy.
 """,
     tries=[
-        "`warm-up` — Count the penguin rows you drop because of missing measurements.",
-        "`stretch` — Write a half-page plan: input, output, the picture that would convince you, and the distribution shift that would break it.",
+        "`warm-up`,  Count the penguin rows you drop because of missing measurements.",
+        "`stretch`,  Write a half-page plan: input, output, the picture that would convince you, and the distribution shift that would break it.",
     ],
 ),
 }

@@ -1,7 +1,7 @@
 """Detect objects in a still photo.
 
 Uses Ultralytics YOLO11 nano when that package is installed (the 2026-era small
-model; yolov8n.pt still works if you pass --weights yolov8n.pt). Without the
+model. yolov8n.pt still works if you pass --weights yolov8n.pt). Without the
 package, a bright-blob detector runs so the script still finishes.
 Pass --camera only when a webcam is actually attached.
 """
@@ -46,7 +46,7 @@ def main():
     except Exception as exc:
         drawn, kept = blobs(frame)
         print(f"Ultralytics not used ({type(exc).__name__}). Bright-blob boxes: {kept}.")
-        print("pip install ultralytics  # then rerun; the nano weight downloads once.")
+        print("pip install ultralytics  # then rerun. The nano weight downloads once.")
     dest = home / "assets" / "out_detect.png"
     cv2.imwrite(str(dest), drawn)
     print("saved", dest)

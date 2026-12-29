@@ -1,6 +1,6 @@
 """Haar face detector on a still photo.
 
-Modern detectors look different; this one is here because the template idea is visible.
+Modern detectors look different. This one is here because the template idea is visible.
 It often finds nothing on drawings. That is a result, not a crash.
 """
 import sys

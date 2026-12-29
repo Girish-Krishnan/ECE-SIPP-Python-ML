@@ -21,7 +21,12 @@ from sippkit.layout import FigureTextError, assert_text_fits
 from sippkit.show import (
     mass_curve_figure,
     mass_sweep_frames,
+    convolution_figure,
+    flow_figure,
+    layer_figure,
+    loop_figure,
     recycle_scatter_figure,
+    split_figure,
     decision_region_frames,
     denoise_frames,
     feature_map_figure,
@@ -71,6 +76,30 @@ def main() -> int:
         _frames("pole mass", lambda: mass_sweep_frames(max_draw=8))
         _still("loss surface", loss_surface_figure())
         _still("softmax", softmax_figure())
+        _still("pipeline", flow_figure(["photo", "3 numbers", "rule", "bin"], "From a photo to a bin"))
+        _still("train test", split_figure())
+        _still(
+            "holdout",
+            split_figure(
+                source="the series",
+                train="earlier years\nfit here",
+                test="last 2 years\nheld out",
+                train_note="the model may look",
+                test_note="score only after",
+                title="Forecast, then look",
+            ),
+        )
+        _still("layer", layer_figure())
+        _still("convolution", convolution_figure())
+        _still("rl loop", loop_figure(["see state", "push", "world moves", "reward"], "The reinforcement loop"))
+        _still("feedback", loop_figure(["want upright", "error", "push cart", "measure tilt"], "Feedback control"))
+        _still("fit loop", loop_figure(["guess", "measure miss", "nudge", "guess again"], "Training is a loop"))
+        _still("text pipeline", flow_figure(["sentence", "tokens", "counts", "guess"], "Words become numbers"))
+        _still("filter pipeline", flow_figure(["photo", "gray", "blur", "edges"], "Filters, in order"))
+        _still("table to plot", flow_figure(["table", "picture", "question"], "Look before you average"))
+        _still("kmeans step", flow_figure(["assign", "move center", "repeat"], "One k-means step"))
+        _still("denoise idea", flow_figure(["photo", "noise", "blur back"], "Denoising, the toy version"))
+        _still("project loop", flow_figure(["question", "data", "picture", "what breaks"], "A project you can defend"))
         _still("scatter level 1", recycle_scatter_figure(1))
         _still("scatter level 2", recycle_scatter_figure(2))
         _still("pole-mass curve", mass_curve_figure(

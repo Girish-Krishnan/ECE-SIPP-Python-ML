@@ -2,7 +2,7 @@
 
 Default: the hand-tuned linear controller from the notebook, scored on CPU.
 SIPP_PPO=1 also trains a short PPO run (a few thousand steps) if stable-baselines3
-is installed. Ten thousand steps is plenty to see learning start; it is not a
+is installed. Ten thousand steps is plenty to see learning start. It is not a
 research result.
 """
 import os

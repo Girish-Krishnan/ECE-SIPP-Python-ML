@@ -40,7 +40,7 @@ def ensure_dataset(root: Path | None = None) -> Path:
     if not (folder / "photos").is_dir():
         raise FileNotFoundError(
             f"Recycling photos are missing at {folder / 'photos'}. "
-            "They ship with the repo; re-clone if this folder is empty."
+            "They ship with the repo. Re-clone if this folder is empty."
         )
     return folder
 

@@ -23,8 +23,13 @@ from sippkit.show import (
     decision_region_frames,
     denoise_frames,
     feature_map_figure,
+    convolution_figure,
+    flow_figure,
     forecast_frames,
     gradient_descent_frames,
+    layer_figure,
+    loop_figure,
+    split_figure,
     kernel_frames,
     kmeans_frames,
     learning_curve_figure,
@@ -83,6 +88,30 @@ def main():
     print(f"  {denoise_path.relative_to(ROOT)}")
 
     print("stills")
+    save_fig(flow_figure(["photo", "3 numbers", "rule", "bin"], "From a photo to a bin"), ROOT / "0_Introduction/assets/pipeline.png")
+    save_fig(split_figure(), ROOT / "0_Introduction/assets/train_test.png")
+    save_fig(flow_figure(["table", "picture", "question"], "Look before you average"), ROOT / "1_Foundations/assets/table_to_plot.png")
+    save_fig(loop_figure(["guess", "measure miss", "nudge", "guess again"], "Training is a loop"), ROOT / "2_Supervised_ML/assets/fit_loop.png")
+    save_fig(flow_figure(["assign", "move center", "repeat"], "One k-means step"), ROOT / "3_Unsupervised_ML/assets/kmeans_step.png")
+    save_fig(layer_figure(), ROOT / "4_Deep_Learning/assets/layer.png")
+    save_fig(convolution_figure(), ROOT / "4_Deep_Learning/assets/convolution.png")
+    save_fig(flow_figure(["sentence", "tokens", "counts", "guess"], "Words become numbers"), ROOT / "5_NLP/assets/text_pipeline.png")
+    save_fig(flow_figure(["photo", "gray", "blur", "edges"], "Filters, in order"), ROOT / "6_OpenCV/assets/filter_pipeline.png")
+    save_fig(
+        split_figure(
+            source="the series",
+            train="earlier years\nfit here",
+            test="last 2 years\nheld out",
+            train_note="the model may look",
+            test_note="score only after",
+            title="Forecast, then look",
+        ),
+        ROOT / "7_Time_Series/assets/holdout.png",
+    )
+    save_fig(loop_figure(["see state", "push", "world moves", "reward"], "The reinforcement loop"), ROOT / "8_Reinforcement_Learning/assets/rl_loop.png")
+    save_fig(loop_figure(["want upright", "error", "push cart", "measure tilt"], "Feedback control"), ROOT / "9_Robotics/assets/feedback.png")
+    save_fig(flow_figure(["photo", "noise", "blur back"], "Denoising, the toy version"), ROOT / "10_Applications/assets/denoise_idea.png")
+    save_fig(flow_figure(["question", "data", "picture", "what breaks"], "A project you can defend"), ROOT / "Projects/assets/project_loop.png")
     save_fig(recycle_scatter_figure(1), ROOT / "0_Introduction/assets/scatter_level1.png")
     save_fig(recycle_scatter_figure(2), ROOT / "0_Introduction/assets/scatter_level2.png")
     save_fig(softmax_figure(), ROOT / "0_Introduction/assets/softmax.png")

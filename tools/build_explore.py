@@ -1,4 +1,4 @@
-"""Author the explore-on-your-own notebooks (sections 1–8 and 10, plus Projects)."""
+"""Author the explore-on-your-own notebooks (sections 1 to 8 and 10, plus Projects)."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ print("Ready:", Path.cwd())
 def foundations():
     return [
         ("md", """
-# Foundations — tables, pictures, and missing numbers
+# Foundations, tables, pictures, and missing numbers
 
 **You will be able to**
 
@@ -160,9 +160,9 @@ plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — `students.query("score > 80")`. How many rows come back?
-- `warm-up` — Fill only the `current` column, and leave `voltage` missing. What does `dropna()` do then?
-- `stretch` — Bring a CSV of your own (a lab log, a grade sheet) and make one scatter plot with labeled axes.
+- `warm-up`, `students.query("score > 80")`. How many rows come back?
+- `warm-up`, Fill only the `current` column, and leave `voltage` missing. What does `dropna()` do then?
+- `stretch`, Bring a CSV of your own (a lab log, a grade sheet) and make one scatter plot with labeled axes.
 """),
     ]
 
@@ -170,7 +170,7 @@ plt.show()
 def supervised():
     return [
         ("md", """
-# Supervised learning — the computer fits a rule to examples
+# Supervised learning, the computer fits a rule to examples
 
 **You will be able to**
 
@@ -198,7 +198,7 @@ display(Image(filename="assets/gradient_descent.gif"))
 The closed form below is the "stretch." The picture is the point: pick the slope and intercept that miss the points by as little as possible, squared.
 
 <details>
-<summary>Optional math — normal equations</summary>
+<summary>Optional math, normal equations</summary>
 
 Stack a column of ones next to \(x\) and call that \(X_b\). The slope and intercept that minimize squared error are \(\\hat\\theta = (X_b^\\top X_b)^{-1} X_b^\\top y\). Scikit-learn does this (or something equivalent) inside `LinearRegression`.
 </details>
@@ -257,7 +257,7 @@ digit_knn = KNeighborsClassifier(n_neighbors=3).fit(Xtr, ytr)
 print("Digits, k=3 accuracy:", round(accuracy_score(yte, digit_knn.predict(Xte)), 3))
 """),
         ("md", """
-## A straight cut — perceptron, then logistic regression
+## A straight cut, perceptron, then logistic regression
 
 Both draw a line (here, in two dimensions) and put one class on each side. The perceptron only cares which side. Logistic regression also says how sure it is.
 
@@ -304,9 +304,9 @@ plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Set k to 1 and to 50 on the moons. Which border looks memorized?
-- `stretch` — Add the third iris species back. A single straight cut is no longer enough. What does logistic regression do? (It can still try; look at the accuracy.)
-- `stretch` — Replace the perceptron loop with `sklearn.linear_model.Perceptron` and check that the picture is similar.
+- `warm-up`, Set k to 1 and to 50 on the moons. Which border looks memorized?
+- `stretch`, Add the third iris species back. A single straight cut is no longer enough. What does logistic regression do? (It can still try. Look at the accuracy.)
+- `stretch`, Replace the perceptron loop with `sklearn.linear_model.Perceptron` and check that the picture is similar.
 """),
     ]
 
@@ -314,7 +314,7 @@ plt.show()
 def unsupervised():
     return [
         ("md", """
-# Unsupervised learning — no answer key
+# Unsupervised learning, no answer key
 
 **You will be able to**
 
@@ -400,8 +400,8 @@ plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Refit k-means with k=2 and k=4. Which picture would you trust, and why?
-- `stretch` — Run PCA with 10 components on the digits and plot `explained_variance_ratio_`. How many directions does it take to keep most of the ink?
+- `warm-up`, Refit k-means with k=2 and k=4. Which picture would you trust, and why?
+- `stretch`, Run PCA with 10 components on the digits and plot `explained_variance_ratio_`. How many directions does it take to keep most of the ink?
 """),
     ]
 
@@ -409,7 +409,7 @@ plt.show()
 def deep():
     return [
         ("md", """
-# Deep learning — layers that learn their own measurements
+# Deep learning, layers that learn their own measurements
 
 **You will be able to**
 
@@ -557,7 +557,7 @@ print("CIFAR sketch finished one pass. Loss on the last batch:", round(float(los
 print("Channels in the first convolution:", tiny[0].in_channels, "(MNIST above was 1. CIFAR is 3.)")
 """),
         ("md", """
-## Autoencoder — squeeze, then rebuild
+## Autoencoder, squeeze, then rebuild
 
 The net must pass the digit through a narrow hallway of 16 numbers and paint it again. If the painting looks like the digit, those 16 numbers were a useful summary.
 """),
@@ -596,9 +596,9 @@ fig.tight_layout(); plt.show()
         ("md", """
 ## Try this
 
-- `warm-up` — Change the MLP hidden width from 64 to 8. Does the test accuracy drop?
-- `stretch` — In the autoencoder, change the hallway from 16 numbers to 2. The paintings should get worse. That is the cost of a shorter summary.
-- `stretch` — Run `03_transfer_learning.py`. It freezes ResNet-18 and trains the last layer on a few hundred CIFAR photos.
+- `warm-up`, Change the MLP hidden width from 64 to 8. Does the test accuracy drop?
+- `stretch`, In the autoencoder, change the hallway from 16 numbers to 2. The paintings should get worse. That is the cost of a shorter summary.
+- `stretch`, Run `03_transfer_learning.py`. It freezes ResNet-18 and trains the last layer on a few hundred CIFAR photos.
 """),
     ]
 

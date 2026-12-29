@@ -93,7 +93,7 @@ if __name__ == "__main__":
 "03_face_detection.py": '''
 """Haar face detector on a still photo.
 
-Modern detectors look different; this one is here because the template idea is visible.
+Modern detectors look different. This one is here because the template idea is visible.
 It often finds nothing on drawings. That is a result, not a crash.
 """
 import sys
@@ -330,7 +330,7 @@ if __name__ == "__main__":
 """Detect objects in a still photo.
 
 Uses Ultralytics YOLO11 nano when that package is installed (the 2026-era small
-model; yolov8n.pt still works if you pass --weights yolov8n.pt). Without the
+model. yolov8n.pt still works if you pass --weights yolov8n.pt). Without the
 package, a bright-blob detector runs so the script still finishes.
 Pass --camera only when a webcam is actually attached.
 """
@@ -375,7 +375,7 @@ def main():
     except Exception as exc:
         drawn, kept = blobs(frame)
         print(f"Ultralytics not used ({type(exc).__name__}). Bright-blob boxes: {kept}.")
-        print("pip install ultralytics  # then rerun; the nano weight downloads once.")
+        print("pip install ultralytics  # then rerun. The nano weight downloads once.")
     dest = home / "assets" / "out_detect.png"
     cv2.imwrite(str(dest), drawn)
     print("saved", dest)

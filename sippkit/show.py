@@ -98,7 +98,7 @@ def softmax_figure(logits=((1.0, 4.5, 0.4), (1.2, 1.4, 1.1), (5.0, 0.2, 0.4))):
     colors = [CLASS_COLORS[n] for n in names]
     titles = [
         "Confident and right",
-        "Unsure — scores are close",
+        "Unsure, scores are close",
         "Confident and wrong",
     ]
     truth = 1  # metal, the middle class
@@ -600,7 +600,7 @@ def mass_sweep_frames(max_draw: int = 60):
             ending = f"fell after {score:.0f} steps ({seconds:.1f} s)"
         else:
             ending = "still up"
-        ax.set_title(f"{mass:.1f} kg — {ending}")
+        ax.set_title(f"{mass:.1f} kg, {ending}")
         frames.append(fig_to_rgb(fig))
         plt.close(fig)
     return frames
@@ -717,4 +717,139 @@ def learning_curve_figure(scores, xlabel, ylabel, title):
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
+    return fig
+
+
+def _box(ax, x, y, w, h, label, edge):
+    patch = FancyBboxPatch(
+        (x, y), w, h,
+        boxstyle="round,pad=0.02,rounding_size=0.08",
+        facecolor="white", edgecolor=edge, linewidth=2.0,
+    )
+    ax.add_patch(patch)
+    ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=10, color=INK)
+
+
+def flow_figure(labels, title):
+    """A left-to-right pipeline. Labels stay short so they fit the boxes."""
+    apply_style()
+    n = len(labels)
+    fig, ax = plt.subplots(figsize=(2.15 * n + 0.4, 2.6), dpi=110)
+    fig.patch.set_facecolor(CREAM)
+    ax.set_facecolor(CREAM)
+    ax.set_xlim(0, n)
+    ax.set_ylim(0, 1.15)
+    ax.axis("off")
+    edges = [ACCENT, CLASS_COLORS["metal"], CLASS_COLORS["plastic"], GOOD, GOLD, BAD]
+    for i, label in enumerate(labels):
+        _box(ax, i + 0.08, 0.28, 0.78, 0.46, label, edges[i % len(edges)])
+        if i < n - 1:
+            ax.annotate(
+                "",
+                xy=(i + 1.04, 0.51),
+                xytext=(i + 0.90, 0.51),
+                arrowprops=dict(arrowstyle="->", color=INK, lw=1.5),
+            )
+    ax.set_title(title, color=INK, fontsize=13, pad=8)
+    fig.tight_layout()
+    return fig
+
+
+def loop_figure(labels, title):
+    """Four boxes in a loop: top, right, bottom, left."""
+    apply_style()
+    fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=110)
+    fig.patch.set_facecolor(CREAM)
+    ax.set_facecolor(CREAM)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 7)
+    ax.axis("off")
+    spots = [(3.4, 5.3), (6.6, 3.3), (3.4, 1.2), (0.4, 3.3)]
+    edges = [ACCENT, CLASS_COLORS["plastic"], GOOD, CLASS_COLORS["metal"]]
+    for (x, y), label, edge in zip(spots, labels, edges):
+        _box(ax, x, y, 2.8, 1.15, label, edge)
+    arrows = [
+        ((6.2, 5.7), (7.6, 4.5)),
+        ((7.6, 3.3), (6.2, 2.2)),
+        ((3.4, 1.7), (2.0, 3.3)),
+        ((2.0, 4.5), (3.4, 5.7)),
+    ]
+    for start, end in arrows:
+        ax.annotate("", xy=end, xytext=start, arrowprops=dict(arrowstyle="->", color=INK, lw=1.5))
+    ax.set_title(title, color=INK, fontsize=13)
+    fig.tight_layout()
+    return fig
+
+
+def split_figure(
+    source="all photos",
+    train="train\nthe model looks",
+    test="test\nlook once",
+    train_note="fit the rule here",
+    test_note="score it here",
+    title="Hide some photos until the end",
+):
+    """A source split into a training pile and a held-out pile."""
+    apply_style()
+    fig, ax = plt.subplots(figsize=(7.6, 3.2), dpi=110)
+    fig.patch.set_facecolor(CREAM)
+    ax.set_facecolor(CREAM)
+    ax.set_xlim(0, 10.4)
+    ax.set_ylim(0, 4)
+    ax.axis("off")
+    _box(ax, 0.3, 1.3, 2.4, 1.4, source, ACCENT)
+    _box(ax, 4.0, 2.2, 2.6, 1.2, train, GOOD)
+    _box(ax, 4.0, 0.4, 2.6, 1.2, test, BAD)
+    ax.annotate("", xy=(4.0, 2.8), xytext=(2.7, 2.2), arrowprops=dict(arrowstyle="->", color=INK, lw=1.5))
+    ax.annotate("", xy=(4.0, 1.0), xytext=(2.7, 1.8), arrowprops=dict(arrowstyle="->", color=INK, lw=1.5))
+    ax.text(7.0, 2.8, train_note, color=INK, fontsize=11, va="center")
+    ax.text(7.0, 1.0, test_note, color=INK, fontsize=11, va="center")
+    ax.set_title(title, color=INK, fontsize=13)
+    fig.tight_layout()
+    return fig
+
+
+def layer_figure():
+    """Three inputs, a weighted sum, a ReLU bend, one output."""
+    apply_style()
+    fig, ax = plt.subplots(figsize=(7.4, 3.4), dpi=110)
+    fig.patch.set_facecolor(CREAM)
+    ax.set_facecolor(CREAM)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 5)
+    ax.axis("off")
+    inputs = [(0.4, 3.6, "redness"), (0.4, 2.2, "saturation"), (0.4, 0.8, "shininess")]
+    for x, y, label in inputs:
+        _box(ax, x, y, 2.0, 0.9, label, CLASS_COLORS["metal"])
+        ax.annotate("", xy=(3.3, 2.6), xytext=(2.4, y + 0.45), arrowprops=dict(arrowstyle="->", color=INK, lw=1.2))
+    _box(ax, 3.3, 2.05, 2.2, 1.15, "weighted\nsum", ACCENT)
+    ax.annotate("", xy=(6.2, 2.6), xytext=(5.5, 2.6), arrowprops=dict(arrowstyle="->", color=INK, lw=1.4))
+    _box(ax, 6.2, 2.05, 1.6, 1.15, "ReLU\nbend", CLASS_COLORS["plastic"])
+    ax.annotate("", xy=(8.5, 2.6), xytext=(7.8, 2.6), arrowprops=dict(arrowstyle="->", color=INK, lw=1.4))
+    _box(ax, 8.5, 2.05, 1.2, 1.15, "score", GOOD)
+    ax.set_title("One layer, three numbers in", color=INK, fontsize=13)
+    fig.tight_layout()
+    return fig
+
+
+def convolution_figure():
+    """A 3 by 3 window sitting on a small grid."""
+    apply_style()
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), dpi=110)
+    fig.patch.set_facecolor(CREAM)
+    grid = np.arange(36).reshape(6, 6) % 5
+    axes[0].imshow(grid, cmap="copper", vmin=0, vmax=4)
+    axes[0].add_patch(Rectangle((1.5, 1.5), 3, 3, fill=False, edgecolor=ACCENT, lw=2.5))
+    axes[0].set_title("window on the photo")
+    axes[0].set_xticks([])
+    axes[0].set_yticks([])
+    kernel = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])
+    axes[1].imshow(kernel, cmap="coolwarm", vmin=-1, vmax=1)
+    for (r, c), value in np.ndenumerate(kernel):
+        axes[1].text(c, r, str(value), ha="center", va="center", color=INK, fontsize=12)
+    axes[1].set_title("one edge kernel")
+    axes[1].set_xticks([])
+    axes[1].set_yticks([])
+    fig.suptitle("A convolution slides a tiny stamp", color=INK, fontsize=13)
+    fig.tight_layout()
     return fig
